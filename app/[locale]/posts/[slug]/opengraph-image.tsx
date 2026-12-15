@@ -1,7 +1,7 @@
 import { getDb } from "@/db";
-import { renderOgImage, ogSize } from "@/lib/og-image";
+import { cachedOgImage, renderOgImage, ogSize } from "@/lib/og-image";
 import { resolveLocaleParam } from "@/lib/i18n/request";
-import { getPublishedBySlug } from "@/lib/posts";
+import { getPublishedSummaryBySlug } from "@/lib/posts";
 import { SITE_NAME } from "@/lib/site";
 
 export const size = ogSize;
@@ -17,6 +17,12 @@ export default async function Image({
     resolveLocaleParam(params),
     params,
   ]);
-  const post = await getPublishedBySlug(getDb(), slug, locale);
-  return renderOgImage(post?.title ?? SITE_NAME, post?.contentLocale ?? locale);
+  const post = await getPublishedSummaryBySlug(getDb(), slug, locale);
+  if (!post) {
+    return renderOgImage(SITE_NAME, locale);
+  }
+  return cachedOgImage(
+    `post/${locale}/${slug}/${post.updatedAt.getTime()}`,
+    () => renderOgImage(post.title, post.contentLocale),
+  );
 }

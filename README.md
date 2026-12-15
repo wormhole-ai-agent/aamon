@@ -39,6 +39,9 @@ aamon/
 ├── migrations/
 ├── test/
 ├── up-design/             # 設計稽核紀錄
+├── .gitignore
+├── .prettierignore
+├── .prettierrc
 ├── CLAUDE.md
 ├── README.md
 ├── REVIEW.md

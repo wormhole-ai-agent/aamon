@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { useFormStatus } from "react-dom";
 import { removePost } from "@/app/admin/actions";
 import {
   AlertDialog,
@@ -43,6 +44,24 @@ function DeleteForm({
   );
 }
 
+function DesktopConfirm({ children }: { children: React.ReactNode }) {
+  const { pending } = useFormStatus();
+  return (
+    <AlertDialogAction type="submit" variant="destructive" disabled={pending}>
+      {children}
+    </AlertDialogAction>
+  );
+}
+
+function MobileConfirm({ children }: { children: React.ReactNode }) {
+  const { pending } = useFormStatus();
+  return (
+    <Button type="submit" variant="destructive" size="lg" disabled={pending}>
+      {children}
+    </Button>
+  );
+}
+
 function DesktopDelete({ id, title }: DeletePostButtonProps) {
   const cancelRef = useRef<HTMLButtonElement>(null);
   const labels = useDictionary().admin.delete;
@@ -59,9 +78,7 @@ function DesktopDelete({ id, title }: DeletePostButtonProps) {
         <AlertDialogFooter>
           <AlertDialogCancel ref={cancelRef}>{labels.cancel}</AlertDialogCancel>
           <DeleteForm id={id}>
-            <AlertDialogAction type="submit" variant="destructive">
-              {labels.confirm}
-            </AlertDialogAction>
+            <DesktopConfirm>{labels.confirm}</DesktopConfirm>
           </DeleteForm>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -85,9 +102,7 @@ function MobileDelete({ id, title }: DeletePostButtonProps) {
         <div className="h-4" />
         <DrawerFooter>
           <DeleteForm id={id}>
-            <Button type="submit" variant="destructive" size="lg">
-              {labels.confirm}
-            </Button>
+            <MobileConfirm>{labels.confirm}</MobileConfirm>
           </DeleteForm>
           <DrawerClose
             ref={cancelRef}

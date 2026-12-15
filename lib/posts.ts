@@ -136,18 +136,32 @@ async function isSlugTaken(
   return taken !== undefined;
 }
 
-export async function listPublished(
-  db: Db,
-  locale: Locale,
-): Promise<Array<PostSummary>> {
-  const rows = await db
+function publishedRows(db: Db) {
+  return db
     .select(summaryColumns)
     .from(posts)
     .innerJoin(postTranslations, eq(postTranslations.postId, posts.id))
     .where(eq(posts.status, "published"))
     .orderBy(desc(posts.publishedAt), desc(posts.id))
     .all();
-  return localizeAll(rows, locale);
+}
+
+export async function listPublished(
+  db: Db,
+  locale: Locale,
+): Promise<Array<PostSummary>> {
+  return localizeAll(await publishedRows(db), locale);
+}
+
+export async function listPublishedByLocale(
+  db: Db,
+): Promise<Record<Locale, Array<PostSummary>>> {
+  const rows = await publishedRows(db);
+  return {
+    "zh-TW": localizeAll(rows, "zh-TW"),
+    zh: localizeAll(rows, "zh"),
+    en: localizeAll(rows, "en"),
+  };
 }
 
 export async function listAll(db: Db): Promise<Array<PostSummary>> {
@@ -160,6 +174,10 @@ export async function listAll(db: Db): Promise<Array<PostSummary>> {
   return localizeAll(rows, null);
 }
 
+function publishedSlug(slug: string) {
+  return and(eq(posts.slug, slug), eq(posts.status, "published"));
+}
+
 export async function getPublishedBySlug(
   db: Db,
   slug: string,
@@ -169,7 +187,21 @@ export async function getPublishedBySlug(
     .select(fullColumns)
     .from(posts)
     .innerJoin(postTranslations, eq(postTranslations.postId, posts.id))
-    .where(and(eq(posts.slug, slug), eq(posts.status, "published")))
+    .where(publishedSlug(slug))
+    .all();
+  return localizeAll(rows, locale)[0] ?? null;
+}
+
+export async function getPublishedSummaryBySlug(
+  db: Db,
+  slug: string,
+  locale: Locale,
+): Promise<PostSummary | null> {
+  const rows = await db
+    .select(summaryColumns)
+    .from(posts)
+    .innerJoin(postTranslations, eq(postTranslations.postId, posts.id))
+    .where(publishedSlug(slug))
     .all();
   return localizeAll(rows, locale)[0] ?? null;
 }

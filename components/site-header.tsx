@@ -10,7 +10,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       <Link
         href={localizedPath(locale)}
         transitionTypes={["nav-back"]}
-        className="font-semibold pointer-coarse:flex pointer-coarse:min-h-11 pointer-coarse:items-center"
+        className="inline-flex min-h-6 items-center font-semibold pointer-coarse:min-h-11"
       >
         {SITE_NAME}
       </Link>

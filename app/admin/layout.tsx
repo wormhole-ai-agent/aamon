@@ -34,13 +34,13 @@ export default async function AdminLayout({
         <nav className="flex items-center gap-4 border-b pb-4">
           <Link
             href="/admin"
-            className="font-semibold pointer-coarse:flex pointer-coarse:min-h-11 pointer-coarse:items-center"
+            className="inline-flex min-h-6 items-center font-semibold pointer-coarse:min-h-11"
           >
             {admin.title}
           </Link>
           <Link
             href={localizedPath(locale)}
-            className="text-muted-foreground text-sm pointer-coarse:flex pointer-coarse:min-h-11 pointer-coarse:items-center"
+            className="text-muted-foreground inline-flex min-h-6 items-center text-sm pointer-coarse:min-h-11"
           >
             {admin.viewSite}
           </Link>

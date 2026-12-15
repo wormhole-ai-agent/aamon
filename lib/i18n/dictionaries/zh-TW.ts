@@ -28,6 +28,23 @@ export const zhTW = {
     body: "網址可能打錯了，或這篇文章已經下架。",
     home: "回到首頁",
   },
+  error: {
+    title: "發生錯誤",
+    heading: "頁面載入失敗",
+    body: "請稍後再試，若持續發生再回報給我。",
+    retry: "重新載入",
+  },
+  about: {
+    title: "關於",
+    heading: "關於 Aamon",
+    intro: "這裡是 Aamon 的個人介紹，內容整理中。",
+    sections: [
+      {
+        heading: "我在做什麼",
+        body: "（待補）Web 開發、Cloudflare 與 AI 工具的實作與心得。",
+      },
+    ],
+  },
   admin: {
     title: "管理後台",
     viewSite: "查看網站",
