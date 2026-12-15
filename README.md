@@ -39,7 +39,7 @@ aamon/
 ├── cloudflare.config.ts
 ├── components.json
 ├── drizzle.config.ts
-├── middleware.ts
+├── proxy.ts
 ├── next.config.ts
 ├── oxlint.config.ts
 ├── package.json
