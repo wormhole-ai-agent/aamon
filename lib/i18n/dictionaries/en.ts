@@ -101,6 +101,7 @@ export const en = {
       "upload-retry": "Upload failed, please try again later",
       "source-empty": "The original has no content to translate yet",
       "translate-failed": "AI translation failed, please try again later",
+      "image-failed": "AI image generation failed, please try again later",
     },
   },
 } satisfies Dictionary;

@@ -45,11 +45,14 @@ const postInputSchema = z
       .refine(
         (value) => value === "" || SLUG_PATTERN.test(value),
         "slug-invalid" satisfies ErrorCode,
-      ),
+      )
+      .default(""),
     status: z.enum(["draft", "published"]),
     sourceLocale: z.enum(LOCALES),
     translations: z.object(
-      Object.fromEntries(LOCALES.map((locale) => [locale, translationSchema])),
+      Object.fromEntries(
+        LOCALES.map((locale) => [locale, translationSchema.optional()]),
+      ),
     ),
   })
   .superRefine((input, context) => {
@@ -57,7 +60,7 @@ const postInputSchema = z
       const translation = input.translations[locale];
       const required =
         locale === input.sourceLocale || !isEmptyTranslation(translation);
-      if (required && translation?.title === "") {
+      if (required && !translation?.title) {
         context.addIssue({
           code: "custom",
           message: "title-required" satisfies ErrorCode,
@@ -116,15 +119,10 @@ function readTranslations(formData: FormData) {
   );
 }
 
-export function parsePostForm(
-  formData: FormData,
+export function parsePostInput(
+  raw: unknown,
 ): { ok: true; data: PostInput } | ({ ok: false } & PostFormError) {
-  const result = postInputSchema.safeParse({
-    slug: formData.get("slug") ?? "",
-    status: formData.get("status") ?? "draft",
-    sourceLocale: formData.get("sourceLocale") ?? "",
-    translations: readTranslations(formData),
-  });
+  const result = postInputSchema.safeParse(raw);
   if (!result.success) {
     return { ok: false, ...toFormError(result.error.issues[0]) };
   }
@@ -146,6 +144,15 @@ export function parsePostForm(
     ok: true,
     data: { slug: generatedSlug, status, sourceLocale, translations },
   };
+}
+
+export function parsePostForm(formData: FormData) {
+  return parsePostInput({
+    slug: formData.get("slug") ?? "",
+    status: formData.get("status") ?? "draft",
+    sourceLocale: formData.get("sourceLocale") ?? "",
+    translations: readTranslations(formData),
+  });
 }
 
 export function parseId(value: FormDataEntryValue | null): number | null {

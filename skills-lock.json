@@ -1,11 +1,51 @@
 {
   "skills": {
+    "article-writing": {
+      "commit": "c4c62511b968f32cba284b51437eff9eb7d5935f",
+      "computedHash": "6c7152e225bf13949c68f986ab59b62f486f7ef701b8ed27fd2e4fef37056ad2",
+      "installMode": "copy",
+      "skillPath": "skills/article-writing/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "humanizer": {
+      "commit": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+      "computedHash": "5b1f74c933f91161808a82179bbd2b93b2d352c7275ca04e74bd4d691651a6ab",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "blader/humanizer",
+      "sourceType": "github"
+    },
+    "humanizer-zh": {
+      "commit": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
+      "computedHash": "19fe06f48c6c540268b33c3f88b26439506fa4186d1c0b27fda57acb3876dd66",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "op7418/Humanizer-zh",
+      "sourceType": "github"
+    },
     "shadcn": {
       "commit": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
       "computedHash": "837ecde5b9364a0fd9b8c422c00476e7b3e962d94d6380d6a203d5b6913463ed",
       "installMode": "copy",
       "skillPath": "skills/shadcn/SKILL.md",
       "source": "shadcn-ui/ui",
+      "sourceType": "github"
+    },
+    "speak-human-tw": {
+      "commit": "20e7d2093981899c7c51749e71f8161c52ce428d",
+      "computedHash": "0d11d1833df1ee8f669c45eb946a63fb48b26650d0d92efae4085da493787f0a",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "Raymondhou0917/speak-human-tw",
+      "sourceType": "github"
+    },
+    "stop-slop": {
+      "commit": "8da1f030185bdfe8471220585162991eaeb970e9",
+      "computedHash": "02a5b429945020ed8a5ed4024d57384258c2596f09ab42c3e7498a8a43ec1c36",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "hardikpandya/stop-slop",
       "sourceType": "github"
     },
     "vercel-react-best-practices": {
