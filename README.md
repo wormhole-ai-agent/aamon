@@ -43,6 +43,7 @@ aamon/
 ├── .prettierignore
 ├── .prettierrc
 ├── CLAUDE.md
+├── DESIGN.md
 ├── README.md
 ├── REVIEW.md
 ├── cloudflare.config.ts
@@ -82,6 +83,12 @@ aamon/
 
 | 名稱                            | 用途                                    |
 | ------------------------------- | --------------------------------------- |
+| `article-writing`               | 以指定語氣撰寫長文、教學與電子報        |
+| `humanizer`                     | 去除英文稿的 AI 腔，保留原意            |
+| `humanizer-zh`                  | 去除中文稿的空話與模板化表達            |
+| `research-post`                 | 研究議題並產出三語文章草稿              |
+| `speak-human-tw`                | 繁體中文去 AI 味改寫與用語校正          |
+| `stop-slop`                     | 移除文字中可預測的 AI 寫作痕跡          |
 | `shadcn`                        | 新增、搜尋、除錯與組合 shadcn 元件      |
 | `vercel-react-best-practices`   | React / Next.js 效能最佳實務            |
 | `vercel-react-view-transitions` | 用 React View Transition API 做頁面動畫 |

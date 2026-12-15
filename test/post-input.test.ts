@@ -1,5 +1,10 @@
 import { expect, test } from "vitest";
-import { parseId, parsePostForm, slugify } from "../lib/post-input";
+import {
+  parseId,
+  parsePostForm,
+  parsePostInput,
+  slugify,
+} from "../lib/post-input";
 
 function form(fields: Record<string, string>) {
   const data = new FormData();
@@ -77,4 +82,26 @@ test("parseId 只接受正整數字串", () => {
   expect(parseId("-1")).toBeNull();
   expect(parseId("1.5")).toBeNull();
   expect(parseId(null)).toBeNull();
+});
+
+test("parsePostInput 接受 JSON，slug 取自英文標題並濾掉空翻譯", () => {
+  const result = parsePostInput({
+    slug: "",
+    status: "draft",
+    sourceLocale: "en",
+    translations: {
+      en: { title: "Hello World", excerpt: "", content: "body" },
+      zh: { title: "", excerpt: "", content: "" },
+      "zh-TW": { title: "你好", excerpt: "", content: "內文" },
+    },
+  });
+  expect(result.ok).toBe(true);
+  if (!result.ok) {
+    return;
+  }
+  expect(result.data.slug).toBe("hello-world");
+  expect(Object.keys(result.data.translations).toSorted()).toEqual([
+    "en",
+    "zh-TW",
+  ]);
 });

@@ -99,6 +99,7 @@ export const zh = {
       "upload-retry": "上传失败，请稍后再试",
       "source-empty": "原文还没有内容可翻译",
       "translate-failed": "AI 翻译失败，请稍后再试",
+      "image-failed": "AI 图片生成失败，请稍后再试",
     },
   },
 } satisfies Dictionary;

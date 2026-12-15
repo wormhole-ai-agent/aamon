@@ -1,0 +1,37 @@
+---
+name: research-post
+description: 研究一個議題，寫成 en / zh / zh-TW 三語文章（含封面與配圖），存成 aamon 草稿供人工修改審核。
+argument-hint: "<議題> -- <文章主題>"
+disable-model-invocation: true
+---
+
+`$ARGUMENTS` 以第一個 `--` 切成「議題」與「文章主題」；缺主題就先問使用者。永遠只存草稿，不發布。
+
+工作目錄 `.drafts/<YYYY-MM-DD>-<slug>/`（已被 git 忽略）；已有的檔案視為完成的步驟，直接沿用。
+
+## 流程
+
+1. **研究**：依 `references/research.md` 產出 `research.md`。
+2. **en 母稿**：用 `/article-writing`，輸入 `research.md` 與文章主題，格式遵守 `references/x-article.md`，產出 `article.en.md`。
+3. **配圖**：依 `references/images.md` 產 1 張封面與 2–4 張內文圖，把 URL 寫進 `article.en.md`。
+4. **en**：用 `/humanizer` 潤 `article.en.md`（URL 與 Sources 不動）。
+5. **zh-TW**：把 en 稿翻成繁體中文（圖片 URL 不動，alt 要翻）存 `article.zh-TW.md`，再用 `/speak-human-tw` 潤稿。
+6. **zh**：把 en 稿翻成簡體中文存 `article.zh.md`，再用 `/humanizer-zh` 潤稿。
+7. **存草稿**：組 `draft.json`
+   ```json
+   {
+     "sourceLocale": "en",
+     "translations": {
+       "en": { "title": "", "excerpt": "", "content": "" },
+       "zh": { "title": "", "excerpt": "", "content": "" },
+       "zh-TW": { "title": "", "excerpt": "", "content": "" }
+     }
+   }
+   ```
+   title ≤ 200 字、excerpt ≤ 300 字；content 是不含 title 的 markdown。執行 `scripts/aamon.sh draft draft.json`，把回傳的 `editUrl` 接在站台網址後回報給使用者，並說明三個語言都在 tab 裡，請他審核後自行發布。
+
+## 規則
+
+- 三語必須事實一致；潤稿只改文字，不增刪事實、數字與連結。
+- 任何一步失敗就停下來回報，不要跳過或用替代品；已完成的檔案保留供續跑。
+- 不輸出、不記錄 `AAMON_ACCESS_CLIENT_ID` / `AAMON_ACCESS_CLIENT_SECRET` 的值。

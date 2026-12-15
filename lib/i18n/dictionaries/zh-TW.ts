@@ -97,6 +97,7 @@ export const zhTW = {
       "upload-retry": "上傳失敗，請稍後再試",
       "source-empty": "原文尚無內容可翻譯",
       "translate-failed": "AI 翻譯失敗，請稍後再試",
+      "image-failed": "AI 圖片生成失敗，請稍後再試",
     },
   },
 };
