@@ -1,11 +1,21 @@
 import { ImageResponse } from "next/og";
+import type { Locale } from "./i18n/config";
 import { SITE_NAME } from "./site";
 
 export const ogSize = { width: 1200, height: 630 };
 
-async function loadFont(text: string): Promise<ArrayBuffer | null> {
+const FONT_FAMILY: Record<Locale, string> = {
+  "zh-TW": "Noto Sans TC",
+  zh: "Noto Sans SC",
+  en: "Noto Sans",
+};
+
+async function loadFont(
+  family: string,
+  text: string,
+): Promise<ArrayBuffer | null> {
   const css = await fetch(
-    `https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700&text=${encodeURIComponent(text)}`,
+    `https://fonts.googleapis.com/css2?family=${family.replaceAll(" ", "+")}:wght@700&text=${encodeURIComponent(text)}`,
   ).then((response) => (response.ok ? response.text() : ""));
   const url = /src: url\((.+?)\) format/.exec(css)?.[1];
   if (!url) {
@@ -15,8 +25,12 @@ async function loadFont(text: string): Promise<ArrayBuffer | null> {
   return response.ok ? response.arrayBuffer() : null;
 }
 
-export async function renderOgImage(title: string): Promise<ImageResponse> {
-  const font = await loadFont(`${SITE_NAME}${title}`);
+export async function renderOgImage(
+  title: string,
+  locale: Locale,
+): Promise<ImageResponse> {
+  const family = FONT_FAMILY[locale];
+  const font = await loadFont(family, `${SITE_NAME}${title}`);
   return new ImageResponse(
     <div
       style={{
@@ -28,7 +42,7 @@ export async function renderOgImage(title: string): Promise<ImageResponse> {
         padding: 80,
         background: "#ffffff",
         color: "#0a0a0a",
-        fontFamily: "Noto Sans TC",
+        fontFamily: family,
       }}
     >
       <div style={{ fontSize: 64, fontWeight: 700, lineHeight: 1.3 }}>
@@ -40,7 +54,7 @@ export async function renderOgImage(title: string): Promise<ImageResponse> {
       ...ogSize,
       headers: { "cache-control": "public, max-age=86400" },
       fonts: font
-        ? [{ name: "Noto Sans TC", data: font, weight: 700, style: "normal" }]
+        ? [{ name: family, data: font, weight: 700, style: "normal" }]
         : [],
     },
   );

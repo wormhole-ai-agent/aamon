@@ -2,20 +2,24 @@
 
 import { useActionState, useRef, useState, useTransition } from "react";
 import { previewMarkdown, savePost } from "@/app/admin/actions";
+import { useDictionary } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import type { Post } from "@/db/schema";
+import type { ErrorCode } from "@/lib/i18n/dictionaries";
 
 export function PostEditor({ post }: { post?: Post }) {
   const [state, action, saving] = useActionState(savePost, null);
   const [content, setContent] = useState(post?.content ?? "");
   const [previewHtml, setPreviewHtml] = useState("");
-  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [uploadError, setUploadError] = useState<ErrorCode | null>(null);
   const [busy, startTransition] = useTransition();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const { admin } = useDictionary();
+  const { editor, errors } = admin;
 
   function onTabChange(tab: string | number | null) {
     if (tab !== "preview") {
@@ -36,9 +40,9 @@ export function PostEditor({ post }: { post?: Post }) {
     startTransition(async () => {
       try {
         const response = await fetch("/admin/upload", { method: "POST", body });
-        const result: { url?: string; error?: string } = await response.json();
+        const result: { url?: string; error?: ErrorCode } = await response.json();
         if (!response.ok || !result.url) {
-          setUploadError(result.error ?? "上傳失敗");
+          setUploadError(result.error ?? "upload-failed");
           return;
         }
         setUploadError(null);
@@ -48,7 +52,7 @@ export function PostEditor({ post }: { post?: Post }) {
           return `${prev.slice(0, index)}${image}${prev.slice(index)}`;
         });
       } catch {
-        setUploadError("上傳失敗，請稍後再試");
+        setUploadError("upload-retry");
       } finally {
         input.value = "";
       }
@@ -58,7 +62,7 @@ export function PostEditor({ post }: { post?: Post }) {
   const fieldError = (field: "title" | "slug") =>
     state?.field === field ? (
       <p role="alert" className="text-destructive text-sm">
-        {state.error}
+        {errors[state.error]}
       </p>
     ) : null;
 
@@ -68,7 +72,7 @@ export function PostEditor({ post }: { post?: Post }) {
       <input type="hidden" name="content" value={content} />
 
       <div className="flex flex-col gap-2">
-        <Label htmlFor="title">標題</Label>
+        <Label htmlFor="title">{editor.title}</Label>
         <Input
           id="title"
           name="title"
@@ -78,7 +82,7 @@ export function PostEditor({ post }: { post?: Post }) {
         {fieldError("title")}
       </div>
       <div className="flex flex-col gap-2">
-        <Label htmlFor="slug">網址（留空自動產生）</Label>
+        <Label htmlFor="slug">{editor.slug}</Label>
         <Input
           id="slug"
           name="slug"
@@ -88,7 +92,7 @@ export function PostEditor({ post }: { post?: Post }) {
         {fieldError("slug")}
       </div>
       <div className="flex flex-col gap-2">
-        <Label htmlFor="excerpt">摘要</Label>
+        <Label htmlFor="excerpt">{editor.excerpt}</Label>
         <Input
           id="excerpt"
           name="excerpt"
@@ -99,8 +103,8 @@ export function PostEditor({ post }: { post?: Post }) {
       <Tabs defaultValue="write" onValueChange={onTabChange}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <TabsList>
-            <TabsTrigger value="write">編輯</TabsTrigger>
-            <TabsTrigger value="preview">預覽</TabsTrigger>
+            <TabsTrigger value="write">{editor.write}</TabsTrigger>
+            <TabsTrigger value="preview">{editor.preview}</TabsTrigger>
           </TabsList>
           <div className="w-64">
             <Input
@@ -114,7 +118,7 @@ export function PostEditor({ post }: { post?: Post }) {
         <TabsContent value="write">
           <Textarea
             ref={textareaRef}
-            aria-label="內容"
+            aria-label={editor.content}
             value={content}
             onChange={(event) => setContent(event.target.value)}
             rows={20}
@@ -123,7 +127,7 @@ export function PostEditor({ post }: { post?: Post }) {
         <TabsContent value="preview">
           {busy && (
             <p role="status" className="text-muted-foreground text-sm">
-              載入中…
+              {editor.loading}
             </p>
           )}
           <article
@@ -135,12 +139,12 @@ export function PostEditor({ post }: { post?: Post }) {
 
       {uploadError && (
         <p role="alert" className="text-destructive text-sm">
-          {uploadError}
+          {errors[uploadError]}
         </p>
       )}
       {state?.field === "form" && (
         <p role="alert" className="text-destructive text-sm">
-          {state.error}
+          {errors[state.error]}
         </p>
       )}
 
@@ -152,10 +156,10 @@ export function PostEditor({ post }: { post?: Post }) {
           variant="outline"
           disabled={saving}
         >
-          儲存草稿
+          {editor.saveDraft}
         </Button>
         <Button type="submit" name="status" value="published" disabled={saving}>
-          發佈
+          {editor.publish}
         </Button>
       </div>
     </form>

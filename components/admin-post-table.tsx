@@ -1,7 +1,7 @@
 import {
-  formatUpdatedAt,
   PostActions,
   PostStatusBadge,
+  UpdatedAt,
 } from "@/components/post-actions";
 import {
   Table,
@@ -11,18 +11,25 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { PostSummary } from "@/lib/posts";
 
-export function AdminPostTable({ posts }: { posts: Array<PostSummary> }) {
+export function AdminPostTable({
+  posts,
+  columns,
+}: {
+  posts: Array<PostSummary>;
+  columns: Dictionary["admin"]["columns"];
+}) {
   return (
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>標題</TableHead>
-          <TableHead>狀態</TableHead>
-          <TableHead>更新時間</TableHead>
+          <TableHead>{columns.title}</TableHead>
+          <TableHead>{columns.status}</TableHead>
+          <TableHead>{columns.updatedAt}</TableHead>
           <TableHead>
-            <span className="sr-only">操作</span>
+            <span className="sr-only">{columns.actions}</span>
           </TableHead>
         </TableRow>
       </TableHeader>
@@ -35,7 +42,7 @@ export function AdminPostTable({ posts }: { posts: Array<PostSummary> }) {
             <TableCell>
               <PostStatusBadge status={post.status} />
             </TableCell>
-            <TableCell>{formatUpdatedAt(post.updatedAt)}</TableCell>
+            <TableCell><UpdatedAt date={post.updatedAt} /></TableCell>
             <TableCell>
               <div className="flex justify-end gap-2">
                 <PostActions post={post} />

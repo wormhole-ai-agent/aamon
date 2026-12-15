@@ -9,7 +9,7 @@ export async function POST(request: Request) {
   const form = await request.formData().catch(() => null);
   const file = form?.get("file");
   if (file === undefined || file === null || typeof file === "string") {
-    return Response.json({ error: "請選擇檔案" }, { status: 400 });
+    return Response.json({ error: "no-file" }, { status: 400 });
   }
   const result = await uploadImage(env.MEDIA, file);
   if (!result.ok) {

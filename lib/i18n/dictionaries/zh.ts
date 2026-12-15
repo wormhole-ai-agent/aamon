@@ -1,0 +1,76 @@
+import type { Dictionary } from "./zh-TW";
+
+export const zh = {
+  site: {
+    description: "Aamon 的博客",
+  },
+  preferences: {
+    language: "语言",
+    theme: "外观",
+    themes: { light: "浅色", dark: "深色", system: "跟随系统" },
+  },
+  home: {
+    empty: "还没有文章。",
+  },
+  post: {
+    back: "← 返回",
+  },
+  share: {
+    label: "分享",
+    copyLink: "复制链接",
+    more: "更多⋯",
+  },
+  notFound: {
+    title: "找不到页面",
+    heading: "找不到这个页面",
+    body: "网址可能输错了，或这篇文章已经下架。",
+    home: "回到首页",
+  },
+  admin: {
+    title: "管理后台",
+    viewSite: "查看网站",
+    posts: "文章",
+    newPost: "新建文章",
+    editPost: "编辑文章",
+    empty: "还没有文章，点击「新建文章」开始写第一篇。",
+    columns: {
+      title: "标题",
+      status: "状态",
+      updatedAt: "更新时间",
+      actions: "操作",
+    },
+    status: { published: "已发布", draft: "草稿" },
+    view: "查看",
+    edit: "编辑",
+    delete: {
+      trigger: "删除",
+      title: (title: string) => `删除「${title}」？`,
+      description: "此操作无法撤销。",
+      confirm: "删除文章",
+      cancel: "取消",
+    },
+    editor: {
+      title: "标题",
+      slug: "网址（留空自动生成）",
+      excerpt: "摘要",
+      content: "内容",
+      write: "编辑",
+      preview: "预览",
+      loading: "加载中…",
+      saveDraft: "保存草稿",
+      publish: "发布",
+    },
+    errors: {
+      "title-required": "请输入标题",
+      "slug-invalid": "网址只能包含小写英文、数字与连字符",
+      invalid: "输入有误",
+      "not-found": "找不到文章",
+      "slug-taken": "此网址已被使用",
+      "no-file": "请选择文件",
+      "unsupported-type": "仅支持 PNG / JPEG / WebP / GIF",
+      "too-large": "图片不可超过 5 MB",
+      "upload-failed": "上传失败",
+      "upload-retry": "上传失败，请稍后再试",
+    },
+  },
+} satisfies Dictionary;

@@ -13,6 +13,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { useDictionary } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
 import {
   Drawer,
@@ -26,8 +27,6 @@ import {
 } from "@/components/ui/drawer";
 
 type DeletePostButtonProps = { id: number; title: string };
-
-const DESCRIPTION = "此操作無法復原。";
 
 function DeleteForm({
   id,
@@ -46,21 +45,22 @@ function DeleteForm({
 
 function DesktopDelete({ id, title }: DeletePostButtonProps) {
   const cancelRef = useRef<HTMLButtonElement>(null);
+  const labels = useDictionary().admin.delete;
   return (
     <AlertDialog>
       <AlertDialogTrigger render={<Button variant="destructive" size="sm" />}>
-        刪除
+        {labels.trigger}
       </AlertDialogTrigger>
       <AlertDialogContent initialFocus={cancelRef}>
         <AlertDialogHeader>
-          <AlertDialogTitle>刪除「{title}」？</AlertDialogTitle>
-          <AlertDialogDescription>{DESCRIPTION}</AlertDialogDescription>
+          <AlertDialogTitle>{labels.title(title)}</AlertDialogTitle>
+          <AlertDialogDescription>{labels.description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel ref={cancelRef}>取消</AlertDialogCancel>
+          <AlertDialogCancel ref={cancelRef}>{labels.cancel}</AlertDialogCancel>
           <DeleteForm id={id}>
             <AlertDialogAction type="submit" variant="destructive">
-              刪除文章
+              {labels.confirm}
             </AlertDialogAction>
           </DeleteForm>
         </AlertDialogFooter>
@@ -71,28 +71,29 @@ function DesktopDelete({ id, title }: DeletePostButtonProps) {
 
 function MobileDelete({ id, title }: DeletePostButtonProps) {
   const cancelRef = useRef<HTMLButtonElement>(null);
+  const labels = useDictionary().admin.delete;
   return (
     <Drawer>
       <DrawerTrigger render={<Button variant="destructive" size="sm" />}>
-        刪除
+        {labels.trigger}
       </DrawerTrigger>
       <DrawerContent initialFocus={cancelRef}>
         <DrawerHeader>
-          <DrawerTitle>刪除「{title}」？</DrawerTitle>
-          <DrawerDescription>{DESCRIPTION}</DrawerDescription>
+          <DrawerTitle>{labels.title(title)}</DrawerTitle>
+          <DrawerDescription>{labels.description}</DrawerDescription>
         </DrawerHeader>
         <div className="h-4" />
         <DrawerFooter>
           <DeleteForm id={id}>
             <Button type="submit" variant="destructive" size="lg">
-              刪除文章
+              {labels.confirm}
             </Button>
           </DeleteForm>
           <DrawerClose
             ref={cancelRef}
             render={<Button variant="outline" size="lg" />}
           >
-            取消
+            {labels.cancel}
           </DrawerClose>
         </DrawerFooter>
       </DrawerContent>

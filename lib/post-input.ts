@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { ErrorCode } from "./i18n/dictionaries";
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -12,7 +13,11 @@ export function slugify(text: string): string {
 }
 
 export const postInputSchema = z.object({
-  title: z.string().trim().min(1, "請輸入標題").max(200),
+  title: z
+    .string()
+    .trim()
+    .min(1, "title-required" satisfies ErrorCode)
+    .max(200),
   slug: z
     .string()
     .trim()
@@ -20,7 +25,7 @@ export const postInputSchema = z.object({
     .max(100)
     .refine(
       (value) => value === "" || SLUG_PATTERN.test(value),
-      "網址只能包含小寫英數與連字號",
+      "slug-invalid" satisfies ErrorCode,
     ),
   excerpt: z.string().trim().max(300),
   content: z.string().max(200_000),
@@ -28,6 +33,15 @@ export const postInputSchema = z.object({
 });
 
 export type PostInput = z.infer<typeof postInputSchema>;
+
+const FIELD_ERRORS: ReadonlyArray<ErrorCode> = [
+  "title-required",
+  "slug-invalid",
+];
+
+function toErrorCode(message: string | undefined): ErrorCode {
+  return FIELD_ERRORS.find((code) => code === message) ?? "invalid";
+}
 
 export function parsePostForm(formData: FormData) {
   const result = postInputSchema.safeParse({
@@ -42,7 +56,7 @@ export function parsePostForm(formData: FormData) {
     const key = issue?.path[0];
     return {
       ok: false as const,
-      error: issue?.message ?? "輸入有誤",
+      error: toErrorCode(issue?.message),
       field:
         key === "title"
           ? ("title" as const)

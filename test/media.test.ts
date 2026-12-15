@@ -20,13 +20,13 @@ test("拒絕非圖片類型與過大的檔案", async () => {
   const html = new File(["<b>x</b>"], "x.html", { type: "text/html" });
   expect(await uploadImage(env.MEDIA, html)).toEqual({
     ok: false,
-    error: "僅支援 PNG / JPEG / WebP / GIF",
+    error: "unsupported-type",
   });
   const big = new File([new Uint8Array(MAX_IMAGE_BYTES + 1)], "b.png", {
     type: "image/png",
   });
   expect(await uploadImage(env.MEDIA, big)).toEqual({
     ok: false,
-    error: "圖片不可超過 5 MB",
+    error: "too-large",
   });
 });

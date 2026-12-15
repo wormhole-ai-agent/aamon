@@ -1,33 +1,47 @@
+"use client";
+
 import Link from "next/link";
 import { DeletePostButton } from "@/components/delete-post-button";
+import { useDictionary, useLocale } from "@/components/i18n-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { LOCALE_META } from "@/lib/i18n/config";
+import { localizedPath } from "@/lib/i18n/routing";
 import type { PostSummary } from "@/lib/posts";
 
 export function PostStatusBadge({ status }: Pick<PostSummary, "status">) {
-  const published = status === "published";
+  const labels = useDictionary().admin.status;
   return (
-    <Badge variant={published ? "default" : "secondary"}>
-      {published ? "已發佈" : "草稿"}
+    <Badge variant={status === "published" ? "default" : "secondary"}>
+      {labels[status]}
     </Badge>
   );
 }
 
-export function formatUpdatedAt(date: Date): string {
-  return date.toLocaleString("zh-TW", { timeZone: "Asia/Taipei" });
+export function UpdatedAt({ date }: { date: Date }) {
+  const locale = useLocale();
+  return (
+    <time dateTime={date.toISOString()}>
+      {date.toLocaleString(LOCALE_META[locale].intl, {
+        timeZone: "Asia/Taipei",
+      })}
+    </time>
+  );
 }
 
 export function PostActions({ post }: { post: PostSummary }) {
+  const locale = useLocale();
+  const { admin } = useDictionary();
   return (
     <>
       {post.status === "published" && (
         <Button
           variant="outline"
           size="sm"
-          render={<Link href={`/posts/${post.slug}`} />}
+          render={<Link href={localizedPath(locale, `/posts/${post.slug}`)} />}
           nativeButton={false}
         >
-          檢視
+          {admin.view}
         </Button>
       )}
       <Button
@@ -36,7 +50,7 @@ export function PostActions({ post }: { post: PostSummary }) {
         render={<Link href={`/admin/posts/${post.id}`} />}
         nativeButton={false}
       >
-        編輯
+        {admin.edit}
       </Button>
       <DeletePostButton id={post.id} title={post.title} />
     </>

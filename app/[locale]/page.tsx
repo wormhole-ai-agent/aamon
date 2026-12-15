@@ -12,18 +12,32 @@ import {
 } from "@/components/ui/card";
 import { JsonLd } from "@/components/json-ld";
 import { getDb } from "@/db";
+import { LOCALE_META } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import { resolveLocaleParam } from "@/lib/i18n/request";
+import type { LocaleParams } from "@/lib/i18n/request";
+import { localizedPath } from "@/lib/i18n/routing";
+import { homeAlternates } from "@/lib/i18n/seo";
 import { listPublished } from "@/lib/posts";
-import { OPEN_GRAPH } from "@/lib/site";
+import { openGraphBase } from "@/lib/site";
 import { websiteGraph } from "@/lib/structured-data";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-  openGraph: { ...OPEN_GRAPH, type: "website", url: "/" },
-};
+export async function generateMetadata({
+  params,
+}: LocaleParams): Promise<Metadata> {
+  const locale = await resolveLocaleParam(params);
+  const url = localizedPath(locale);
+  return {
+    alternates: homeAlternates(locale),
+    openGraph: { ...openGraphBase(locale), type: "website", url },
+  };
+}
 
-export default async function Home() {
+export default async function Home({ params }: LocaleParams) {
+  const locale = await resolveLocaleParam(params);
+  const dictionary = getDictionary(locale);
   const posts = await listPublished(getDb());
 
   return (
@@ -31,12 +45,12 @@ export default async function Home() {
       <main className="mx-auto flex max-w-2xl flex-col gap-6 px-6 py-12">
         <h1 className="text-3xl font-semibold">Aamon</h1>
         {posts.length === 0 && (
-          <p className="text-muted-foreground">還沒有文章。</p>
+          <p className="text-muted-foreground">{dictionary.home.empty}</p>
         )}
         {posts.map((post) => (
           <Link
             key={post.id}
-            href={`/posts/${post.slug}`}
+            href={localizedPath(locale, `/posts/${post.slug}`)}
             transitionTypes={["nav-forward"]}
           >
             <Card>
@@ -45,16 +59,17 @@ export default async function Home() {
                   <CardTitle>{post.title}</CardTitle>
                 </PostTitleTransition>
                 <CardDescription>
-                  {post.publishedAt?.toLocaleDateString("zh-TW", {
-                    timeZone: "Asia/Taipei",
-                  })}
+                  {post.publishedAt?.toLocaleDateString(
+                    LOCALE_META[locale].intl,
+                    { timeZone: "Asia/Taipei" },
+                  )}
                   {post.excerpt && ` · ${post.excerpt}`}
                 </CardDescription>
               </CardHeader>
             </Card>
           </Link>
         ))}
-        <JsonLd data={websiteGraph()} />
+        <JsonLd data={websiteGraph(locale)} />
       </main>
     </DirectionalTransition>
   );

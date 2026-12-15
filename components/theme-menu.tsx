@@ -2,6 +2,7 @@
 
 import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
 import { useState } from "react";
+import { useDictionary } from "@/components/i18n-provider";
 import { ResponsiveMenu } from "@/components/responsive-menu";
 import { THEME_COOKIE, THEMES } from "@/lib/theme";
 import type { Theme } from "@/lib/theme";
@@ -12,12 +13,6 @@ const icons: Record<Theme, React.ReactNode> = {
   light: <SunIcon />,
   dark: <MoonIcon />,
   system: <MonitorIcon />,
-};
-
-const labels: Record<Theme, string> = {
-  light: "淺色",
-  dark: "深色",
-  system: "跟隨系統",
 };
 
 function applyTheme(theme: Theme) {
@@ -31,14 +26,15 @@ function applyTheme(theme: Theme) {
 
 export function ThemeMenu({ initialTheme }: { initialTheme: Theme }) {
   const [theme, setTheme] = useState(initialTheme);
+  const { preferences } = useDictionary();
   return (
     <ResponsiveMenu
       icon={icons[theme]}
-      label="外觀"
+      label={preferences.theme}
       value={theme}
       options={THEMES.map((value) => ({
         value,
-        label: labels[value],
+        label: preferences.themes[value],
         icon: icons[value],
       }))}
       onValueChange={(next) => {

@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getDb } from "@/db";
 import { isAdminAuthorized } from "@/lib/access";
+import type { ErrorCode } from "@/lib/i18n/dictionaries";
 import { renderMarkdown } from "@/lib/markdown";
 import { parseId, parsePostForm } from "@/lib/post-input";
 import { createPost, deletePost, updatePost } from "@/lib/posts";
@@ -15,7 +16,7 @@ async function requireAdmin() {
 }
 
 export type SavePostState = {
-  error: string;
+  error: ErrorCode;
   field: "title" | "slug" | "form";
   values: Record<string, string>;
 } | null;
@@ -47,7 +48,7 @@ export async function savePost(
   const id = parseId(rawId);
   if (rawId && id === null) {
     return {
-      error: "找不到文章",
+      error: "not-found",
       field: "form",
       values: submittedValues(formData),
     };
@@ -59,7 +60,7 @@ export async function savePost(
   if (!result.ok) {
     const slugTaken = result.reason === "slug-taken";
     return {
-      error: slugTaken ? "此網址已被使用" : "找不到文章",
+      error: slugTaken ? "slug-taken" : "not-found",
       field: slugTaken ? ("slug" as const) : ("form" as const),
       values: submittedValues(formData),
     };

@@ -1,6 +1,7 @@
 "use client";
 
 import { Share2Icon } from "lucide-react";
+import { useDictionary } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
 import {
   Drawer,
@@ -50,22 +51,27 @@ function useShareActions({ url, title }: ShareButtonProps) {
   };
 }
 
-const triggerContent = (
-  <>
-    <Share2Icon />
-    分享
-  </>
-);
+function TriggerContent() {
+  return (
+    <>
+      <Share2Icon />
+      {useDictionary().share.label}
+    </>
+  );
+}
 
 function DesktopShare(props: ShareButtonProps) {
   const { targets, copyLink, nativeShare } = useShareActions(props);
+  const labels = useDictionary().share;
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
-        {triggerContent}
+        <TriggerContent />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={copyLink}>複製連結</DropdownMenuItem>
+        <DropdownMenuItem onClick={copyLink}>
+          {labels.copyLink}
+        </DropdownMenuItem>
         {targets.map((target) => (
           <DropdownMenuItem
             key={target.label}
@@ -74,7 +80,9 @@ function DesktopShare(props: ShareButtonProps) {
             {target.label}
           </DropdownMenuItem>
         ))}
-        <DropdownMenuItem onClick={nativeShare}>更多⋯</DropdownMenuItem>
+        <DropdownMenuItem onClick={nativeShare}>
+          {labels.more}
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -82,19 +90,20 @@ function DesktopShare(props: ShareButtonProps) {
 
 function MobileShare(props: ShareButtonProps) {
   const { targets, copyLink, nativeShare } = useShareActions(props);
+  const labels = useDictionary().share;
   const row = <Button variant="outline" size="lg" />;
   return (
     <Drawer>
       <DrawerTrigger render={<Button variant="outline" size="sm" />}>
-        {triggerContent}
+        <TriggerContent />
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>分享</DrawerTitle>
+          <DrawerTitle>{labels.label}</DrawerTitle>
         </DrawerHeader>
         <nav className="flex flex-col gap-2 p-4">
           <DrawerClose render={row} onClick={copyLink}>
-            複製連結
+            {labels.copyLink}
           </DrawerClose>
           {targets.map((target) => (
             <DrawerClose
@@ -115,7 +124,7 @@ function MobileShare(props: ShareButtonProps) {
             </DrawerClose>
           ))}
           <DrawerClose render={row} onClick={nativeShare}>
-            更多⋯
+            {labels.more}
           </DrawerClose>
         </nav>
       </DrawerContent>

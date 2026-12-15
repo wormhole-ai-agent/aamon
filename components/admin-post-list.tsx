@@ -1,7 +1,7 @@
 import {
-  formatUpdatedAt,
   PostActions,
   PostStatusBadge,
+  UpdatedAt,
 } from "@/components/post-actions";
 import {
   Card,
@@ -23,7 +23,7 @@ export function AdminPostList({ posts }: { posts: Array<PostSummary> }) {
               <CardDescription>
                 <span className="flex items-center gap-2">
                   <PostStatusBadge status={post.status} />
-                  {formatUpdatedAt(post.updatedAt)}
+                  <UpdatedAt date={post.updatedAt} />
                 </span>
               </CardDescription>
             </CardHeader>

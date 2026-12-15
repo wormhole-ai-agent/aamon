@@ -25,7 +25,7 @@ test("slug 留空時由標題產生，純中文標題改用隨機碼", () => {
 test("空標題與不合法 slug 會回傳錯誤訊息", () => {
   expect(parsePostForm(form({ title: " ", status: "draft" }))).toEqual({
     ok: false,
-    error: "請輸入標題",
+    error: "title-required",
     field: "title",
   });
   const bad = parsePostForm(
