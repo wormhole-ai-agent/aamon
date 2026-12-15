@@ -14,10 +14,16 @@ export default function AdminLayout({
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-6 px-6 py-8">
       <nav className="flex items-center gap-4 border-b pb-4">
-        <Link href="/admin" className="font-semibold">
+        <Link
+          href="/admin"
+          className="font-semibold pointer-coarse:flex pointer-coarse:min-h-11 pointer-coarse:items-center"
+        >
           管理後台
         </Link>
-        <Link href="/" className="text-muted-foreground text-sm">
+        <Link
+          href="/"
+          className="text-muted-foreground text-sm pointer-coarse:flex pointer-coarse:min-h-11 pointer-coarse:items-center"
+        >
           查看網站
         </Link>
       </nav>

@@ -70,5 +70,12 @@ export default defineConfig({
         ],
       },
     },
+    {
+      files: ["lib/og-image.tsx"],
+      rules: {
+        "shadcn/no-inline-styles": "off",
+        "shadcn/no-raw-colors": "off",
+      },
+    },
   ],
 });

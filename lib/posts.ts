@@ -112,11 +112,14 @@ export async function updatePost(
   id: number,
   input: SaveInput,
 ): Promise<SaveResult> {
-  const current = await getById(db, id);
+  const [current, slugTaken] = await Promise.all([
+    getById(db, id),
+    isSlugTaken(db, input.slug, id),
+  ]);
   if (!current) {
     return { ok: false, reason: "not-found" };
   }
-  if (await isSlugTaken(db, input.slug, id)) {
+  if (slugTaken) {
     return { ok: false, reason: "slug-taken" };
   }
   const now = new Date();

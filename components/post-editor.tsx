@@ -30,6 +30,7 @@ export function PostEditor({ post }: { post?: Post }) {
     if (!file) {
       return;
     }
+    const at = textareaRef.current?.selectionStart ?? null;
     const body = new FormData();
     body.set("file", file);
     startTransition(async () => {
@@ -41,10 +42,11 @@ export function PostEditor({ post }: { post?: Post }) {
           return;
         }
         setUploadError(null);
-        const at = textareaRef.current?.selectionStart ?? content.length;
-        setContent(
-          `${content.slice(0, at)}![](${result.url})${content.slice(at)}`,
-        );
+        const image = `![](${result.url})`;
+        setContent((prev) => {
+          const index = at ?? prev.length;
+          return `${prev.slice(0, index)}${image}${prev.slice(index)}`;
+        });
       } catch {
         setUploadError("上傳失敗，請稍後再試");
       } finally {
@@ -112,15 +114,20 @@ export function PostEditor({ post }: { post?: Post }) {
         <TabsContent value="write">
           <Textarea
             ref={textareaRef}
+            aria-label="內容"
             value={content}
             onChange={(event) => setContent(event.target.value)}
             rows={20}
           />
         </TabsContent>
         <TabsContent value="preview">
-          {busy && <p className="text-muted-foreground text-sm">載入中…</p>}
+          {busy && (
+            <p role="status" className="text-muted-foreground text-sm">
+              載入中…
+            </p>
+          )}
           <article
-            className="prose max-w-none rounded-lg border p-4"
+            className="prose max-w-none rounded-lg border p-4 break-words"
             dangerouslySetInnerHTML={{ __html: previewHtml }}
           />
         </TabsContent>
