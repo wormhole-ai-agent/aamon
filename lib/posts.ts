@@ -7,7 +7,27 @@ import type { PostInput } from "./post-input";
 export type SaveResult =
   { ok: true; post: Post } | { ok: false; reason: "slug-taken" | "not-found" };
 
+export type PostSummary = Omit<Post, "content">;
+
 type SaveInput = PostInput & { slug: string };
+
+const summaryColumns = {
+  id: posts.id,
+  slug: posts.slug,
+  title: posts.title,
+  excerpt: posts.excerpt,
+  status: posts.status,
+  publishedAt: posts.publishedAt,
+  createdAt: posts.createdAt,
+  updatedAt: posts.updatedAt,
+};
+
+function isUniqueViolation(error: unknown): boolean {
+  const cause = error instanceof Error ? error.cause : undefined;
+  return [error, cause].some((value) =>
+    String(value).includes("UNIQUE constraint"),
+  );
+}
 
 async function isSlugTaken(
   db: Db,
@@ -25,17 +45,21 @@ async function isSlugTaken(
   return taken !== undefined;
 }
 
-export function listPublished(db: Db): Promise<Array<Post>> {
+export function listPublished(db: Db): Promise<Array<PostSummary>> {
   return db
-    .select()
+    .select(summaryColumns)
     .from(posts)
     .where(eq(posts.status, "published"))
     .orderBy(desc(posts.publishedAt))
     .all();
 }
 
-export function listAll(db: Db): Promise<Array<Post>> {
-  return db.select().from(posts).orderBy(desc(posts.updatedAt)).all();
+export function listAll(db: Db): Promise<Array<PostSummary>> {
+  return db
+    .select(summaryColumns)
+    .from(posts)
+    .orderBy(desc(posts.updatedAt))
+    .all();
 }
 
 export async function getPublishedBySlug(
@@ -63,17 +87,24 @@ export async function createPost(
     return { ok: false, reason: "slug-taken" };
   }
   const now = new Date();
-  const post = await db
-    .insert(posts)
-    .values({
-      ...input,
-      publishedAt: input.status === "published" ? now : null,
-      createdAt: now,
-      updatedAt: now,
-    })
-    .returning()
-    .get();
-  return { ok: true, post };
+  try {
+    const post = await db
+      .insert(posts)
+      .values({
+        ...input,
+        publishedAt: input.status === "published" ? now : null,
+        createdAt: now,
+        updatedAt: now,
+      })
+      .returning()
+      .get();
+    return { ok: true, post };
+  } catch (error) {
+    if (isUniqueViolation(error)) {
+      return { ok: false, reason: "slug-taken" };
+    }
+    throw error;
+  }
 }
 
 export async function updatePost(
@@ -91,13 +122,20 @@ export async function updatePost(
   const now = new Date();
   const publishedAt =
     input.status === "published" ? (current.publishedAt ?? now) : null;
-  const post = await db
-    .update(posts)
-    .set({ ...input, publishedAt, updatedAt: now })
-    .where(eq(posts.id, id))
-    .returning()
-    .get();
-  return { ok: true, post };
+  try {
+    const post = await db
+      .update(posts)
+      .set({ ...input, publishedAt, updatedAt: now })
+      .where(eq(posts.id, id))
+      .returning()
+      .get();
+    return { ok: true, post };
+  } catch (error) {
+    if (isUniqueViolation(error)) {
+      return { ok: false, reason: "slug-taken" };
+    }
+    throw error;
+  }
 }
 
 export async function deletePost(db: Db, id: number): Promise<void> {

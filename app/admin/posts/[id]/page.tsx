@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { PostEditor } from "@/components/post-editor";
 import { getDb } from "@/db";
+import { parseId } from "@/lib/post-input";
 import { getById } from "@/lib/posts";
 
 export const dynamic = "force-dynamic";
@@ -11,7 +12,8 @@ export default async function EditPostPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const post = await getById(getDb(), Number(id));
+  const postId = parseId(id);
+  const post = postId === null ? null : await getById(getDb(), postId);
   if (!post) {
     notFound();
   }

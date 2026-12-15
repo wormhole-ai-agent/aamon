@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { parsePostForm, slugify } from "../lib/post-input";
+import { parseId, parsePostForm, slugify } from "../lib/post-input";
 
 function form(fields: Record<string, string>) {
   const data = new FormData();
@@ -32,4 +32,14 @@ test("空標題與不合法 slug 會回傳錯誤訊息", () => {
     form({ title: "ok", slug: "Bad Slug!", status: "draft" }),
   );
   expect(bad.ok).toBe(false);
+});
+
+test("parseId 只接受正整數字串", () => {
+  expect(parseId("12")).toBe(12);
+  expect(parseId("")).toBeNull();
+  expect(parseId("abc")).toBeNull();
+  expect(parseId("0")).toBeNull();
+  expect(parseId("-1")).toBeNull();
+  expect(parseId("1.5")).toBeNull();
+  expect(parseId(null)).toBeNull();
 });

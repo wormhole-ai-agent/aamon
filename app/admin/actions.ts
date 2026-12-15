@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { getDb } from "@/db";
 import { isAdminAuthorized } from "@/lib/access";
 import { renderMarkdown } from "@/lib/markdown";
-import { parsePostForm } from "@/lib/post-input";
+import { parseId, parsePostForm } from "@/lib/post-input";
 import { createPost, deletePost, updatePost } from "@/lib/posts";
 
 async function requireAdmin() {
@@ -43,10 +43,19 @@ export async function savePost(
     };
   }
 
-  const id = Number(formData.get("id"));
-  const result = id
-    ? await updatePost(getDb(), id, parsed.data)
-    : await createPost(getDb(), parsed.data);
+  const rawId = formData.get("id");
+  const id = parseId(rawId);
+  if (rawId && id === null) {
+    return {
+      error: "找不到文章",
+      field: "form",
+      values: submittedValues(formData),
+    };
+  }
+  const result =
+    id === null
+      ? await createPost(getDb(), parsed.data)
+      : await updatePost(getDb(), id, parsed.data);
   if (!result.ok) {
     const slugTaken = result.reason === "slug-taken";
     return {
@@ -60,7 +69,10 @@ export async function savePost(
 
 export async function removePost(formData: FormData) {
   await requireAdmin();
-  await deletePost(getDb(), Number(formData.get("id")));
+  const id = parseId(formData.get("id"));
+  if (id !== null) {
+    await deletePost(getDb(), id);
+  }
   redirect("/admin");
 }
 

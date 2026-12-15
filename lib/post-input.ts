@@ -29,7 +29,6 @@ export const postInputSchema = z.object({
 
 export type PostInput = z.infer<typeof postInputSchema>;
 
-/** 解析表單；slug 留空時由標題產生，標題無法轉成英數時改用隨機碼 */
 export function parsePostForm(formData: FormData) {
   const result = postInputSchema.safeParse({
     title: formData.get("title") ?? "",
@@ -57,4 +56,9 @@ export function parsePostForm(formData: FormData) {
     slugify(result.data.title) ||
     `post-${crypto.randomUUID().slice(0, 8)}`;
   return { ok: true as const, data: { ...result.data, slug } };
+}
+
+export function parseId(value: FormDataEntryValue | null): number | null {
+  const id = typeof value === "string" ? Number(value) : Number.NaN;
+  return Number.isSafeInteger(id) && id > 0 ? id : null;
 }

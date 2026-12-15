@@ -94,3 +94,21 @@ test("更新不存在的文章回傳 not-found，刪除後查不到", async ({ d
   await deletePost(db, created.post.id);
   expect(await getById(db, created.post.id)).toBeNull();
 });
+
+test("同時建立相同 slug：僅一筆成功，另一筆回報 slug-taken", async ({ db }) => {
+  const input = { ...base, slug: "race", status: "draft" as const };
+  const results = await Promise.all([
+    createPost(db, input),
+    createPost(db, input),
+  ]);
+  expect(results.filter((result) => result.ok)).toHaveLength(1);
+  expect(results.filter((result) => !result.ok)).toEqual([
+    { ok: false, reason: "slug-taken" },
+  ]);
+});
+
+test("列表查詢不含 content", async ({ db }) => {
+  await createPost(db, { ...base, slug: "s", status: "published" });
+  const [item] = await listPublished(db);
+  expect(item).not.toHaveProperty("content");
+});
