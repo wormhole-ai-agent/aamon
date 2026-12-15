@@ -1,17 +1,17 @@
 # Review 規則
 
-## 視為 Important（必須擋下）
+## 視為 Important（必擋）
 
-- `/admin` 路徑、Server Action 或 route handler 缺少 `isAdminAuthorized` / Access JWT 驗證。
-- Markdown 輸出未經 `lib/markdown.ts`（rehype-sanitize）就渲染成 HTML。
-- 修改 `db/schema.ts` 卻沒有對應的 `migrations/` 檔案。
-- 使用 `useEffect`、手寫 UI 元件取代 shadcn（base）。
-- R2 使用非 Standard 儲存類別（IA）。
+- `/admin` 路徑、Server Action 或 route handler 缺 `isAdminAuthorized` / Access JWT 驗證。
+- Markdown 未經 `lib/markdown.ts`（rehype-sanitize）即輸出為 HTML。
+- 改 `db/schema.ts` 無對應 `migrations/` 檔。
+- 使用 `useEffect`，或手寫 UI 元件取代 shadcn（base）。
+- R2 用非 Standard 儲存類別（IA）。
 - D1 / R2 測試以手寫假資料表取代實際 migrations。
-- 在 `if` 或 CI 中引入 watch 模式的測試指令。
+- hooks 或 CI 引入 watch 模式測試指令。
 
-## 降低噪音
+## 降噪
 
-- Nit 最多回報 3 則。
-- 不審查格式與 lint 已涵蓋的風格問題。
+- Nit 最多 3 則。
+- 不審 lint 與格式已涵蓋的風格問題。
 - 跳過：`migrations/meta/**`、`package-lock.json`、`components/ui/**`（shadcn 產生）。
