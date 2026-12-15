@@ -52,7 +52,7 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
-    "lint": "oxlint .",
+    "lint": "cf workers types && oxlint .",
     "format": "prettier --check .",
     "typecheck": "cf workers types && tsc --noEmit",
     "test": "vitest run",

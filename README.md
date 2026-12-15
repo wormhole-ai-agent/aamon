@@ -56,7 +56,7 @@ aamon/
 | `npm run dev`       | 本機開發                         |
 | `npm run build`     | 建置 Worker 輸出                 |
 | `npm run start`     | 預覽建置結果                     |
-| `npm run lint`      | 跑 oxlint                        |
+| `npm run lint`      | 產生 cf 型別並跑 oxlint          |
 | `npm run format`    | 檢查 prettier 格式               |
 | `npm run typecheck` | 產生 cf 型別並跑 `tsc --noEmit`  |
 | `npm run test`      | 跑 vitest（不進 watch）          |
