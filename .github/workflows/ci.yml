@@ -83,5 +83,5 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
-      - run: npx cf d1 migrations apply 803b17cc-80f6-412e-a54f-fe9cbf14dbc3 --remote
+      - run: npx cf d1 migrations apply 803b17cc-80f6-412e-a54f-fe9cbf14dbc3
       - run: npm run deploy
