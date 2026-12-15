@@ -8,7 +8,6 @@ export type AccessVerifyOptions = {
   getKey: JWTVerifyGetKey;
 };
 
-/** 驗證 Cloudflare Access 簽發的 JWT（簽章、issuer、audience、效期） */
 export async function verifyAccessJwt(
   token: string | null | undefined,
   { teamDomain, audience, getKey }: AccessVerifyOptions,
@@ -36,7 +35,6 @@ function getRemoteKeys(teamDomain: string): JWTVerifyGetKey {
   return remoteKeys;
 }
 
-/** 本機開發跳過驗證；正式環境一律要求有效的 Access JWT */
 export async function isAdminAuthorized(headers: Headers): Promise<boolean> {
   if (import.meta.env.DEV) {
     return true;

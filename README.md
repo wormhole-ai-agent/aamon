@@ -25,8 +25,7 @@ D1 id 寫在 `cloudflare.config.ts`。本機開發略過 Access 驗證。
 
 ```text
 aamon/
-├── .agents/
-├── .claude/               # hooks、rules
+├── .claude/               # hooks、rules、skills
 ├── .github/               # CI
 ├── app/
 ├── components/

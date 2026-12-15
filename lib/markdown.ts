@@ -12,7 +12,6 @@ const processor = unified()
   .use(rehypeSanitize)
   .use(rehypeStringify);
 
-/** Markdown → 已消毒的 HTML（不允許原始 HTML，server 與 client 預覽共用） */
 export async function renderMarkdown(source: string): Promise<string> {
   return String(await processor.process(source));
 }
