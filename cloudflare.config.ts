@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => {
         notFoundHandling: "none",
         runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*"],
       },
-      domains: ["aamon.cc"],
+      domains: ["www.aamon.cc"],
       env: {
         ACCESS_TEAM_DOMAIN: bindings.text("wormhole777.cloudflareaccess.com"),
         ACCESS_AUD: bindings.text(

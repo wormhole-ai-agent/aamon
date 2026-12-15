@@ -5,6 +5,7 @@ import { MarkdownContent } from "@/components/markdown-content";
 import { ShareButton } from "@/components/share-button";
 import { getDb } from "@/db";
 import { getPublishedBySlug } from "@/lib/posts";
+import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -52,7 +53,7 @@ export default async function PostPage({ params }: Props) {
             })}
           </time>
           <ShareButton
-            url={`https://aamon.cc/posts/${post.slug}`}
+            url={`${SITE_URL}/posts/${post.slug}`}
             title={post.title}
           />
         </div>

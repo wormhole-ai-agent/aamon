@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, Geist_Mono } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const fontSans = DM_Sans({
@@ -13,7 +14,7 @@ const fontMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aamon.cc"),
+  metadataBase: new URL(SITE_URL),
   title: { default: "Aamon", template: "%s | Aamon" },
   description: "Aamon 的部落格",
 };
