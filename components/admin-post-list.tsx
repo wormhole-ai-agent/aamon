@@ -22,9 +22,11 @@ export function AdminPostList({ posts }: { posts: Array<PostSummary> }) {
             <CardHeader>
               <CardTitle>{post.title}</CardTitle>
               <CardDescription>
-                <span className="flex items-center gap-2">
-                  <PostStatusBadge status={post.status} />
-                  <PostLocales availableLocales={post.availableLocales} />
+                <span className="flex flex-col items-start gap-2">
+                  <span className="flex flex-wrap items-center gap-2">
+                    <PostStatusBadge status={post.status} />
+                    <PostLocales availableLocales={post.availableLocales} />
+                  </span>
                   <UpdatedAt date={post.updatedAt} />
                 </span>
               </CardDescription>

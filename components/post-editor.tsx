@@ -49,8 +49,10 @@ export function PostEditor({ post }: { post?: EditablePost }) {
 
   const errorLocale = state?.field === "title" ? state.locale : undefined;
   const [shownState, setShownState] = useState(state);
+  const [submissions, setSubmissions] = useState(0);
   if (state !== shownState) {
     setShownState(state);
+    setSubmissions((count) => count + 1);
     if (errorLocale) {
       setActiveLocale(errorLocale);
     }
@@ -101,7 +103,7 @@ export function PostEditor({ post }: { post?: EditablePost }) {
             <SelectTrigger>
               <SelectValue />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent align="end" alignItemWithTrigger={false}>
               {localeItems.map((item) => (
                 <SelectItem key={item.value} value={item.value}>
                   {item.label}
@@ -144,6 +146,7 @@ export function PostEditor({ post }: { post?: EditablePost }) {
               actions={
                 locale === sourceLocale ? null : (
                   <AiDraftButton
+                    key={submissions}
                     source={drafts[sourceLocale]}
                     from={sourceLocale}
                     to={locale}

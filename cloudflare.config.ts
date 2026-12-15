@@ -27,7 +27,7 @@ export default defineConfig(({ mode }) => {
           : {
               ASSETS: bindings.assets(),
               IMAGES: bindings.images(),
-              AI: bindings.ai(),
+              AI: bindings.ai({ dev: { remote: true } }),
             }),
         DB: bindings.d1({
           id: "803b17cc-80f6-412e-a54f-fe9cbf14dbc3",
