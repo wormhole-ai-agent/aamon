@@ -4,6 +4,7 @@ export default defineConfig(({ mode }) => {
   const isTest = mode === "test";
 
   return {
+    accountId: "24522e2a40fde8551cc3b57e2aa8b30d",
     worker: defineWorker({
       name: "aamon",
       // 測試時 workerd 只需要 D1/R2 bindings，改用最小 stub 入口
