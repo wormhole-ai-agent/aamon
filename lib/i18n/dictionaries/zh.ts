@@ -30,6 +30,23 @@ export const zh = {
     body: "网址可能输错了，或这篇文章已经下架。",
     home: "回到首页",
   },
+  error: {
+    title: "发生错误",
+    heading: "页面加载失败",
+    body: "请稍后再试，若持续发生再反馈给我。",
+    retry: "重新加载",
+  },
+  about: {
+    title: "关于",
+    heading: "关于 Aamon",
+    intro: "这里是 Aamon 的个人介绍，内容整理中。",
+    sections: [
+      {
+        heading: "我在做什么",
+        body: "（待补）Web 开发、Cloudflare 与 AI 工具的实践与心得。",
+      },
+    ],
+  },
   admin: {
     title: "管理后台",
     viewSite: "查看网站",

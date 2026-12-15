@@ -78,7 +78,7 @@ export default async function PostPage({ params }: Props) {
         <Link
           href={localizedPath(locale)}
           transitionTypes={["nav-back"]}
-          className="text-muted-foreground self-start text-sm pointer-coarse:flex pointer-coarse:min-h-11 pointer-coarse:items-center"
+          className="text-muted-foreground inline-flex min-h-6 items-center self-start text-sm pointer-coarse:min-h-11"
         >
           {dictionary.post.back}
         </Link>

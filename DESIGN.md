@@ -183,7 +183,7 @@ Aamon 是一本安靜的線上筆記本：純白畫布、墨黑文字、一欄 6
 
 - **文章內文：** Tailwind Typography `prose`，`max-w-none` 填滿 672px 欄寬，`break-words` 防止長網址溢出。編輯器預覽區同樣使用 prose，外加圓角 16px 細框與 16px 內距。
 - **Badge：** 全圓角膠囊（pill），高 20px、12px Medium；「已發佈」Ink Black、「草稿」Pewter。
-- **後台列表：** 桌面（≥ 768px）為表格；行動版改為卡片列表，操作收進 Drawer。刪除透過 AlertDialog 二次確認。
+- **後台列表：** 桌面（≥ 768px）為表格；行動版改為卡片列表，View／Edit／Delete 按鈕直接顯示在卡片底部。刪除需二次確認：桌面用 AlertDialog，行動版用底部 Drawer。
 
 ## 5. Layout Principles
 

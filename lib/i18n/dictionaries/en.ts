@@ -30,6 +30,23 @@ export const en = {
     body: "The URL may be mistyped, or the post has been taken down.",
     home: "Back to home",
   },
+  error: {
+    title: "Something went wrong",
+    heading: "This page failed to load",
+    body: "Please try again shortly. If it keeps happening, let me know.",
+    retry: "Try again",
+  },
+  about: {
+    title: "About",
+    heading: "About Aamon",
+    intro: "A short introduction to Aamon. Content coming soon.",
+    sections: [
+      {
+        heading: "What I do",
+        body: "(TBD) Hands-on notes on web development, Cloudflare and AI tools.",
+      },
+    ],
+  },
   admin: {
     title: "Admin",
     viewSite: "View site",

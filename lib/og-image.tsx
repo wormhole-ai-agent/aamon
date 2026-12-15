@@ -1,6 +1,7 @@
+import { waitUntil } from "cloudflare:workers";
 import { ImageResponse } from "next/og";
 import type { Locale } from "./i18n/config";
-import { SITE_NAME } from "./site";
+import { SITE_NAME, SITE_URL } from "./site";
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -58,4 +59,24 @@ export async function renderOgImage(
         : [],
     },
   );
+}
+
+declare global {
+  interface CacheStorage {
+    default: Cache;
+  }
+}
+
+export async function cachedOgImage(
+  key: string,
+  render: () => Promise<Response>,
+): Promise<Response> {
+  const cacheKey = new Request(`${SITE_URL}/__og/${encodeURIComponent(key)}`);
+  const hit = await caches.default.match(cacheKey);
+  if (hit) {
+    return hit;
+  }
+  const response = await render();
+  waitUntil(caches.default.put(cacheKey, response.clone()));
+  return response;
 }

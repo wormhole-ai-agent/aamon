@@ -64,7 +64,7 @@ export default async function Home({ params }: LocaleParams) {
             }
             transitionTypes={["nav-forward"]}
           >
-            <Card>
+            <Card interactive>
               <CardHeader>
                 <PostTitleTransition slug={post.slug}>
                   <CardTitle>{post.title}</CardTitle>

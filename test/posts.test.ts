@@ -6,8 +6,10 @@ import {
   deletePost,
   getById,
   getPublishedBySlug,
+  getPublishedSummaryBySlug,
   listAll,
   listPublished,
+  listPublishedByLocale,
   updatePost,
 } from "../lib/posts";
 import { test } from "./fixtures";
@@ -178,4 +180,25 @@ test("同時建立相同 slug：僅一筆成功，另一筆回報 slug-taken", a
     "SELECT COUNT(*) AS count FROM post_translations",
   ).first<{ count: number }>();
   expect(count?.count).toBe(1);
+});
+
+test("一次查詢取得各語言列表，與單語查詢一致；摘要查詢不含內文", async ({
+  db,
+}) => {
+  await createPost(
+    db,
+    input({
+      slug: "multi",
+      status: "published",
+      translations: { "zh-TW": zhTW, en },
+    }),
+  );
+
+  const byLocale = await listPublishedByLocale(db);
+  expect(byLocale.en).toEqual(await listPublished(db, "en"));
+  expect(byLocale.zh[0]?.isFallback).toBe(true);
+
+  const summary = await getPublishedSummaryBySlug(db, "multi", "en");
+  expect(summary?.title).toBe("Title");
+  expect(summary).not.toHaveProperty("content");
 });

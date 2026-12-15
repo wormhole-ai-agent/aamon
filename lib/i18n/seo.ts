@@ -1,10 +1,16 @@
-import { LOCALES } from "./config";
+import { LOCALE_META, LOCALES } from "./config";
 import type { Locale } from "./config";
 import { localizedPath } from "./routing";
 
-function languageAlternates(path: string, locales: ReadonlyArray<Locale>) {
+export function languageAlternates(
+  path: string,
+  locales: ReadonlyArray<Locale>,
+) {
   return Object.fromEntries(
-    locales.map((locale) => [locale, localizedPath(locale, path)]),
+    locales.map((locale) => [
+      LOCALE_META[locale].htmlLang,
+      localizedPath(locale, path),
+    ]),
   );
 }
 
