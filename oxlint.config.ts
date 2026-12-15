@@ -18,10 +18,9 @@ export default defineConfig({
     "dist/**",
     "migrations/**",
     ".claude/**",
-    ".agents/**",
     "components/ui/**",
   ],
-  jsPlugins: ["@shadcn/lint"],
+  jsPlugins: ["@shadcn/lint", "./lint/plugin.js"],
   rules: {
     "no-restricted-imports": [
       "error",
@@ -36,6 +35,8 @@ export default defineConfig({
         ],
       },
     ],
+    "aamon/no-comments": "error",
+    "aamon/no-img": "error",
     "shadcn/no-restyle": "error",
     "shadcn/no-raw-colors": "error",
     "shadcn/no-arbitrary-values": "error",
@@ -67,6 +68,13 @@ export default defineConfig({
           "error",
           { checksVoidReturn: { attributes: false } },
         ],
+      },
+    },
+    {
+      files: ["lib/og-image.tsx"],
+      rules: {
+        "shadcn/no-inline-styles": "off",
+        "shadcn/no-raw-colors": "off",
       },
     },
   ],

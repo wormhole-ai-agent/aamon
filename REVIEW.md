@@ -5,7 +5,7 @@
 - `/admin` 路徑、Server Action 或 route handler 缺 `isAdminAuthorized` / Access JWT 驗證。
 - Markdown 未經 `lib/markdown.ts`（rehype-sanitize）即輸出為 HTML。
 - 改 `db/schema.ts` 無對應 `migrations/` 檔。
-- 使用 `useEffect`，或手寫 UI 元件取代 shadcn（base）。
+- 手寫 UI 元件取代 shadcn（base）。
 - R2 用非 Standard 儲存類別（IA）。
 - D1 / R2 測試以手寫假資料表取代實際 migrations。
 - hooks 或 CI 引入 watch 模式測試指令。

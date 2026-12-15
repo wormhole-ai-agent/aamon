@@ -1,7 +1,16 @@
 "use client";
 
 import { Share2Icon } from "lucide-react";
+import { useDictionary } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,10 +20,10 @@ import {
 
 type ShareButtonProps = { url: string; title: string };
 
-export function ShareButton({ url, title }: ShareButtonProps) {
+function shareTargets(url: string, title: string) {
   const encodedUrl = encodeURIComponent(url);
   const encodedTitle = encodeURIComponent(title);
-  const targets = [
+  return [
     {
       label: "X",
       href: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
@@ -28,27 +37,41 @@ export function ShareButton({ url, title }: ShareButtonProps) {
       href: `https://social-plugins.line.me/lineit/share?url=${encodedUrl}`,
     },
   ];
+}
 
-  async function nativeShare() {
-    if (typeof navigator.share === "function") {
-      await navigator.share({ url, title }).catch(() => undefined);
-      return true;
-    }
-    return false;
-  }
+function useShareActions({ url, title }: ShareButtonProps) {
+  return {
+    targets: shareTargets(url, title),
+    copyLink: () => navigator.clipboard.writeText(url),
+    nativeShare: async () => {
+      if (typeof navigator.share === "function") {
+        await navigator.share({ url, title }).catch(() => undefined);
+      }
+    },
+  };
+}
 
-  async function copyLink() {
-    await navigator.clipboard.writeText(url);
-  }
+function TriggerContent() {
+  return (
+    <>
+      <Share2Icon />
+      {useDictionary().share.label}
+    </>
+  );
+}
 
+function DesktopShare(props: ShareButtonProps) {
+  const { targets, copyLink, nativeShare } = useShareActions(props);
+  const labels = useDictionary().share;
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
-        <Share2Icon />
-        分享
+        <TriggerContent />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={copyLink}>複製連結</DropdownMenuItem>
+        <DropdownMenuItem onClick={copyLink}>
+          {labels.copyLink}
+        </DropdownMenuItem>
         {targets.map((target) => (
           <DropdownMenuItem
             key={target.label}
@@ -57,8 +80,65 @@ export function ShareButton({ url, title }: ShareButtonProps) {
             {target.label}
           </DropdownMenuItem>
         ))}
-        <DropdownMenuItem onClick={nativeShare}>更多⋯</DropdownMenuItem>
+        <DropdownMenuItem onClick={nativeShare}>{labels.more}</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+  );
+}
+
+function MobileShare(props: ShareButtonProps) {
+  const { targets, copyLink, nativeShare } = useShareActions(props);
+  const labels = useDictionary().share;
+  const row = <Button variant="outline" size="lg" />;
+  return (
+    <Drawer>
+      <DrawerTrigger render={<Button variant="outline" size="sm" />}>
+        <TriggerContent />
+      </DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>{labels.label}</DrawerTitle>
+        </DrawerHeader>
+        <nav className="flex flex-col gap-2 p-4">
+          <DrawerClose render={row} onClick={copyLink}>
+            {labels.copyLink}
+          </DrawerClose>
+          {targets.map((target) => (
+            <DrawerClose
+              key={target.label}
+              nativeButton={false}
+              render={
+                <Button
+                  variant="outline"
+                  size="lg"
+                  nativeButton={false}
+                  render={
+                    <a href={target.href} target="_blank" rel="noreferrer" />
+                  }
+                />
+              }
+            >
+              {target.label}
+            </DrawerClose>
+          ))}
+          <DrawerClose render={row} onClick={nativeShare}>
+            {labels.more}
+          </DrawerClose>
+        </nav>
+      </DrawerContent>
+    </Drawer>
+  );
+}
+
+export function ShareButton(props: ShareButtonProps) {
+  return (
+    <>
+      <span className="hidden md:contents">
+        <DesktopShare {...props} />
+      </span>
+      <span className="contents md:hidden">
+        <MobileShare {...props} />
+      </span>
+    </>
   );
 }

@@ -1,3 +1,5 @@
+import type { ErrorCode } from "./i18n/dictionaries";
+
 const ALLOWED_TYPES: Record<string, string> = {
   "image/png": "png",
   "image/jpeg": "jpg",
@@ -8,7 +10,7 @@ const ALLOWED_TYPES: Record<string, string> = {
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
 export type UploadResult =
-  { ok: true; key: string } | { ok: false; error: string };
+  { ok: true; key: string } | { ok: false; error: ErrorCode };
 
 export async function uploadImage(
   bucket: R2Bucket,
@@ -16,10 +18,10 @@ export async function uploadImage(
 ): Promise<UploadResult> {
   const extension = ALLOWED_TYPES[file.type];
   if (!extension) {
-    return { ok: false, error: "僅支援 PNG / JPEG / WebP / GIF" };
+    return { ok: false, error: "unsupported-type" };
   }
   if (file.size > MAX_IMAGE_BYTES) {
-    return { ok: false, error: "圖片不可超過 5 MB" };
+    return { ok: false, error: "too-large" };
   }
 
   const key = `images/${crypto.randomUUID()}.${extension}`;

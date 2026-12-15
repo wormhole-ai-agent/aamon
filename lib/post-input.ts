@@ -1,6 +1,20 @@
 import { z } from "zod";
+import { isLocale, LOCALES } from "./i18n/config";
+import type { Locale } from "./i18n/config";
+import type { ErrorCode } from "./i18n/dictionaries";
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export const TRANSLATION_FIELDS = ["title", "excerpt", "content"] as const;
+
+export type TranslationField = (typeof TRANSLATION_FIELDS)[number];
+
+export function translationFieldName(
+  field: TranslationField,
+  locale: Locale,
+): string {
+  return `${field}.${locale}`;
+}
 
 export function slugify(text: string): string {
   return text
@@ -11,50 +25,130 @@ export function slugify(text: string): string {
     .slice(0, 80);
 }
 
-export const postInputSchema = z.object({
-  title: z.string().trim().min(1, "請輸入標題").max(200),
-  slug: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .max(100)
-    .refine(
-      (value) => value === "" || SLUG_PATTERN.test(value),
-      "網址只能包含小寫英數與連字號",
-    ),
+export const translationSchema = z.object({
+  title: z.string().trim().max(200),
   excerpt: z.string().trim().max(300),
   content: z.string().max(200_000),
-  status: z.enum(["draft", "published"]),
 });
 
-export type PostInput = z.infer<typeof postInputSchema>;
+export type Translation = z.infer<typeof translationSchema>;
 
-/** 解析表單；slug 留空時由標題產生，標題無法轉成英數時改用隨機碼 */
-export function parsePostForm(formData: FormData) {
+export type Translations = Partial<Record<Locale, Translation>>;
+
+const postInputSchema = z
+  .object({
+    slug: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .max(100)
+      .refine(
+        (value) => value === "" || SLUG_PATTERN.test(value),
+        "slug-invalid" satisfies ErrorCode,
+      ),
+    status: z.enum(["draft", "published"]),
+    sourceLocale: z.enum(LOCALES),
+    translations: z.object(
+      Object.fromEntries(LOCALES.map((locale) => [locale, translationSchema])),
+    ),
+  })
+  .superRefine((input, context) => {
+    for (const locale of LOCALES) {
+      const translation = input.translations[locale];
+      const required =
+        locale === input.sourceLocale || !isEmptyTranslation(translation);
+      if (required && translation?.title === "") {
+        context.addIssue({
+          code: "custom",
+          message: "title-required" satisfies ErrorCode,
+          path: ["translations", locale, "title"],
+        });
+      }
+    }
+  });
+
+export type PostInput = {
+  slug: string;
+  status: "draft" | "published";
+  sourceLocale: Locale;
+  translations: Translations;
+};
+
+export type PostFormError = {
+  error: ErrorCode;
+  field: "title" | "slug" | "form";
+  locale?: Locale;
+};
+
+function isEmptyTranslation(translation: Translation | undefined): boolean {
+  return TRANSLATION_FIELDS.every((field) => !translation?.[field]);
+}
+
+const FIELD_ERRORS: ReadonlyArray<ErrorCode> = [
+  "title-required",
+  "slug-invalid",
+];
+
+function toFormError(issue: z.core.$ZodIssue | undefined): PostFormError {
+  const error =
+    FIELD_ERRORS.find((code) => code === issue?.message) ?? "invalid";
+  const [key, locale] = issue?.path ?? [];
+  if (key === "slug") {
+    return { error, field: "slug" };
+  }
+  if (key === "translations" && isLocale(locale)) {
+    return { error, field: "title", locale };
+  }
+  return { error, field: "form" };
+}
+
+function readTranslations(formData: FormData) {
+  return Object.fromEntries(
+    LOCALES.map((locale) => [
+      locale,
+      Object.fromEntries(
+        TRANSLATION_FIELDS.map((field) => [
+          field,
+          formData.get(translationFieldName(field, locale)) ?? "",
+        ]),
+      ),
+    ]),
+  );
+}
+
+export function parsePostForm(
+  formData: FormData,
+): { ok: true; data: PostInput } | ({ ok: false } & PostFormError) {
   const result = postInputSchema.safeParse({
-    title: formData.get("title") ?? "",
     slug: formData.get("slug") ?? "",
-    excerpt: formData.get("excerpt") ?? "",
-    content: formData.get("content") ?? "",
     status: formData.get("status") ?? "draft",
+    sourceLocale: formData.get("sourceLocale") ?? "",
+    translations: readTranslations(formData),
   });
   if (!result.success) {
-    const issue = result.error.issues[0];
-    const key = issue?.path[0];
-    return {
-      ok: false as const,
-      error: issue?.message ?? "輸入有誤",
-      field:
-        key === "title"
-          ? ("title" as const)
-          : key === "slug"
-            ? ("slug" as const)
-            : ("form" as const),
-    };
+    return { ok: false, ...toFormError(result.error.issues[0]) };
   }
-  const slug =
-    result.data.slug ||
-    slugify(result.data.title) ||
+  const { slug, status, sourceLocale } = result.data;
+  const translations: Translations = Object.fromEntries(
+    LOCALES.flatMap((locale) => {
+      const translation = result.data.translations[locale];
+      return translation && !isEmptyTranslation(translation)
+        ? [[locale, translation]]
+        : [];
+    }),
+  );
+  const generatedSlug =
+    slug ||
+    slugify(translations.en?.title ?? "") ||
+    slugify(translations[sourceLocale]?.title ?? "") ||
     `post-${crypto.randomUUID().slice(0, 8)}`;
-  return { ok: true as const, data: { ...result.data, slug } };
+  return {
+    ok: true,
+    data: { slug: generatedSlug, status, sourceLocale, translations },
+  };
+}
+
+export function parseId(value: FormDataEntryValue | null): number | null {
+  const id = typeof value === "string" ? Number(value) : Number.NaN;
+  return Number.isSafeInteger(id) && id > 0 ? id : null;
 }

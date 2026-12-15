@@ -1,139 +1,172 @@
 "use client";
 
-import { useActionState, useRef, useState, useTransition } from "react";
-import { previewMarkdown, savePost } from "@/app/admin/actions";
+import { useActionState, useState } from "react";
+import { savePost } from "@/app/admin/actions";
+import { AiDraftButton } from "@/components/ai-draft-button";
+import { useDictionary } from "@/components/i18n-provider";
+import { PostTranslationFields } from "@/components/post-translation-fields";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Textarea } from "@/components/ui/textarea";
-import type { Post } from "@/db/schema";
+import { LOCALE_META, LOCALES, SOURCE_LOCALE } from "@/lib/i18n/config";
+import type { Locale } from "@/lib/i18n/config";
+import { TRANSLATION_FIELDS, translationFieldName } from "@/lib/post-input";
+import type { Translation } from "@/lib/post-input";
+import type { EditablePost } from "@/lib/posts";
 
-export function PostEditor({ post }: { post?: Post }) {
+const EMPTY: Translation = { title: "", excerpt: "", content: "" };
+
+const localeItems = LOCALES.map((value) => ({
+  value,
+  label: LOCALE_META[value].label,
+}));
+
+function initialDrafts(post?: EditablePost): Record<Locale, Translation> {
+  return {
+    "zh-TW": post?.translations["zh-TW"] ?? EMPTY,
+    zh: post?.translations.zh ?? EMPTY,
+    en: post?.translations.en ?? EMPTY,
+  };
+}
+
+export function PostEditor({ post }: { post?: EditablePost }) {
   const [state, action, saving] = useActionState(savePost, null);
-  const [content, setContent] = useState(post?.content ?? "");
-  const [previewHtml, setPreviewHtml] = useState("");
-  const [uploadError, setUploadError] = useState<string | null>(null);
-  const [busy, startTransition] = useTransition();
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const [drafts, setDrafts] = useState(() => initialDrafts(post));
+  const [sourceLocale, setSourceLocale] = useState<Locale>(
+    post?.sourceLocale ?? SOURCE_LOCALE,
+  );
+  const [activeLocale, setActiveLocale] = useState<Locale>(sourceLocale);
+  const { editor, errors } = useDictionary().admin;
 
-  function onTabChange(tab: string | number | null) {
-    if (tab !== "preview") {
-      return;
+  const errorLocale = state?.field === "title" ? state.locale : undefined;
+  const [shownState, setShownState] = useState(state);
+  const [submissions, setSubmissions] = useState(0);
+  if (state !== shownState) {
+    setShownState(state);
+    setSubmissions((count) => count + 1);
+    if (errorLocale) {
+      setActiveLocale(errorLocale);
     }
-    startTransition(async () => setPreviewHtml(await previewMarkdown(content)));
   }
-
-  function onUpload(event: React.ChangeEvent<HTMLInputElement>) {
-    const input = event.currentTarget;
-    const file = input.files?.[0];
-    if (!file) {
-      return;
-    }
-    const body = new FormData();
-    body.set("file", file);
-    startTransition(async () => {
-      try {
-        const response = await fetch("/admin/upload", { method: "POST", body });
-        const result: { url?: string; error?: string } = await response.json();
-        if (!response.ok || !result.url) {
-          setUploadError(result.error ?? "上傳失敗");
-          return;
-        }
-        setUploadError(null);
-        const at = textareaRef.current?.selectionStart ?? content.length;
-        setContent(
-          `${content.slice(0, at)}![](${result.url})${content.slice(at)}`,
-        );
-      } catch {
-        setUploadError("上傳失敗，請稍後再試");
-      } finally {
-        input.value = "";
-      }
-    });
-  }
-
-  const fieldError = (field: "title" | "slug") =>
-    state?.field === field ? (
-      <p role="alert" className="text-destructive text-sm">
-        {state.error}
-      </p>
-    ) : null;
 
   return (
     <form action={action} className="flex flex-col gap-4">
       {post && <input type="hidden" name="id" value={post.id} />}
-      <input type="hidden" name="content" value={content} />
+      {LOCALES.flatMap((locale) =>
+        TRANSLATION_FIELDS.map((field) => (
+          <input
+            key={translationFieldName(field, locale)}
+            type="hidden"
+            name={translationFieldName(field, locale)}
+            value={drafts[locale][field]}
+          />
+        )),
+      )}
 
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="title">標題</Label>
-        <Input
-          id="title"
-          name="title"
-          defaultValue={state?.values.title ?? post?.title}
-          required
-        />
-        {fieldError("title")}
-      </div>
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="slug">網址（留空自動產生）</Label>
-        <Input
-          id="slug"
-          name="slug"
-          defaultValue={state?.values.slug ?? post?.slug}
-          placeholder="my-post"
-        />
-        {fieldError("slug")}
-      </div>
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="excerpt">摘要</Label>
-        <Input
-          id="excerpt"
-          name="excerpt"
-          defaultValue={state?.values.excerpt ?? post?.excerpt}
-        />
-      </div>
-
-      <Tabs defaultValue="write" onValueChange={onTabChange}>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <TabsList>
-            <TabsTrigger value="write">編輯</TabsTrigger>
-            <TabsTrigger value="preview">預覽</TabsTrigger>
-          </TabsList>
-          <div className="w-64">
-            <Input
-              type="file"
-              accept="image/*"
-              onChange={onUpload}
-              disabled={busy}
-            />
-          </div>
+      <div className="flex flex-wrap items-start gap-4">
+        <div className="flex min-w-64 flex-1 flex-col gap-2">
+          <Label htmlFor="slug">{editor.slug}</Label>
+          <Input
+            id="slug"
+            name="slug"
+            defaultValue={state?.values.slug ?? post?.slug}
+            placeholder="my-post"
+            aria-invalid={state?.field === "slug"}
+          />
+          {state?.field === "slug" && (
+            <p role="alert" className="text-destructive text-sm">
+              {errors[state.error]}
+            </p>
+          )}
         </div>
-        <TabsContent value="write">
-          <Textarea
-            ref={textareaRef}
-            value={content}
-            onChange={(event) => setContent(event.target.value)}
-            rows={20}
-          />
-        </TabsContent>
-        <TabsContent value="preview">
-          {busy && <p className="text-muted-foreground text-sm">載入中…</p>}
-          <article
-            className="prose max-w-none rounded-lg border p-4"
-            dangerouslySetInnerHTML={{ __html: previewHtml }}
-          />
-        </TabsContent>
+        <div className="flex flex-col gap-2">
+          <Label>{editor.sourceLocale}</Label>
+          <Select
+            name="sourceLocale"
+            items={localeItems}
+            value={sourceLocale}
+            onValueChange={(next: Locale | null) => {
+              if (next) {
+                setSourceLocale(next);
+              }
+            }}
+          >
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent align="end" alignItemWithTrigger={false}>
+              {localeItems.map((item) => (
+                <SelectItem key={item.value} value={item.value}>
+                  {item.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      <Tabs
+        value={activeLocale}
+        onValueChange={(next: Locale) => setActiveLocale(next)}
+      >
+        <TabsList>
+          {LOCALES.map((locale) => (
+            <TabsTrigger key={locale} value={locale}>
+              {LOCALE_META[locale].label}
+              {locale === sourceLocale && (
+                <Badge variant="secondary">{editor.source}</Badge>
+              )}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        {LOCALES.map((locale) => (
+          <TabsContent key={locale} value={locale}>
+            <PostTranslationFields
+              locale={locale}
+              value={drafts[locale]}
+              update={(change) =>
+                setDrafts((previous) => ({
+                  ...previous,
+                  [locale]: {
+                    ...previous[locale],
+                    ...change(previous[locale]),
+                  },
+                }))
+              }
+              titleError={errorLocale === locale && state ? state.error : null}
+              actions={
+                locale === sourceLocale ? null : (
+                  <AiDraftButton
+                    key={submissions}
+                    source={drafts[sourceLocale]}
+                    from={sourceLocale}
+                    to={locale}
+                    onDraft={(translation) =>
+                      setDrafts((previous) => ({
+                        ...previous,
+                        [locale]: translation,
+                      }))
+                    }
+                  />
+                )
+              }
+            />
+          </TabsContent>
+        ))}
       </Tabs>
 
-      {uploadError && (
-        <p role="alert" className="text-destructive text-sm">
-          {uploadError}
-        </p>
-      )}
       {state?.field === "form" && (
         <p role="alert" className="text-destructive text-sm">
-          {state.error}
+          {errors[state.error]}
         </p>
       )}
 
@@ -145,10 +178,10 @@ export function PostEditor({ post }: { post?: Post }) {
           variant="outline"
           disabled={saving}
         >
-          儲存草稿
+          {editor.saveDraft}
         </Button>
         <Button type="submit" name="status" value="published" disabled={saving}>
-          發佈
+          {editor.publish}
         </Button>
       </div>
     </form>

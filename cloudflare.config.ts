@@ -7,7 +7,6 @@ export default defineConfig(({ mode }) => {
     accountId: "24522e2a40fde8551cc3b57e2aa8b30d",
     worker: defineWorker({
       name: "aamon",
-      // 測試時 workerd 只需要 D1/R2 bindings，改用最小 stub 入口
       entrypoint: isTest ? "./test/worker.ts" : "vinext/server/fetch-handler",
       compatibilityDate: "2026-12-15",
       compatibilityFlags: ["nodejs_compat"],
@@ -16,7 +15,7 @@ export default defineConfig(({ mode }) => {
         notFoundHandling: "none",
         runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*"],
       },
-      domains: ["aamon.cc"],
+      domains: ["www.aamon.cc"],
       env: {
         ACCESS_TEAM_DOMAIN: bindings.text("wormhole777.cloudflareaccess.com"),
         ACCESS_AUD: bindings.text(
@@ -25,7 +24,11 @@ export default defineConfig(({ mode }) => {
         MEDIA_BASE_URL: bindings.text("https://media.aamon.cc"),
         ...(isTest
           ? null
-          : { ASSETS: bindings.assets(), IMAGES: bindings.images() }),
+          : {
+              ASSETS: bindings.assets(),
+              IMAGES: bindings.images(),
+              AI: bindings.ai({ dev: { remote: true } }),
+            }),
         DB: bindings.d1({
           id: "803b17cc-80f6-412e-a54f-fe9cbf14dbc3",
           name: "aamon-db",
