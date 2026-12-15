@@ -1,0 +1,32 @@
+import { env } from "cloudflare:workers";
+import { expect, test } from "vitest";
+import { MAX_IMAGE_BYTES, uploadImage } from "../lib/media";
+
+test("合法圖片存入 R2 並帶 content-type", async () => {
+  const file = new File([new Uint8Array([1, 2, 3])], "a.png", {
+    type: "image/png",
+  });
+  const result = await uploadImage(env.MEDIA, file);
+  expect(result.ok).toBe(true);
+  if (!result.ok) {
+    return;
+  }
+  expect(result.key).toMatch(/^images\/[0-9a-f-]+\.png$/);
+  const stored = await env.MEDIA.head(result.key);
+  expect(stored?.httpMetadata?.contentType).toBe("image/png");
+});
+
+test("拒絕非圖片類型與過大的檔案", async () => {
+  const html = new File(["<b>x</b>"], "x.html", { type: "text/html" });
+  expect(await uploadImage(env.MEDIA, html)).toEqual({
+    ok: false,
+    error: "僅支援 PNG / JPEG / WebP / GIF",
+  });
+  const big = new File([new Uint8Array(MAX_IMAGE_BYTES + 1)], "b.png", {
+    type: "image/png",
+  });
+  expect(await uploadImage(env.MEDIA, big)).toEqual({
+    ok: false,
+    error: "圖片不可超過 5 MB",
+  });
+});

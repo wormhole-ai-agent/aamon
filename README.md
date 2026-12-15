@@ -1,11 +1,10 @@
-# vinext app
+# Aamon Blog
 
-This project was created with create-vinext-app.
+vinext + Cloudflare Workers + D1 + R2 的部落格，Markdown 文章、`/admin` 管理後台（Cloudflare Access）。
 
-## Scripts
+## 指令
 
-- `pnpm run dev` starts the vinext dev server.
-- `pnpm run build` builds the Cloudflare Worker output.
-- `pnpm run start` previews the built Worker locally.
-- `pnpm run deploy` deploys the Cloudflare Worker.
-
+- `npm run dev` 本機開發（admin 驗證在 dev 略過）
+- `npm run lint` / `npm run format` / `npm run typecheck` / `npm test` / `npm run build`
+- `npx drizzle-kit generate` 產生 migration；`npx cf d1 migrations apply aamon-db --local|--remote`
+- `npm run deploy` 部署（CI 於 main 自動執行）
