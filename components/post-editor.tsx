@@ -127,7 +127,7 @@ export function PostEditor({ post }: { post?: Post }) {
             </p>
           )}
           <article
-            className="prose max-w-none rounded-lg border p-4 break-words"
+            className="prose dark:prose-invert max-w-none rounded-lg border p-4 break-words"
             dangerouslySetInnerHTML={{ __html: previewHtml }}
           />
         </TabsContent>

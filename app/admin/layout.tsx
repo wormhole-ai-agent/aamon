@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PreferenceMenus } from "@/components/preference-menus";
 
 export const metadata: Metadata = {
   title: "管理後台",
@@ -26,6 +27,9 @@ export default function AdminLayout({
         >
           查看網站
         </Link>
+        <div className="ml-auto">
+          <PreferenceMenus />
+        </div>
       </nav>
       {children}
     </div>
