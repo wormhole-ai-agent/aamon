@@ -39,9 +39,17 @@ export function parsePostForm(formData: FormData) {
     status: formData.get("status") ?? "draft",
   });
   if (!result.success) {
+    const issue = result.error.issues[0];
+    const key = issue?.path[0];
     return {
       ok: false as const,
-      error: result.error.issues[0]?.message ?? "輸入有誤",
+      error: issue?.message ?? "輸入有誤",
+      field:
+        key === "title"
+          ? ("title" as const)
+          : key === "slug"
+            ? ("slug" as const)
+            : ("form" as const),
     };
   }
   const slug =

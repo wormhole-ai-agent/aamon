@@ -26,6 +26,7 @@ test("空標題與不合法 slug 會回傳錯誤訊息", () => {
   expect(parsePostForm(form({ title: " ", status: "draft" }))).toEqual({
     ok: false,
     error: "請輸入標題",
+    field: "title",
   });
   const bad = parsePostForm(
     form({ title: "ok", slug: "Bad Slug!", status: "draft" }),

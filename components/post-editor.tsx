@@ -1,11 +1,7 @@
 "use client";
 
 import { useActionState, useRef, useState, useTransition } from "react";
-import {
-  previewMarkdown,
-  savePost,
-  uploadImageAction,
-} from "@/app/admin/actions";
+import { previewMarkdown, savePost } from "@/app/admin/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -37,19 +33,32 @@ export function PostEditor({ post }: { post?: Post }) {
     const body = new FormData();
     body.set("file", file);
     startTransition(async () => {
-      const result = await uploadImageAction(body);
-      input.value = "";
-      if ("error" in result) {
-        setUploadError(result.error);
-        return;
+      try {
+        const response = await fetch("/admin/upload", { method: "POST", body });
+        const result: { url?: string; error?: string } = await response.json();
+        if (!response.ok || !result.url) {
+          setUploadError(result.error ?? "上傳失敗");
+          return;
+        }
+        setUploadError(null);
+        const at = textareaRef.current?.selectionStart ?? content.length;
+        setContent(
+          `${content.slice(0, at)}![](${result.url})${content.slice(at)}`,
+        );
+      } catch {
+        setUploadError("上傳失敗，請稍後再試");
+      } finally {
+        input.value = "";
       }
-      setUploadError(null);
-      const at = textareaRef.current?.selectionStart ?? content.length;
-      setContent(
-        `${content.slice(0, at)}![](${result.url})${content.slice(at)}`,
-      );
     });
   }
+
+  const fieldError = (field: "title" | "slug") =>
+    state?.field === field ? (
+      <p role="alert" className="text-destructive text-sm">
+        {state.error}
+      </p>
+    ) : null;
 
   return (
     <form action={action} className="flex flex-col gap-4">
@@ -58,24 +67,35 @@ export function PostEditor({ post }: { post?: Post }) {
 
       <div className="flex flex-col gap-2">
         <Label htmlFor="title">標題</Label>
-        <Input id="title" name="title" defaultValue={post?.title} required />
+        <Input
+          id="title"
+          name="title"
+          defaultValue={state?.values.title ?? post?.title}
+          required
+        />
+        {fieldError("title")}
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="slug">網址（留空自動產生）</Label>
         <Input
           id="slug"
           name="slug"
-          defaultValue={post?.slug}
+          defaultValue={state?.values.slug ?? post?.slug}
           placeholder="my-post"
         />
+        {fieldError("slug")}
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="excerpt">摘要</Label>
-        <Input id="excerpt" name="excerpt" defaultValue={post?.excerpt} />
+        <Input
+          id="excerpt"
+          name="excerpt"
+          defaultValue={state?.values.excerpt ?? post?.excerpt}
+        />
       </div>
 
       <Tabs defaultValue="write" onValueChange={onTabChange}>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <TabsList>
             <TabsTrigger value="write">編輯</TabsTrigger>
             <TabsTrigger value="preview">預覽</TabsTrigger>
@@ -98,6 +118,7 @@ export function PostEditor({ post }: { post?: Post }) {
           />
         </TabsContent>
         <TabsContent value="preview">
+          {busy && <p className="text-muted-foreground text-sm">載入中…</p>}
           <article
             className="prose max-w-none rounded-lg border p-4"
             dangerouslySetInnerHTML={{ __html: previewHtml }}
@@ -105,9 +126,15 @@ export function PostEditor({ post }: { post?: Post }) {
         </TabsContent>
       </Tabs>
 
-      {uploadError && <p className="text-destructive text-sm">{uploadError}</p>}
-      {state?.error && (
-        <p className="text-destructive text-sm">{state.error}</p>
+      {uploadError && (
+        <p role="alert" className="text-destructive text-sm">
+          {uploadError}
+        </p>
+      )}
+      {state?.field === "form" && (
+        <p role="alert" className="text-destructive text-sm">
+          {state.error}
+        </p>
       )}
 
       <div className="flex gap-2">

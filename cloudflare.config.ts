@@ -18,13 +18,17 @@ export default defineConfig(({ mode }) => {
       domains: ["aamon.cc"],
       env: {
         ACCESS_TEAM_DOMAIN: bindings.text("wormhole777.cloudflareaccess.com"),
-        // Access application 建立後填入其 AUD tag
-        ACCESS_AUD: bindings.text("TODO-access-aud"),
+        ACCESS_AUD: bindings.text(
+          "7d1bc74ea04880f1f47b4dacda10728d78b378a6bba0a5eb34aa9fa772ba3e08",
+        ),
         MEDIA_BASE_URL: bindings.text("https://media.aamon.cc"),
         ...(isTest
           ? null
           : { ASSETS: bindings.assets(), IMAGES: bindings.images() }),
-        DB: bindings.d1({ name: "aamon-db" }),
+        DB: bindings.d1({
+          id: "803b17cc-80f6-412e-a54f-fe9cbf14dbc3",
+          name: "aamon-db",
+        }),
         MEDIA: bindings.r2({ name: "aamon-media" }),
       },
     }),

@@ -67,7 +67,7 @@ jobs:
       - name: schema 與 migrations 不可漂移
         run: npx drizzle-kit check && npx drizzle-kit generate --name ci-drift && git diff --exit-code --stat -- migrations
       - name: migrations 可在本機 D1 套用
-        run: npx cf d1 migrations apply aamon-db --local
+        run: npx cf d1 migrations apply 803b17cc-80f6-412e-a54f-fe9cbf14dbc3 --local
 
   deploy:
     needs: [lint, format, typecheck, build, test, migrations]
@@ -84,5 +84,5 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
-      - run: npx cf d1 migrations apply aamon-db --remote
+      - run: npx cf d1 migrations apply 803b17cc-80f6-412e-a54f-fe9cbf14dbc3 --remote
       - run: npm run deploy
