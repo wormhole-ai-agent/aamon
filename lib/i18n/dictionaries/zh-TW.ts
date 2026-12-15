@@ -12,6 +12,8 @@ export const zhTW = {
   },
   post: {
     back: "← 返回",
+    fallbackNotice: (language: string) =>
+      `此文章尚無目前語言的版本，以下顯示${language}原文。`,
   },
   share: {
     label: "分享",
@@ -57,6 +59,8 @@ export const zhTW = {
       loading: "載入中…",
       saveDraft: "儲存草稿",
       publish: "發佈",
+      sourceLocale: "原文語言",
+      source: "原文",
     },
     errors: {
       "title-required": "請輸入標題",

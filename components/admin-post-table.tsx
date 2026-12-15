@@ -1,5 +1,6 @@
 import {
   PostActions,
+  PostLocales,
   PostStatusBadge,
   UpdatedAt,
 } from "@/components/post-actions";
@@ -37,12 +38,17 @@ export function AdminPostTable({
         {posts.map((post) => (
           <TableRow key={post.id}>
             <TableCell>
-              <div className="min-w-48 whitespace-normal">{post.title}</div>
+              <div className="flex min-w-48 flex-col gap-1 whitespace-normal">
+                {post.title}
+                <PostLocales availableLocales={post.availableLocales} />
+              </div>
             </TableCell>
             <TableCell>
               <PostStatusBadge status={post.status} />
             </TableCell>
-            <TableCell><UpdatedAt date={post.updatedAt} /></TableCell>
+            <TableCell>
+              <UpdatedAt date={post.updatedAt} />
+            </TableCell>
             <TableCell>
               <div className="flex justify-end gap-2">
                 <PostActions post={post} />

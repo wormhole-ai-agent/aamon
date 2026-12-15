@@ -1,5 +1,6 @@
 import {
   PostActions,
+  PostLocales,
   PostStatusBadge,
   UpdatedAt,
 } from "@/components/post-actions";
@@ -23,6 +24,7 @@ export function AdminPostList({ posts }: { posts: Array<PostSummary> }) {
               <CardDescription>
                 <span className="flex items-center gap-2">
                   <PostStatusBadge status={post.status} />
+                  <PostLocales availableLocales={post.availableLocales} />
                   <UpdatedAt date={post.updatedAt} />
                 </span>
               </CardDescription>

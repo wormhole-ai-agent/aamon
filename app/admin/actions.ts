@@ -4,9 +4,9 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getDb } from "@/db";
 import { isAdminAuthorized } from "@/lib/access";
-import type { ErrorCode } from "@/lib/i18n/dictionaries";
 import { renderMarkdown } from "@/lib/markdown";
 import { parseId, parsePostForm } from "@/lib/post-input";
+import type { PostFormError } from "@/lib/post-input";
 import { createPost, deletePost, updatePost } from "@/lib/posts";
 
 async function requireAdmin() {
@@ -15,19 +15,11 @@ async function requireAdmin() {
   }
 }
 
-export type SavePostState = {
-  error: ErrorCode;
-  field: "title" | "slug" | "form";
-  values: Record<string, string>;
-} | null;
+export type SavePostState =
+  (PostFormError & { values: { slug: string } }) | null;
 
-function submittedValues(formData: FormData): Record<string, string> {
-  return Object.fromEntries(
-    ["title", "slug", "excerpt"].map((key) => [
-      key,
-      String(formData.get(key) ?? ""),
-    ]),
-  );
+function submittedValues(formData: FormData) {
+  return { slug: String(formData.get("slug") ?? "") };
 }
 
 export async function savePost(
@@ -40,6 +32,7 @@ export async function savePost(
     return {
       error: parsed.error,
       field: parsed.field,
+      locale: parsed.locale,
       values: submittedValues(formData),
     };
   }

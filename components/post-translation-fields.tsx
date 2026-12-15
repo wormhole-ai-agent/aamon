@@ -1,0 +1,164 @@
+"use client";
+
+import { useRef, useState, useTransition } from "react";
+import { previewMarkdown } from "@/app/admin/actions";
+import { useDictionary } from "@/components/i18n-provider";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Textarea } from "@/components/ui/textarea";
+import { LOCALE_META } from "@/lib/i18n/config";
+import type { Locale } from "@/lib/i18n/config";
+import type { ErrorCode } from "@/lib/i18n/dictionaries";
+import type { Translation } from "@/lib/post-input";
+
+type PostTranslationFieldsProps = {
+  locale: Locale;
+  value: Translation;
+  update: (change: (previous: Translation) => Partial<Translation>) => void;
+  titleError: ErrorCode | null;
+  actions?: React.ReactNode;
+};
+
+type UploadOutcome = { url: string } | { error: ErrorCode };
+
+async function uploadImage(file: File): Promise<UploadOutcome> {
+  const body = new FormData();
+  body.set("file", file);
+  try {
+    const response = await fetch("/admin/upload", { method: "POST", body });
+    const result: { url?: string; error?: ErrorCode } = await response.json();
+    return response.ok && result.url
+      ? { url: result.url }
+      : { error: result.error ?? "upload-failed" };
+  } catch {
+    return { error: "upload-retry" };
+  }
+}
+
+export function PostTranslationFields({
+  locale,
+  value,
+  update,
+  titleError,
+  actions,
+}: PostTranslationFieldsProps) {
+  const { editor, errors } = useDictionary().admin;
+  const [previewHtml, setPreviewHtml] = useState("");
+  const [uploadError, setUploadError] = useState<ErrorCode | null>(null);
+  const [busy, startTransition] = useTransition();
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const id = (field: string) => `${field}-${locale}`;
+
+  function onTabChange(tab: string | number | null) {
+    if (tab === "preview") {
+      startTransition(async () =>
+        setPreviewHtml(await previewMarkdown(value.content)),
+      );
+    }
+  }
+
+  function onUpload(event: React.ChangeEvent<HTMLInputElement>) {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    if (!file) {
+      return;
+    }
+    const at = textareaRef.current?.selectionStart ?? value.content.length;
+    startTransition(async () => {
+      const result = await uploadImage(file);
+      input.value = "";
+      if ("error" in result) {
+        setUploadError(result.error);
+        return;
+      }
+      setUploadError(null);
+      const image = `![](${result.url})`;
+      update(({ content }) => ({
+        content: `${content.slice(0, at)}${image}${content.slice(at)}`,
+      }));
+    });
+  }
+
+  return (
+    <div lang={LOCALE_META[locale].htmlLang} className="flex flex-col gap-4">
+      <div className="flex flex-col gap-2">
+        <Label htmlFor={id("title")}>{editor.title}</Label>
+        <Input
+          id={id("title")}
+          value={value.title}
+          aria-invalid={titleError !== null}
+          onChange={(event) => {
+            const title = event.target.value;
+            update(() => ({ title }));
+          }}
+        />
+        {titleError && (
+          <p role="alert" className="text-destructive text-sm">
+            {errors[titleError]}
+          </p>
+        )}
+      </div>
+      <div className="flex flex-col gap-2">
+        <Label htmlFor={id("excerpt")}>{editor.excerpt}</Label>
+        <Input
+          id={id("excerpt")}
+          value={value.excerpt}
+          onChange={(event) => {
+            const excerpt = event.target.value;
+            update(() => ({ excerpt }));
+          }}
+        />
+      </div>
+
+      <Tabs defaultValue="write" onValueChange={onTabChange}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <TabsList>
+            <TabsTrigger value="write">{editor.write}</TabsTrigger>
+            <TabsTrigger value="preview">{editor.preview}</TabsTrigger>
+          </TabsList>
+          <div className="flex flex-wrap items-center gap-2">
+            {actions}
+            <div className="w-64">
+              <Input
+                type="file"
+                accept="image/*"
+                onChange={onUpload}
+                disabled={busy}
+              />
+            </div>
+          </div>
+        </div>
+        <TabsContent value="write">
+          <Textarea
+            ref={textareaRef}
+            aria-label={editor.content}
+            value={value.content}
+            onChange={(event) => {
+              const content = event.target.value;
+              update(() => ({ content }));
+            }}
+            rows={20}
+          />
+        </TabsContent>
+        <TabsContent value="preview">
+          {busy && (
+            <p role="status" className="text-muted-foreground text-sm">
+              {editor.loading}
+            </p>
+          )}
+          <article
+            className="prose dark:prose-invert max-w-none rounded-lg border p-4 break-words"
+            dangerouslySetInnerHTML={{ __html: previewHtml }}
+          />
+        </TabsContent>
+      </Tabs>
+
+      {uploadError && (
+        <p role="alert" className="text-destructive text-sm">
+          {errors[uploadError]}
+        </p>
+      )}
+    </div>
+  );
+}

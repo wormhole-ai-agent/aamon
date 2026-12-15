@@ -17,7 +17,7 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { resolveLocaleParam } from "@/lib/i18n/request";
 import type { LocaleParams } from "@/lib/i18n/request";
 import { localizedPath } from "@/lib/i18n/routing";
-import { homeAlternates } from "@/lib/i18n/seo";
+import { homeAlternates, postPath } from "@/lib/i18n/seo";
 import { listPublished } from "@/lib/posts";
 import { openGraphBase } from "@/lib/site";
 import { websiteGraph } from "@/lib/structured-data";
@@ -38,7 +38,7 @@ export async function generateMetadata({
 export default async function Home({ params }: LocaleParams) {
   const locale = await resolveLocaleParam(params);
   const dictionary = getDictionary(locale);
-  const posts = await listPublished(getDb());
+  const posts = await listPublished(getDb(), locale);
 
   return (
     <DirectionalTransition>
@@ -50,7 +50,12 @@ export default async function Home({ params }: LocaleParams) {
         {posts.map((post) => (
           <Link
             key={post.id}
-            href={localizedPath(locale, `/posts/${post.slug}`)}
+            href={localizedPath(locale, postPath(post.slug))}
+            lang={
+              post.isFallback
+                ? LOCALE_META[post.contentLocale].htmlLang
+                : undefined
+            }
             transitionTypes={["nav-forward"]}
           >
             <Card>

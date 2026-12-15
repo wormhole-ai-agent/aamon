@@ -80,9 +80,7 @@ function DesktopShare(props: ShareButtonProps) {
             {target.label}
           </DropdownMenuItem>
         ))}
-        <DropdownMenuItem onClick={nativeShare}>
-          {labels.more}
-        </DropdownMenuItem>
+        <DropdownMenuItem onClick={nativeShare}>{labels.more}</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

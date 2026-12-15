@@ -18,6 +18,20 @@ export function PostStatusBadge({ status }: Pick<PostSummary, "status">) {
   );
 }
 
+export function PostLocales({
+  availableLocales,
+}: Pick<PostSummary, "availableLocales">) {
+  return (
+    <span className="flex flex-wrap gap-1">
+      {availableLocales.map((locale) => (
+        <Badge key={locale} variant="outline">
+          {LOCALE_META[locale].label}
+        </Badge>
+      ))}
+    </span>
+  );
+}
+
 export function UpdatedAt({ date }: { date: Date }) {
   const locale = useLocale();
   return (

@@ -14,6 +14,8 @@ export const en = {
   },
   post: {
     back: "← Back",
+    fallbackNotice: (language: string) =>
+      `This post is not yet available in your language. Showing the original ${language} version.`,
   },
   share: {
     label: "Share",
@@ -59,6 +61,8 @@ export const en = {
       loading: "Loading…",
       saveDraft: "Save draft",
       publish: "Publish",
+      sourceLocale: "Original language",
+      source: "Original",
     },
     errors: {
       "title-required": "Enter a title",

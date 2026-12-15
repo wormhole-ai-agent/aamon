@@ -1,4 +1,4 @@
-import { LOCALES, SOURCE_LOCALE } from "./config";
+import { LOCALES } from "./config";
 import type { Locale } from "./config";
 import { localizedPath } from "./routing";
 
@@ -15,10 +15,22 @@ export function homeAlternates(locale: Locale) {
   };
 }
 
-export function sourcePostAlternates(slug: string) {
-  const path = `/posts/${slug}`;
+export function postPath(slug: string): string {
+  return `/posts/${slug}`;
+}
+
+export function postAlternates(post: {
+  slug: string;
+  sourceLocale: Locale;
+  contentLocale: Locale;
+  availableLocales: ReadonlyArray<Locale>;
+}) {
+  const path = postPath(post.slug);
   return {
-    canonical: localizedPath(SOURCE_LOCALE, path),
-    languages: languageAlternates(path, [SOURCE_LOCALE]),
+    canonical: localizedPath(post.contentLocale, path),
+    languages: {
+      ...languageAlternates(path, post.availableLocales),
+      "x-default": localizedPath(post.sourceLocale, path),
+    },
   };
 }

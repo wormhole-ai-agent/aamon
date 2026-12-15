@@ -14,6 +14,8 @@ export const zh = {
   },
   post: {
     back: "← 返回",
+    fallbackNotice: (language: string) =>
+      `这篇文章还没有当前语言的版本，以下显示${language}原文。`,
   },
   share: {
     label: "分享",
@@ -59,6 +61,8 @@ export const zh = {
       loading: "加载中…",
       saveDraft: "保存草稿",
       publish: "发布",
+      sourceLocale: "原文语言",
+      source: "原文",
     },
     errors: {
       "title-required": "请输入标题",

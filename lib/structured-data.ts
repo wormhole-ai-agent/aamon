@@ -1,8 +1,9 @@
-import type { Post } from "@/db/schema";
-import { LOCALE_META, SOURCE_LOCALE } from "./i18n/config";
+import { LOCALE_META } from "./i18n/config";
 import type { Locale } from "./i18n/config";
 import { getDictionary } from "./i18n/dictionaries";
 import { localizedPath } from "./i18n/routing";
+import { postPath } from "./i18n/seo";
+import type { LocalizedPost } from "./posts";
 import { AUTHOR_NAME, SITE_NAME, SITE_URL } from "./site";
 
 const websiteId = `${SITE_URL}/#website`;
@@ -33,8 +34,8 @@ export function websiteGraph(locale: Locale) {
   };
 }
 
-export function blogPostingGraph(post: Post) {
-  const url = `${SITE_URL}${localizedPath(SOURCE_LOCALE, `/posts/${post.slug}`)}`;
+export function blogPostingGraph(post: LocalizedPost) {
+  const url = `${SITE_URL}${localizedPath(post.contentLocale, postPath(post.slug))}`;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -45,7 +46,7 @@ export function blogPostingGraph(post: Post) {
         description: post.excerpt || undefined,
         url,
         mainEntityOfPage: url,
-        inLanguage: LOCALE_META[SOURCE_LOCALE].htmlLang,
+        inLanguage: LOCALE_META[post.contentLocale].htmlLang,
         datePublished: post.publishedAt?.toISOString(),
         dateModified: post.updatedAt.toISOString(),
         author: { "@id": authorId },
