@@ -2,7 +2,9 @@ import type { Dictionary } from "./zh-TW";
 
 export const zh = {
   site: {
-    description: "Aamon 的博客",
+    tagline: "软件开发与生活笔记",
+    description:
+      "Aamon 的个人博客：记录 Web 开发、Cloudflare、AI 工具的实践心得，以及阅读与生活随笔。",
   },
   preferences: {
     language: "语言",

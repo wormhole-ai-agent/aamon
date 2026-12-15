@@ -10,5 +10,5 @@ export const alt = SITE_NAME;
 
 export default async function Image({ params }: LocaleParams) {
   const locale = await resolveLocaleParam(params);
-  return renderOgImage(getDictionary(locale).site.description, locale);
+  return renderOgImage(getDictionary(locale).site.tagline, locale);
 }

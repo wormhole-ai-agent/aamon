@@ -1,6 +1,8 @@
 export const zhTW = {
   site: {
-    description: "Aamon 的部落格",
+    tagline: "軟體開發與生活筆記",
+    description:
+      "Aamon 的個人部落格：記錄 Web 開發、Cloudflare、AI 工具的實作心得，以及閱讀與生活隨筆。",
   },
   preferences: {
     language: "語言",

@@ -2,7 +2,9 @@ import type { Dictionary } from "./zh-TW";
 
 export const en = {
   site: {
-    description: "Aamon's blog",
+    tagline: "Notes on software and life",
+    description:
+      "Aamon's personal blog — hands-on notes on web development, Cloudflare and AI tools, plus essays on reading and life.",
   },
   preferences: {
     language: "Language",

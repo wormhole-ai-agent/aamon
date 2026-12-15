@@ -4,7 +4,7 @@ import { getDictionary } from "./i18n/dictionaries";
 import { localizedPath } from "./i18n/routing";
 import { postPath } from "./i18n/seo";
 import type { LocalizedPost } from "./posts";
-import { AUTHOR_NAME, SITE_NAME, SITE_URL } from "./site";
+import { AUTHOR_NAME, SITE_NAME, SITE_URL, siteTitle } from "./site";
 
 const websiteId = `${SITE_URL}/#website`;
 const authorId = `${SITE_URL}/#author`;
@@ -24,6 +24,7 @@ export function websiteGraph(locale: Locale) {
         "@type": "WebSite",
         "@id": websiteId,
         name: SITE_NAME,
+        alternateName: siteTitle(locale),
         url: `${SITE_URL}${localizedPath(locale)}`,
         description: getDictionary(locale).site.description,
         inLanguage: LOCALE_META[locale].htmlLang,
