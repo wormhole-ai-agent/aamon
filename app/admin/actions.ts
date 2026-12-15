@@ -1,13 +1,19 @@
 "use server";
 
+import { env } from "cloudflare:workers";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getDb } from "@/db";
 import { isAdminAuthorized } from "@/lib/access";
 import { renderMarkdown } from "@/lib/markdown";
-import { parseId, parsePostForm } from "@/lib/post-input";
+import { isLocale } from "@/lib/i18n/config";
+import type { Locale } from "@/lib/i18n/config";
+import type { ErrorCode } from "@/lib/i18n/dictionaries";
+import { parseId, parsePostForm, translationSchema } from "@/lib/post-input";
+import type { Translation } from "@/lib/post-input";
 import type { PostFormError } from "@/lib/post-input";
 import { createPost, deletePost, updatePost } from "@/lib/posts";
+import { translatePost, workersAiGenerator } from "@/lib/translate";
 
 async function requireAdmin() {
   if (!(await isAdminAuthorized(await headers()))) {
@@ -73,4 +79,37 @@ export async function removePost(formData: FormData) {
 export async function previewMarkdown(source: string): Promise<string> {
   await requireAdmin();
   return renderMarkdown(source);
+}
+
+export type TranslateDraftResult =
+  { ok: true; translation: Translation } | { ok: false; error: ErrorCode };
+
+export async function translateDraft(
+  source: Translation,
+  from: Locale,
+  to: Locale,
+): Promise<TranslateDraftResult> {
+  await requireAdmin();
+  const parsed = translationSchema.safeParse(source);
+  if (!parsed.success || !isLocale(from) || !isLocale(to) || from === to) {
+    return { ok: false, error: "invalid" };
+  }
+  if (parsed.data.title === "" && parsed.data.content.trim() === "") {
+    return { ok: false, error: "source-empty" };
+  }
+  const ai = "AI" in env ? env.AI : undefined;
+  if (!ai) {
+    return { ok: false, error: "translate-failed" };
+  }
+  try {
+    const translation = await translatePost(
+      parsed.data,
+      from,
+      to,
+      workersAiGenerator(ai),
+    );
+    return { ok: true, translation };
+  } catch {
+    return { ok: false, error: "translate-failed" };
+  }
 }

@@ -63,6 +63,10 @@ export const en = {
       publish: "Publish",
       sourceLocale: "Original language",
       source: "Original",
+      aiDraft: "AI draft",
+      translating: "Translating…",
+      aiDraftHint:
+        "The AI draft replaces this language's current content. Review it before saving.",
     },
     errors: {
       "title-required": "Enter a title",
@@ -76,6 +80,8 @@ export const en = {
       "too-large": "Images must be 5 MB or smaller",
       "upload-failed": "Upload failed",
       "upload-retry": "Upload failed, please try again later",
+      "source-empty": "The original has no content to translate yet",
+      "translate-failed": "AI translation failed, please try again later",
     },
   },
 } satisfies Dictionary;

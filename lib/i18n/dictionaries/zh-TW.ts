@@ -61,6 +61,9 @@ export const zhTW = {
       publish: "發佈",
       sourceLocale: "原文語言",
       source: "原文",
+      aiDraft: "AI 草稿",
+      translating: "翻譯中…",
+      aiDraftHint: "AI 草稿會覆蓋此語言目前的內容，送出前請校對。",
     },
     errors: {
       "title-required": "請輸入標題",
@@ -73,6 +76,8 @@ export const zhTW = {
       "too-large": "圖片不可超過 5 MB",
       "upload-failed": "上傳失敗",
       "upload-retry": "上傳失敗，請稍後再試",
+      "source-empty": "原文尚無內容可翻譯",
+      "translate-failed": "AI 翻譯失敗，請稍後再試",
     },
   },
 };

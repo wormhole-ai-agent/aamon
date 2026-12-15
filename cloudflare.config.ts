@@ -24,7 +24,11 @@ export default defineConfig(({ mode }) => {
         MEDIA_BASE_URL: bindings.text("https://media.aamon.cc"),
         ...(isTest
           ? null
-          : { ASSETS: bindings.assets(), IMAGES: bindings.images() }),
+          : {
+              ASSETS: bindings.assets(),
+              IMAGES: bindings.images(),
+              AI: bindings.ai(),
+            }),
         DB: bindings.d1({
           id: "803b17cc-80f6-412e-a54f-fe9cbf14dbc3",
           name: "aamon-db",

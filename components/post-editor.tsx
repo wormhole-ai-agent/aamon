@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { savePost } from "@/app/admin/actions";
+import { AiDraftButton } from "@/components/ai-draft-button";
 import { useDictionary } from "@/components/i18n-provider";
 import { PostTranslationFields } from "@/components/post-translation-fields";
 import { Badge } from "@/components/ui/badge";
@@ -140,6 +141,21 @@ export function PostEditor({ post }: { post?: EditablePost }) {
                 }))
               }
               titleError={errorLocale === locale && state ? state.error : null}
+              actions={
+                locale === sourceLocale ? null : (
+                  <AiDraftButton
+                    source={drafts[sourceLocale]}
+                    from={sourceLocale}
+                    to={locale}
+                    onDraft={(translation) =>
+                      setDrafts((previous) => ({
+                        ...previous,
+                        [locale]: translation,
+                      }))
+                    }
+                  />
+                )
+              }
             />
           </TabsContent>
         ))}

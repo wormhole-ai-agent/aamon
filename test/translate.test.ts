@@ -1,0 +1,80 @@
+import { expect, test } from "vitest";
+import {
+  chunkBlocks,
+  parseCompletion,
+  splitMarkdown,
+  translatePost,
+} from "../lib/translate";
+import type { TextGenerator } from "../lib/translate";
+
+const markdown = [
+  "# 標題",
+  "",
+  "第一段",
+  "第二行",
+  "",
+  "```ts",
+  "const a = 1;",
+  "",
+  "const b = 2;",
+  "```",
+  "",
+  "最後一段",
+].join("\n");
+
+test("切分 Markdown 區塊，code block 保持完整且不翻譯", () => {
+  expect(splitMarkdown(markdown)).toEqual([
+    { text: "# 標題", translate: true },
+    { text: "第一段\n第二行", translate: true },
+    {
+      text: "```ts\nconst a = 1;\n\nconst b = 2;\n```",
+      translate: false,
+    },
+    { text: "最後一段", translate: true },
+  ]);
+});
+
+test("相鄰可翻譯區塊合併到上限內，超過則另起一塊", () => {
+  const blocks = splitMarkdown(markdown);
+  expect(chunkBlocks(blocks).map((chunk) => chunk.text)).toEqual([
+    "# 標題\n\n第一段\n第二行",
+    "```ts\nconst a = 1;\n\nconst b = 2;\n```",
+    "最後一段",
+  ]);
+  expect(chunkBlocks(blocks, 8)).toHaveLength(4);
+});
+
+test("逐塊翻譯後重組，code block 原樣保留，空欄位不呼叫模型", async () => {
+  const calls: Array<string> = [];
+  const generate: TextGenerator = async ({ system, user }) => {
+    calls.push(user);
+    expect(system).toContain("to English");
+    return `[${user}]`;
+  };
+  const result = await translatePost(
+    { title: "標題", excerpt: "", content: markdown },
+    "zh-TW",
+    "en",
+    generate,
+  );
+  expect(result).toEqual({
+    title: "[標題]",
+    excerpt: "",
+    content: [
+      "[# 標題\n\n第一段\n第二行]",
+      "```ts\nconst a = 1;\n\nconst b = 2;\n```",
+      "[最後一段]",
+    ].join("\n\n"),
+  });
+  expect(calls).toHaveLength(3);
+});
+
+test("解析模型輸出：支援 chat completions 與 response，移除思考內容", () => {
+  expect(
+    parseCompletion({
+      choices: [{ message: { content: "<think>x</think>\nHello " } }],
+    }),
+  ).toBe("Hello");
+  expect(parseCompletion({ response: "Hi" })).toBe("Hi");
+  expect(() => parseCompletion({ nope: true })).toThrow();
+});

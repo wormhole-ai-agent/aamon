@@ -25,7 +25,7 @@ export function slugify(text: string): string {
     .slice(0, 80);
 }
 
-const translationSchema = z.object({
+export const translationSchema = z.object({
   title: z.string().trim().max(200),
   excerpt: z.string().trim().max(300),
   content: z.string().max(200_000),

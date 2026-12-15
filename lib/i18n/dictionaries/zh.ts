@@ -63,6 +63,9 @@ export const zh = {
       publish: "发布",
       sourceLocale: "原文语言",
       source: "原文",
+      aiDraft: "AI 草稿",
+      translating: "翻译中…",
+      aiDraftHint: "AI 草稿会覆盖此语言当前的内容，提交前请校对。",
     },
     errors: {
       "title-required": "请输入标题",
@@ -75,6 +78,8 @@ export const zh = {
       "too-large": "图片不可超过 5 MB",
       "upload-failed": "上传失败",
       "upload-retry": "上传失败，请稍后再试",
+      "source-empty": "原文还没有内容可翻译",
+      "translate-failed": "AI 翻译失败，请稍后再试",
     },
   },
 } satisfies Dictionary;
