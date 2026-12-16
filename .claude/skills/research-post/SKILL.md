@@ -12,12 +12,13 @@ disable-model-invocation: true
 ## 流程
 
 1. **研究**：依 `references/research.md` 產出 `research.md`。
-2. **en 母稿**：用 `/article-writing`，輸入 `research.md` 與文章主題，格式遵守 `references/x-article.md`，產出 `article.en.md`。
-3. **配圖**：依 `references/images.md` 產 1 張封面與 2–4 張內文圖，把 URL 寫進 `article.en.md`。
-4. **en**：用 `/humanizer` 潤 `article.en.md`（URL 與 Sources 不動）。
-5. **zh-TW**：把 en 稿翻成繁體中文（圖片 URL 不動，alt 要翻）存 `article.zh-TW.md`，再用 `/speak-human-tw` 潤稿（流程內不逐條確認，直接套用並附事後摘要）。
-6. **zh**：把 en 稿翻成簡體中文存 `article.zh.md`，再用 `/humanizer-zh` 潤稿。
-7. **存草稿**：組 `draft.json`
+2. **brief**：依 `references/brief.md` 產出 `brief.md`（會問使用者一次親身素材，可略過）。
+3. **en 母稿**：用 `/article-writing`，輸入 `research.md`、`brief.md` 與文章主題，格式遵守 `references/x-article.md`，產出 `article.en.md`；完成後依 `references/review.md` 自檢並直接修改。
+4. **配圖**：依 `references/images.md` 產 1 張封面與 2–4 張內文圖，把 URL 寫進 `article.en.md`。
+5. **en**：用 `/humanizer` 潤 `article.en.md`（URL 與 Sources 不動）。
+6. **zh-TW**：把 en 稿翻成繁體中文（圖片 URL 不動，alt 要翻）存 `article.zh-TW.md`，再用 `/speak-human-tw` 潤稿（流程內不逐條確認，直接套用並附事後摘要）。
+7. **zh**：把 en 稿翻成簡體中文存 `article.zh.md`，再用 `/humanizer-zh` 潤稿。
+8. **存草稿**：組 `draft.json`
    ```json
    {
      "sourceLocale": "en",
@@ -28,11 +29,12 @@ disable-model-invocation: true
      }
    }
    ```
-   title ≤ 200 字、excerpt ≤ 300 字，依 `references/x-article.md` § 標題與摘要寫；content 是不含 title 的 markdown。目錄內有 `post.id` 就執行 `scripts/aamon.sh update <id> draft.json` 覆蓋既有草稿（已發布的文章會被拒絕）；沒有就執行 `scripts/aamon.sh draft draft.json`，並把回傳的 `id` 存成 `post.id`。把回傳的 `editUrl` 接在站台網址後回報給使用者，並說明三個語言都在 tab 裡，請他審核後自行發布。
+   title ≤ 200 字、excerpt ≤ 300 字，依 `references/x-article.md` § 標題與摘要寫（步驟 8 的 title / excerpt）；content 是不含 title 的 markdown。目錄內有 `post.id` 就執行 `scripts/aamon.sh update <id> draft.json` 覆蓋既有草稿（已發布的文章會被拒絕）；沒有就執行 `scripts/aamon.sh draft draft.json`，並把回傳的 `id` 存成 `post.id`。把回傳的 `editUrl` 接在站台網址後回報給使用者，並說明三個語言都在 tab 裡，請他審核後自行發布。
 
 ## 規則
 
 - 三語必須事實一致；潤稿只改文字，不增刪事實、數字與連結。
 - 誇飾限於標題與摘要的語氣與鉤子；其中的宣稱必須與內文、來源一致，不得編造。
+- 只有 `brief.md` 標明來自使用者的親身素材可用第一人稱寫，其餘不編造個人經歷。
 - 任何一步失敗就停下來回報，不要跳過或用替代品；已完成的檔案保留供續跑。
 - 不輸出、不記錄 `AAMON_ACCESS_CLIENT_ID` / `AAMON_ACCESS_CLIENT_SECRET` 的值。

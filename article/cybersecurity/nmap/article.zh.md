@@ -1,8 +1,8 @@
 ![封面：一张正被探测的发光节点网络图](https://media.aamon.cc/images/5c0e280e-d445-43ca-829a-18a29506f4d0.jpg)
 
-Nmap 是免费的开源工具，能告诉你网络上有哪些主机在线、它们开了哪些端口，以及这些端口后面跑的是什么软件。这篇教程在 Linux 上操作，带你从零开始完成第一次有用的扫描：找出主机、扫描端口、识别服务、保存结果。
+一行 `nmap scanme.nmap.org`，就会探测 1,000 个 TCP 端口，告诉你哪些有响应。但对多数新手来说，这也是错误的第一步。
 
-本文内容仅供练习。下面的示例使用 `scanme.nmap.org`（Nmap 项目提供给大家练习的主机），或你自己的机器。
+先对你自己的网段跑 `nmap -sn`。它只列出谁在线，不扫端口，所以你先知道哪些值得扫，再决定要不要对准它。能不能扫一台主机，取决于有没有授权，因此本文的示例只用 `scanme.nmap.org`（Nmap 项目提供给大家练习的主机）或你自己的机器。这篇在 Linux 上操作，内容包括找出主机、扫描端口、识别服务、保存结果。
 
 ## Nmap 是什么
 
@@ -10,7 +10,7 @@ Nmap 是免费的开源工具，能告诉你网络上有哪些主机在线、它
 
 Nmap 其实是一组工具。Nmap 本体是命令行扫描器，Zenmap 是图形界面，Ncat 负责传输数据，Ndiff 用来对比两次扫描结果，Nping 用来生成数据包。
 
-截至 2026 年 10 月，最新版本是 7.993，官方 changelog 标注的日期为 2026-10-23。实际版本请到 nmap.org/download 确认。近几年的更新都是小幅而稳定的：安全修复、7.96 加入的并行 DNS 解析，以及更多 NSE 脚本。
+截至 2026 年 10 月，最新版本是 7.993，官方 changelog 标注的日期为 2026-10-23。实际版本请到 nmap.org/download 确认。
 
 许可证是 Nmap Public Source License，以 GPLv2 为基础，但条款不同。自己使用 Nmap 免费。若要把它内嵌到商业产品或 appliance 里，需要另外取得 OEM 许可。
 
@@ -59,11 +59,11 @@ ip route
 
 把 `192.168.1.0/24` 换成查到的网段。在局域网的 Ethernet 上用 `sudo` 运行 `-sn`，Nmap 会用 ARP。其他情况下，使用 `sudo` 时的默认探针是 ICMP echo、发往 443 端口的 TCP SYN、发往 80 端口的 TCP ACK，以及 ICMP timestamp 请求。不用 `sudo` 时，Nmap 只会向 80 与 443 端口发送 SYN。如果主机挡掉了以上所有探测，但你确定它在线，可以用 `-Pn` 跳过发现，把每个目标都当成在线。
 
-`-sn` 会发出哪些探针，可能因版本而异。请以你实际安装的版本为准，这篇文章也一样。
+`-sn` 会发出哪些探针，可能因版本而异。请以你实际安装的版本为准，连这篇文章也一样。
 
 ## 选择扫描类型
 
-新手需求大多用得到这三种扫描类型。
+新手最常用到三种扫描类型。
 
 `-sS` 是 SYN 扫描，也叫半开扫描。用 `sudo` 运行 Nmap（具备 raw packet 权限）时，它是默认选项，而且速度快。`-sT` 是 TCP connect 扫描，不用 `sudo` 时的备选。它请操作系统建立完整连接，因此会在目标的日志里留下更多痕迹。`-sU` 扫描 UDP，速度很慢，因为许多主机会限制 ICMP unreachable 响应的速率。Nmap 文档举过一个例子：在每秒只允许 1 个数据包的限制下，完整扫描 65,536 个 UDP 端口要超过 18 小时。
 
@@ -120,13 +120,13 @@ nmap --script-help "http-*"
 
 ## 合法性
 
-请只把 Nmap 用于练习。要扫描他人或机构的机器，必须先取得对方许可，也绝对不能用在违法的事情上。
+先取得授权；如果是别人的机器，要有书面同意。单纯的端口扫描在美国属于灰色地带，《Nmap Book》也说，意图是从你接下来做的事推断出来的。2000 年，佐治亚州的联邦法院在 Moulton v. VC3 一案认定，未经授权的端口扫描没有造成损害，所以不违反 CFAA。别拿这个当靠山：那只是一个地方法院的判决，扫描的人还是丢了合同、付出高额诉讼费，而且各州、各国的法律都不一样。更常见的下场是被 ISP 警告或断网。
 
 `scanme.nmap.org` 只允许 Nmap 扫描，不得进行漏洞利用或拒绝服务测试，《Nmap Book》建议每天扫描不要超过约 12 次。想自建实验环境，Rapid7 表示 Metasploitable 2 应放在 host-only 或 NAT 网络中。TryHackMe 的 Nmap room 与 HTB Academy 的 Nmap 模块也是练习的好地方。
 
 ## 接下来
 
-要在大范围快速探测，masscan 为速度而生。它的 README 说明：它没有默认端口、不支持 DNS 名称，而且只做 SYN 扫描。常见做法是先用更快的工具找出开放的端口，再交给 Nmap 获取服务与脚本的细节。博客上的速度数字彼此矛盾，请在自己的网络上实测。
+要快速扫一大段范围，masscan 就是为速度设计的。它的 README 说它没有默认端口、不支持 DNS 名称，而且只做 SYN 扫描。常见做法是先用更快的工具找出开放的端口，再交给 Nmap 获取服务与脚本的细节。博客上的速度数字彼此矛盾，请在自己的网络上实测。
 
 面对一个新网络，先对你的网段运行 `nmap -sn`，再对你拥有的每台主机运行 `nmap -T4 -A -oA`，并在改动任何设置之前先读完保存下来的输出。
 
@@ -145,6 +145,7 @@ nmap --script-help "http-*"
 - [Output formats](https://nmap.org/book/man-output.html)
 - [NSE usage](https://nmap.org/book/nse-usage.html)
 - [Nmap Book: Legal Issues](https://nmap.org/book/legal-issues.html)
+- [Moulton v. VC3 (2000)](https://internetlibrary.com/pdf/Moulton-VC3.pdf)
 - [Metasploitable 2 (Rapid7 docs)](https://docs.rapid7.com/metasploit/metasploitable-2/)
 - [TryHackMe: Nmap room](https://tryhackme.com/room/nmap01)
 - [masscan README](https://github.com/robertdavidgraham/masscan)
