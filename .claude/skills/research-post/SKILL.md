@@ -15,7 +15,7 @@ disable-model-invocation: true
 2. **en 母稿**：用 `/article-writing`，輸入 `research.md` 與文章主題，格式遵守 `references/x-article.md`，產出 `article.en.md`。
 3. **配圖**：依 `references/images.md` 產 1 張封面與 2–4 張內文圖，把 URL 寫進 `article.en.md`。
 4. **en**：用 `/humanizer` 潤 `article.en.md`（URL 與 Sources 不動）。
-5. **zh-TW**：把 en 稿翻成繁體中文（圖片 URL 不動，alt 要翻）存 `article.zh-TW.md`，再用 `/speak-human-tw` 潤稿。
+5. **zh-TW**：把 en 稿翻成繁體中文（圖片 URL 不動，alt 要翻）存 `article.zh-TW.md`，再用 `/speak-human-tw` 潤稿（流程內不逐條確認，直接套用並附事後摘要）。
 6. **zh**：把 en 稿翻成簡體中文存 `article.zh.md`，再用 `/humanizer-zh` 潤稿。
 7. **存草稿**：組 `draft.json`
    ```json
