@@ -1,7 +1,7 @@
 import type { Db } from "../db";
 import { parsePostInput } from "./post-input";
 import type { PostFormError } from "./post-input";
-import { createPost } from "./posts";
+import { createPost, getById, updatePost } from "./posts";
 
 export type CreateDraftResult =
   | { ok: true; id: number; slug: string }
@@ -28,6 +28,51 @@ export async function createDraft(
     return {
       ok: false,
       status: result.reason === "slug-taken" ? 409 : 500,
+      error: result.reason,
+    };
+  }
+  return { ok: true, id: result.post.id, slug: result.post.slug };
+}
+
+export type UpdateDraftResult =
+  | { ok: true; id: number; slug: string }
+  | { ok: false; status: 400; form: PostFormError }
+  | {
+      ok: false;
+      status: 404 | 409;
+      error: "not-found" | "not-draft" | "slug-taken";
+    };
+
+export async function updateDraft(
+  db: Db,
+  id: number,
+  raw: unknown,
+): Promise<UpdateDraftResult> {
+  const current = await getById(db, id);
+  if (!current) {
+    return { ok: false, status: 404, error: "not-found" };
+  }
+  if (current.status !== "draft") {
+    return { ok: false, status: 409, error: "not-draft" };
+  }
+  const body = typeof raw === "object" ? raw : null;
+  const parsed = parsePostInput({
+    slug: current.slug,
+    ...body,
+    status: "draft",
+  });
+  if (!parsed.ok) {
+    return {
+      ok: false,
+      status: 400,
+      form: { error: parsed.error, field: parsed.field, locale: parsed.locale },
+    };
+  }
+  const result = await updatePost(db, id, parsed.data);
+  if (!result.ok) {
+    return {
+      ok: false,
+      status: result.reason === "slug-taken" ? 409 : 404,
       error: result.reason,
     };
   }

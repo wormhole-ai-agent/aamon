@@ -1,6 +1,6 @@
 import { expect } from "vitest";
-import { createDraft } from "../lib/drafts";
-import { getById } from "../lib/posts";
+import { createDraft, updateDraft } from "../lib/drafts";
+import { createPost, getById } from "../lib/posts";
 import { test } from "./fixtures";
 
 const body = {
@@ -27,4 +27,52 @@ test("slug 重複回 409，內容不合法回 400", async ({ db }) => {
     status: 400,
   });
   expect(await createDraft(db, null)).toMatchObject({ ok: false, status: 400 });
+});
+
+test("更新草稿：覆蓋翻譯、保留 slug、維持草稿", async ({ db }) => {
+  const created = await createDraft(db, body);
+  if (!created.ok) {
+    throw new Error("create failed");
+  }
+  const result = await updateDraft(db, created.id, {
+    status: "published",
+    sourceLocale: "en",
+    translations: {
+      en: { title: "Renamed", excerpt: "e", content: "new" },
+      "zh-TW": { title: "改名", excerpt: "", content: "新" },
+    },
+  });
+  expect(result).toMatchObject({ ok: true, slug: "hello" });
+  const post = await getById(db, created.id);
+  expect(post?.status).toBe("draft");
+  expect(post?.translations.en?.title).toBe("Renamed");
+  expect(post?.translations["zh-TW"]?.title).toBe("改名");
+});
+
+test("更新草稿：不存在 404、已發布 409、內容不合法 400", async ({ db }) => {
+  expect(await updateDraft(db, 999, body)).toMatchObject({
+    ok: false,
+    status: 404,
+  });
+  const published = await createPost(db, {
+    slug: "live",
+    status: "published",
+    sourceLocale: "en",
+    translations: { en: { title: "Live", excerpt: "", content: "x" } },
+  });
+  if (!published.ok) {
+    throw new Error("create failed");
+  }
+  expect(await updateDraft(db, published.post.id, body)).toMatchObject({
+    ok: false,
+    status: 409,
+    error: "not-draft",
+  });
+  const created = await createDraft(db, body);
+  if (!created.ok) {
+    throw new Error("create failed");
+  }
+  expect(
+    await updateDraft(db, created.id, { ...body, translations: {} }),
+  ).toMatchObject({ ok: false, status: 400 });
 });

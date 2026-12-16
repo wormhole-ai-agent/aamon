@@ -33,6 +33,7 @@ aamon/
 ├── .claude/               # hooks、rules、skills
 ├── .github/               # CI
 ├── app/
+├── article/               # 文章草稿
 ├── components/
 ├── db/                    # D1 schema
 ├── lib/
