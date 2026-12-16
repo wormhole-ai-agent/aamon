@@ -87,6 +87,11 @@ export const en = {
       translating: "Translating…",
       aiDraftHint:
         "The AI draft replaces this language's current content. Review it before saving.",
+      xCopy: "Copy to X",
+      xCopied: "Copied. Paste into the X editor",
+      xCover: "Cover (save it, then upload in the cover field)",
+      xImages: "Body images (upload by placeholder order)",
+      xCopyFailed: "Copy failed",
     },
     errors: {
       "title-required": "Enter a title",

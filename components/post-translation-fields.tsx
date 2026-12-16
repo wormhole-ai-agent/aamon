@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
+import { XExportButton } from "@/components/x-export-button";
 import { LOCALE_META } from "@/lib/i18n/config";
 import type { Locale } from "@/lib/i18n/config";
 import type { ErrorCode } from "@/lib/i18n/dictionaries";
@@ -119,6 +120,7 @@ export function PostTranslationFields({
           </TabsList>
           <div className="flex flex-wrap items-center gap-2">
             {actions}
+            <XExportButton source={value.content} />
             <div className="w-64">
               <Input
                 type="file"

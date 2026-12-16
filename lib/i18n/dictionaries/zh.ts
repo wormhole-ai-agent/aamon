@@ -86,6 +86,11 @@ export const zh = {
       aiDraft: "AI 草稿",
       translating: "翻译中…",
       aiDraftHint: "AI 草稿会覆盖此语言当前的内容，提交前请校对。",
+      xCopy: "复制到 X",
+      xCopied: "已复制，粘贴到 X 编辑器",
+      xCover: "封面（请另存后上传到封面栏）",
+      xImages: "正文图片（按占位顺序手动上传）",
+      xCopyFailed: "复制失败",
     },
     errors: {
       "title-required": "请输入标题",
