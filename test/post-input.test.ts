@@ -80,7 +80,9 @@ test("parseId 只接受正整數字串", () => {
   expect(parseId("abc")).toBeNull();
   expect(parseId("0")).toBeNull();
   expect(parseId("-1")).toBeNull();
-  expect(parseId("1.5")).toBeNull();
+  for (const value of ["1.5", "1.0", "1e0", " 1"]) {
+    expect(parseId(value)).toBeNull();
+  }
   expect(parseId(null)).toBeNull();
 });
 
@@ -104,4 +106,22 @@ test("parsePostInput 接受 JSON，slug 取自英文標題並濾掉空翻譯", (
     "en",
     "zh-TW",
   ]);
+});
+
+test("slugify：重音字母不被拆成連字號，截斷後不留尾端連字號", () => {
+  expect(slugify("Résumé Tips")).toBe("resume-tips");
+  expect(slugify(`${"a".repeat(79)} b`)).toBe("a".repeat(79));
+});
+
+test("slug 留空時沿用目前 slug，而不是重新產生", () => {
+  const raw = {
+    slug: "",
+    status: "draft",
+    sourceLocale: "zh-TW",
+    translations: { "zh-TW": { title: "中文標題", excerpt: "", content: "x" } },
+  };
+  expect(parsePostInput(raw, "my-post")).toMatchObject({
+    ok: true,
+    data: { slug: "my-post" },
+  });
 });

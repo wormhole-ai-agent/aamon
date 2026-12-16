@@ -73,6 +73,37 @@ test("更新草稿：不存在 404、已發布 409、內容不合法 400", async
     throw new Error("create failed");
   }
   expect(
-    await updateDraft(db, created.id, { ...body, translations: {} }),
+    await updateDraft(db, created.id, {
+      ...body,
+      translations: { en: { title: "", excerpt: "", content: "" } },
+    }),
   ).toMatchObject({ ok: false, status: 400 });
+});
+
+test("更新草稿為合併：只傳一個語系不會刪掉其他語系，傳空內容才移除", async ({
+  db,
+}) => {
+  const created = await createDraft(db, {
+    ...body,
+    translations: {
+      en: { title: "Hello", excerpt: "", content: "body" },
+      "zh-TW": { title: "你好", excerpt: "", content: "內文" },
+    },
+  });
+  if (!created.ok) {
+    throw new Error("create failed");
+  }
+  await updateDraft(db, created.id, {
+    translations: { en: { title: "Hello 2", excerpt: "", content: "body" } },
+  });
+  const merged = await getById(db, created.id);
+  expect(merged?.translations.en?.title).toBe("Hello 2");
+  expect(merged?.translations["zh-TW"]?.title).toBe("你好");
+
+  await updateDraft(db, created.id, {
+    translations: { "zh-TW": { title: "", excerpt: "", content: "" } },
+  });
+  expect(
+    (await getById(db, created.id))?.translations["zh-TW"],
+  ).toBeUndefined();
 });

@@ -14,9 +14,16 @@ export function languageAlternates(
   );
 }
 
+function feedTypes(locale: Locale) {
+  return {
+    "application/rss+xml": `${localizedPath(locale)}/feed.xml`,
+  };
+}
+
 export function homeAlternates(locale: Locale) {
   return {
     canonical: localizedPath(locale),
+    types: feedTypes(locale),
     languages: { ...languageAlternates("/", LOCALES), "x-default": "/" },
   };
 }
@@ -34,6 +41,7 @@ export function postAlternates(post: {
   const path = postPath(post.slug);
   return {
     canonical: localizedPath(post.contentLocale, path),
+    types: feedTypes(post.contentLocale),
     languages: {
       ...languageAlternates(path, post.availableLocales),
       "x-default": localizedPath(post.sourceLocale, path),

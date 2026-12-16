@@ -78,3 +78,16 @@ test("解析模型輸出：支援 chat completions 與 response，移除思考�
   expect(parseCompletion({ response: "Hi" })).toBe("Hi");
   expect(() => parseCompletion({ nope: true })).toThrow();
 });
+
+const emptyGenerator: TextGenerator = async () => "";
+
+test("模型對非空輸入回傳空字串時視為失敗，不當成功", async () => {
+  await expect(
+    translatePost(
+      { title: "標題", excerpt: "", content: "內文" },
+      "zh-TW",
+      "en",
+      emptyGenerator,
+    ),
+  ).rejects.toThrow("Empty translation output");
+});

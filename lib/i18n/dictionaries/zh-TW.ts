@@ -14,6 +14,7 @@ export const zhTW = {
   },
   post: {
     back: "← 返回",
+    updated: "更新於",
     fallbackNotice: (language: string) =>
       `此文章尚無目前語言的版本，以下顯示${language}原文。`,
   },
@@ -41,7 +42,7 @@ export const zhTW = {
     sections: [
       {
         heading: "我在做什麼",
-        body: "（待補）Web 開發、Cloudflare 與 AI 工具的實作與心得。",
+        body: "Web 開發、Cloudflare 與 AI 工具的實作與心得。",
       },
     ],
   },

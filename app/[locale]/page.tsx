@@ -48,7 +48,7 @@ export default async function Home({ params }: LocaleParams) {
       <main className="mx-auto flex max-w-2xl flex-col gap-6 px-6 py-12">
         <header className="flex flex-col gap-2">
           <h1 className="text-3xl font-semibold">{SITE_NAME}</h1>
-          <p className="text-muted-foreground">{dictionary.site.tagline}</p>
+          <p className="text-muted-foreground">{dictionary.site.description}</p>
         </header>
         {posts.length === 0 && (
           <p className="text-muted-foreground">{dictionary.home.empty}</p>

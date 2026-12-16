@@ -19,12 +19,16 @@ function localizedUrls(path: string, locales: ReadonlyArray<Locale>) {
 function entries(
   path: string,
   locales: ReadonlyArray<Locale>,
+  defaultUrl: string,
   updatedAt?: Date,
 ) {
   const urls = localizedUrls(path, locales);
-  const languages = Object.fromEntries(
-    urls.map(({ locale, url }) => [LOCALE_META[locale].htmlLang, url]),
-  );
+  const languages = {
+    ...Object.fromEntries(
+      urls.map(({ locale, url }) => [LOCALE_META[locale].htmlLang, url]),
+    ),
+    "x-default": defaultUrl,
+  };
   return urls.map(({ url }) => ({
     url,
     lastModified: updatedAt,
@@ -35,9 +39,21 @@ function entries(
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await listPublished(getDb(), SOURCE_LOCALE);
   return [
-    ...entries("/", LOCALES, posts[0]?.updatedAt),
+    ...entries(
+      "/",
+      LOCALES,
+      SITE_URL,
+      posts.length > 0
+        ? new Date(Math.max(...posts.map((post) => post.updatedAt.getTime())))
+        : undefined,
+    ),
     ...posts.flatMap((post) =>
-      entries(postPath(post.slug), post.availableLocales, post.updatedAt),
+      entries(
+        postPath(post.slug),
+        post.availableLocales,
+        `${SITE_URL}${localizedPath(post.sourceLocale, postPath(post.slug))}`,
+        post.updatedAt,
+      ),
     ),
   ];
 }

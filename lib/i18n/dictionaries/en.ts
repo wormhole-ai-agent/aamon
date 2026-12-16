@@ -16,6 +16,7 @@ export const en = {
   },
   post: {
     back: "← Back",
+    updated: "Updated",
     fallbackNotice: (language: string) =>
       `This post is not yet available in your language. Showing the original ${language} version.`,
   },
@@ -43,7 +44,7 @@ export const en = {
     sections: [
       {
         heading: "What I do",
-        body: "(TBD) Hands-on notes on web development, Cloudflare and AI tools.",
+        body: "Hands-on notes on web development, Cloudflare and AI tools.",
       },
     ],
   },

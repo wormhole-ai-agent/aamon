@@ -55,12 +55,23 @@ export async function updateDraft(
   if (current.status !== "draft") {
     return { ok: false, status: 409, error: "not-draft" };
   }
-  const body = typeof raw === "object" ? raw : null;
-  const parsed = parsePostInput({
-    slug: current.slug,
-    ...body,
-    status: "draft",
-  });
+  const body = typeof raw === "object" && raw !== null ? raw : {};
+  const incoming =
+    "translations" in body &&
+    typeof body.translations === "object" &&
+    body.translations !== null
+      ? body.translations
+      : {};
+  const parsed = parsePostInput(
+    {
+      slug: current.slug,
+      sourceLocale: current.sourceLocale,
+      ...body,
+      translations: { ...current.translations, ...incoming },
+      status: "draft",
+    },
+    current.slug,
+  );
   if (!parsed.ok) {
     return {
       ok: false,
