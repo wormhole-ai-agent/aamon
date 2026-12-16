@@ -4,6 +4,8 @@ import { env } from "cloudflare:workers";
 import { redirect } from "next/navigation";
 import { getDb } from "@/db";
 import { renderMarkdown } from "@/lib/markdown";
+import { toXArticle } from "@/lib/x-article";
+import type { XArticle } from "@/lib/x-article";
 import { isLocale } from "@/lib/i18n/config";
 import type { Locale } from "@/lib/i18n/config";
 import type { ErrorCode } from "@/lib/i18n/dictionaries";
@@ -74,6 +76,11 @@ export async function removePost(formData: FormData) {
 export async function previewMarkdown(source: string): Promise<string> {
   await requireAdmin();
   return renderMarkdown(source);
+}
+
+export async function exportXArticle(source: string): Promise<XArticle> {
+  await requireAdmin();
+  return toXArticle(source);
 }
 
 export type TranslateDraftResult =
