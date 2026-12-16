@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 `$ARGUMENTS` 以第一個 `--` 切成「議題」與「文章主題」；缺主題就先問使用者。永遠只存草稿，不發布。
 
-工作目錄 `.drafts/<YYYY-MM-DD>-<slug>/`（已被 git 忽略）；已有的檔案視為完成的步驟，直接沿用。
+工作目錄 `article/<分類>/<主題 slug>/`（納入 git；分類由議題判斷，不確定就問使用者，例如 `article/cybersecurity/nmap/`）；已有的檔案視為完成的步驟，直接沿用。
 
 ## 流程
 
@@ -28,7 +28,7 @@ disable-model-invocation: true
      }
    }
    ```
-   title ≤ 200 字、excerpt ≤ 300 字；content 是不含 title 的 markdown。執行 `scripts/aamon.sh draft draft.json`，把回傳的 `editUrl` 接在站台網址後回報給使用者，並說明三個語言都在 tab 裡，請他審核後自行發布。
+   title ≤ 200 字、excerpt ≤ 300 字；content 是不含 title 的 markdown。目錄內有 `post.id` 就執行 `scripts/aamon.sh update <id> draft.json` 覆蓋既有草稿（已發布的文章會被拒絕）；沒有就執行 `scripts/aamon.sh draft draft.json`，並把回傳的 `id` 存成 `post.id`。把回傳的 `editUrl` 接在站台網址後回報給使用者，並說明三個語言都在 tab 裡，請他審核後自行發布。
 
 ## 規則
 
