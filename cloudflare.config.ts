@@ -19,7 +19,7 @@ export default defineConfig(({ mode }) => {
       env: {
         ACCESS_TEAM_DOMAIN: bindings.text("wormhole777.cloudflareaccess.com"),
         ACCESS_AUD: bindings.text(
-          "7d1bc74ea04880f1f47b4dacda10728d78b378a6bba0a5eb34aa9fa772ba3e08",
+          "e429d72b1fb7d6505ea04e4a50bfa7119f7a488aaede92fc89c7a9f98ff394f2",
         ),
         MEDIA_BASE_URL: bindings.text("https://media.aamon.cc"),
         ...(isTest

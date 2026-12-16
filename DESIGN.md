@@ -98,16 +98,16 @@ spacing:
 
 ## 1. Visual Theme & Atmosphere
 
-Aamon 是一本安靜的線上筆記本：純白畫布、墨黑文字、一欄 672px 的窄版面，讓注意力只留給文字本身。整個介面幾乎沒有色彩——所有中性色都是零彩度的灰階（OKLCH chroma 0），既不偏暖也不偏冷，像是一張乾淨的影印紙。唯一被允許出現的色相是破壞性操作的警示紅，讓「刪除」這件事在視覺上無法被忽略。
+Aamon 是安靜的線上筆記本：純白畫布、墨黑文字、單欄 672px 窄版面，注意力只留給文字。介面幾乎無色彩，所有中性色為零彩度灰階（OKLCH chroma 0），不偏暖不偏冷。唯一允許的色相是破壞性操作的警示紅，讓「刪除」在視覺上無法被忽略。
 
-氛圍是**極簡、編輯式、可讀性優先**。留白慷慨（頁面上下 48px、元素間距 24px），元件數量極少；卡片以 1px 半透明細框和極淡陰影浮在白底上，邊角圓潤（16–22px），帶出柔和而不甜膩的親切感。動態克制但精緻：換頁以 250ms 的淡入完成，行動版附帶 2rem 的方向性滑移，文章標題則在列表與內文間以 view transition 無縫「變形」，讓瀏覽像翻頁而非跳轉。介面支援淺色／深色／跟隨系統，預設跟隨系統（`colorScheme: light dark`，themeColor 淺色 `#ffffff`、深色 `#171717`）；深色 token 以 `@variant dark` 套用，依 `<html>` 的 `.light` / `.dark` class 或 `prefers-color-scheme` 切換。
+氛圍是**極簡、編輯式、可讀性優先**。留白慷慨（頁面上下 48px、元素間距 24px），元件數量極少；卡片以 1px 半透明細框和極淡陰影浮在白底，邊角圓潤（16–22px）。動態克制：換頁 250ms 淡入，行動版附 2rem 方向性滑移，文章標題在列表與內文間以 view transition 變形，瀏覽像翻頁而非跳轉。介面支援淺色／深色／跟隨系統，預設跟隨系統（`colorScheme: light dark`，themeColor 淺色 `#ffffff`、深色 `#171717`）；深色 token 以 `@variant dark` 套用，依 `<html>` 的 `.light` / `.dark` class 或 `prefers-color-scheme` 切換。
 
 ## 2. Color Palette & Roles
 
 ### Primary Foundation
 
 - **Paper White** (`#ffffff`) — 頁面背景、popover、輸入框底色。
-- **Card Whisper** (`#fdfdfd`) — 卡片表面，只比背景深一個微不可察的層級，靠細框與陰影區分而非色差。
+- **Card Whisper** (`#fdfdfd`) — 卡片表面，只比背景深一級，靠細框與陰影區分而非色差。
 - **Mist Gray** (`#eeeeee`) — muted / accent 表面與 hairline 邊框；hover 背景、分隔線、表格線皆用此色。
 
 ### Accent & Interactive
@@ -131,7 +131,7 @@ Aamon 是一本安靜的線上筆記本：純白畫布、墨黑文字、一欄 6
 
 ## 3. Typography Rules
 
-**字體家族：** DM Sans——低對比的幾何無襯線體，字腔開闊、圓潤友善，在小字級仍清晰。中文依序 fallback 至 PingFang TC、Noto Sans TC、Microsoft JhengHei。程式碼使用 Geist Mono（延遲載入）。標題與內文共用同一字族（`--font-heading: var(--font-sans)`），階層完全靠字級與字重建立。
+**字體家族：** DM Sans——低對比幾何無襯線體，小字級仍清晰。中文依序 fallback 至 PingFang TC、Noto Sans TC、Microsoft JhengHei。程式碼使用 Geist Mono（延遲載入）。標題與內文共用同一字族（`--font-heading: var(--font-sans)`），階層完全靠字級與字重建立。
 
 ### Hierarchy & Weights
 
@@ -154,7 +154,7 @@ Aamon 是一本安靜的線上筆記本：純白畫布、墨黑文字、一欄 6
 
 ### Buttons
 
-- **形狀：** 圓角 12.8px（`rounded-md`），高 36px（sm 32px、lg 40px），水平 padding 10px——緊湊、方中帶圓，專業而不冷硬。
+- **形狀：** 圓角 12.8px（`rounded-md`），高 36px（sm 32px、lg 40px），水平 padding 10px。
 - **Variants：** Default（Ink Black 實心）、Outline（白底 + Mist Gray 細框 + 極淡陰影，後台「檢視／編輯」主要用此）、Secondary（Pewter 實心）、Ghost（無底，hover 出現 Mist Gray）、Destructive（淡紅底紅字）、Link（底線 hover）。
 - **狀態：** hover 調整底色深淺；按下時 `translate-y-px` 下沉 1px 的觸感回饋；focus 顯示 3px Focus Silver 半透明光環；disabled 50% 不透明度。
 - **觸控：** sm 尺寸在粗指標裝置上以偽元素擴大點擊區。
