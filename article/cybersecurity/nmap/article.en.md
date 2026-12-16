@@ -1,8 +1,8 @@
 ![Cover: a network map with glowing nodes being probed](https://media.aamon.cc/images/5c0e280e-d445-43ca-829a-18a29506f4d0.jpg)
 
-Nmap is a free, open source tool that tells you which hosts are alive on a network, which ports they expose, and what software answers on those ports. This guide runs on Linux and gets you from zero to a useful first scan: find hosts, scan ports, identify services, and save the results.
+One command, `nmap scanme.nmap.org`, probes 1,000 TCP ports and tells you which ones answer. That is also the wrong first command for most beginners.
 
-Everything here is for practice. The examples use `scanme.nmap.org`, a host the Nmap project provides for practice, or your own machines.
+Start with `nmap -sn` on your own network. It lists what is alive and skips the port scan, so you learn what is worth scanning before you aim anything at it. Whether you may scan a host at all depends on authorization, so the examples here use only `scanme.nmap.org`, which the Nmap project provides for practice, or your own machines. This guide runs on Linux and covers finding hosts, scanning ports, identifying services and saving the results.
 
 ## What Nmap is
 
@@ -10,7 +10,7 @@ The Nmap Book describes it as a free and open source utility for network explora
 
 The suite has more than one tool. Nmap is the command-line scanner. Zenmap is the graphical front end. Ncat moves data around, Ndiff compares two scan results, and Nping crafts packets.
 
-As of October 2026 the latest release is 7.993, dated 2026-10-23 in the official changelog. Check nmap.org/download for the current one. Releases in recent years have been small and steady: security fixes, parallel DNS resolution in 7.96, and more NSE scripts.
+As of October 2026 the latest release is 7.993, dated 2026-10-23 in the official changelog. Check nmap.org/download for the current one.
 
 The license is the Nmap Public Source License. It is based on GPLv2 with different terms. Using Nmap yourself is free. Bundling it into a commercial product or appliance needs a separate OEM license.
 
@@ -120,7 +120,7 @@ Some default scripts are intrusive, so you need authorization before running the
 
 ## Staying legal
 
-Use Nmap for practice only. Scanning another person's or organization's machines requires their permission first. Never use it for anything illegal.
+Get permission first, in writing if it is anyone else's machine. A plain port scan is a gray area in the US, and the Nmap Book says that intent is inferred from what you do next. In 2000 a Georgia federal court found that an unauthorized port scan did not violate the CFAA because it caused no damage (Moulton v. VC3). Don't lean on that. It is one district court, the scanner still lost a contract and paid heavy legal fees, and laws differ by state and country. The more common result is a warning or a cut-off from your ISP.
 
 `scanme.nmap.org` allows Nmap scans only, with no exploits and no denial-of-service tests, and the Nmap Book suggests no more than about 12 scans a day. For a lab of your own, Rapid7 says Metasploitable 2 should stay on a host-only or NAT network. The TryHackMe Nmap room and the HTB Academy Nmap module are other places to practice.
 
@@ -128,7 +128,7 @@ Use Nmap for practice only. Scanning another person's or organization's machines
 
 For quick discovery on a large range, masscan is built for speed. Its README says it has no default ports, no DNS name support and only does SYN scans. A common pattern is to find open ports with a faster tool, then hand them to Nmap for service and script detail. Speed figures in blog posts disagree with each other, so measure on your own network.
 
-For a new network, run `nmap -sn` on your range, then `nmap -T4 -A -oA` on each host you own, and read the saved output before you change anything.
+On a new network, run `nmap -sn` on your range, then `nmap -T4 -A -oA` on each host you own, and read the saved output before you change anything.
 
 ## Sources
 
@@ -145,6 +145,7 @@ For a new network, run `nmap -sn` on your range, then `nmap -T4 -A -oA` on each 
 - [Output formats](https://nmap.org/book/man-output.html)
 - [NSE usage](https://nmap.org/book/nse-usage.html)
 - [Nmap Book: Legal Issues](https://nmap.org/book/legal-issues.html)
+- [Moulton v. VC3 (2000)](https://internetlibrary.com/pdf/Moulton-VC3.pdf)
 - [Metasploitable 2 (Rapid7 docs)](https://docs.rapid7.com/metasploit/metasploitable-2/)
 - [TryHackMe: Nmap room](https://tryhackme.com/room/nmap01)
 - [masscan README](https://github.com/robertdavidgraham/masscan)
