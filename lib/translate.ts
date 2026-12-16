@@ -119,10 +119,19 @@ export async function translatePost(
   to: Locale,
   generate: TextGenerator,
 ): Promise<Translation> {
-  const translateText = (text: string, kind: "markdown" | "text") =>
-    text.trim() === ""
-      ? Promise.resolve(text)
-      : generate({ system: systemPrompt(from, to, kind), user: text });
+  const translateText = async (text: string, kind: "markdown" | "text") => {
+    if (text.trim() === "") {
+      return text;
+    }
+    const output = await generate({
+      system: systemPrompt(from, to, kind),
+      user: text,
+    });
+    if (output.trim() === "") {
+      throw new Error("Empty translation output");
+    }
+    return output;
+  };
   const chunks = chunkBlocks(splitMarkdown(source.content));
   const [title, excerpt, ...contentChunks] = await Promise.all([
     translateText(source.title, "text"),

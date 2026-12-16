@@ -20,9 +20,10 @@ export function slugify(text: string): string {
   return text
     .toLowerCase()
     .normalize("NFKD")
+    .replaceAll(/\p{M}+/gu, "")
     .replaceAll(/[^a-z0-9]+/g, "-")
-    .replaceAll(/^-+|-+$/g, "")
-    .slice(0, 80);
+    .slice(0, 80)
+    .replaceAll(/^-+|-+$/g, "");
 }
 
 export const translationSchema = z.object({
@@ -121,6 +122,7 @@ function readTranslations(formData: FormData) {
 
 export function parsePostInput(
   raw: unknown,
+  currentSlug?: string,
 ): { ok: true; data: PostInput } | ({ ok: false } & PostFormError) {
   const result = postInputSchema.safeParse(raw);
   if (!result.success) {
@@ -137,6 +139,7 @@ export function parsePostInput(
   );
   const generatedSlug =
     slug ||
+    currentSlug ||
     slugify(translations.en?.title ?? "") ||
     slugify(translations[sourceLocale]?.title ?? "") ||
     `post-${crypto.randomUUID().slice(0, 8)}`;
@@ -146,16 +149,22 @@ export function parsePostInput(
   };
 }
 
-export function parsePostForm(formData: FormData) {
-  return parsePostInput({
-    slug: formData.get("slug") ?? "",
-    status: formData.get("status") ?? "draft",
-    sourceLocale: formData.get("sourceLocale") ?? "",
-    translations: readTranslations(formData),
-  });
+export function parsePostForm(formData: FormData, currentSlug?: string) {
+  return parsePostInput(
+    {
+      slug: formData.get("slug") ?? "",
+      status: formData.get("status") ?? "draft",
+      sourceLocale: formData.get("sourceLocale") ?? "",
+      translations: readTranslations(formData),
+    },
+    currentSlug,
+  );
 }
 
 export function parseId(value: FormDataEntryValue | null): number | null {
-  const id = typeof value === "string" ? Number(value) : Number.NaN;
-  return Number.isSafeInteger(id) && id > 0 ? id : null;
+  if (typeof value !== "string" || !/^[1-9]\d*$/.test(value)) {
+    return null;
+  }
+  const id = Number(value);
+  return Number.isSafeInteger(id) ? id : null;
 }

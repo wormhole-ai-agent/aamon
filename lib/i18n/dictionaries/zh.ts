@@ -16,6 +16,7 @@ export const zh = {
   },
   post: {
     back: "← 返回",
+    updated: "更新于",
     fallbackNotice: (language: string) =>
       `这篇文章还没有当前语言的版本，以下显示${language}原文。`,
   },
@@ -43,7 +44,7 @@ export const zh = {
     sections: [
       {
         heading: "我在做什么",
-        body: "（待补）Web 开发、Cloudflare 与 AI 工具的实践与心得。",
+        body: "Web 开发、Cloudflare 与 AI 工具的实践与心得。",
       },
     ],
   },

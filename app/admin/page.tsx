@@ -6,10 +6,12 @@ import { getDb } from "@/db";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getRequestLocale } from "@/lib/i18n/request";
 import { listAll } from "@/lib/posts";
+import { requireAdmin } from "@/lib/require-admin";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
+  await requireAdmin();
   const [posts, locale] = await Promise.all([
     listAll(getDb()),
     getRequestLocale(),

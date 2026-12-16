@@ -46,6 +46,7 @@ export function blogPostingGraph(post: LocalizedPost) {
         headline: post.title,
         description: post.excerpt || undefined,
         url,
+        image: `${url}/opengraph-image`,
         mainEntityOfPage: url,
         inLanguage: LOCALE_META[post.contentLocale].htmlLang,
         datePublished: post.publishedAt?.toISOString(),

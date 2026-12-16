@@ -71,6 +71,13 @@ export default async function PostPage({ params }: Props) {
     notFound();
   }
   const contentLang = LOCALE_META[post.contentLocale].htmlLang;
+  const formatDate = (date: Date) =>
+    date.toLocaleDateString(LOCALE_META[locale].intl, {
+      timeZone: "Asia/Taipei",
+    });
+  const showUpdated =
+    post.publishedAt !== null &&
+    formatDate(post.updatedAt) !== formatDate(post.publishedAt);
 
   return (
     <DirectionalTransition>
@@ -105,13 +112,17 @@ export default async function PostPage({ params }: Props) {
                 <>
                   {" · "}
                   <time dateTime={post.publishedAt.toISOString()}>
-                    {post.publishedAt.toLocaleDateString(
-                      LOCALE_META[locale].intl,
-                      {
-                        timeZone: "Asia/Taipei",
-                      },
-                    )}
+                    {formatDate(post.publishedAt)}
                   </time>
+                  {showUpdated && (
+                    <>
+                      {" · "}
+                      {dictionary.post.updated}{" "}
+                      <time dateTime={post.updatedAt.toISOString()}>
+                        {formatDate(post.updatedAt)}
+                      </time>
+                    </>
+                  )}
                 </>
               )}
             </p>

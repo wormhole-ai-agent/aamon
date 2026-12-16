@@ -27,5 +27,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [String.raw`/((?!_next/|_vinext/|.*\.\w+$).*)`],
+  matcher: ["/admin/:path*", String.raw`/((?!_next/|_vinext/|.*\.\w+$).*)`],
 };

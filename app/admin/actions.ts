@@ -1,10 +1,8 @@
 "use server";
 
 import { env } from "cloudflare:workers";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getDb } from "@/db";
-import { isAdminAuthorized } from "@/lib/access";
 import { renderMarkdown } from "@/lib/markdown";
 import { isLocale } from "@/lib/i18n/config";
 import type { Locale } from "@/lib/i18n/config";
@@ -12,14 +10,9 @@ import type { ErrorCode } from "@/lib/i18n/dictionaries";
 import { parseId, parsePostForm, translationSchema } from "@/lib/post-input";
 import type { Translation } from "@/lib/post-input";
 import type { PostFormError } from "@/lib/post-input";
-import { createPost, deletePost, updatePost } from "@/lib/posts";
+import { requireAdmin } from "@/lib/require-admin";
+import { createPost, deletePost, getById, updatePost } from "@/lib/posts";
 import { translatePost, workersAiGenerator } from "@/lib/translate";
-
-async function requireAdmin() {
-  if (!(await isAdminAuthorized(await headers()))) {
-    throw new Error("Unauthorized");
-  }
-}
 
 export type SavePostState =
   (PostFormError & { values: { slug: string } }) | null;
@@ -33,7 +26,11 @@ export async function savePost(
   formData: FormData,
 ): Promise<SavePostState> {
   await requireAdmin();
-  const parsed = parsePostForm(formData);
+  const rawId = formData.get("id");
+  const id = parseId(rawId);
+  const slugBlank = String(formData.get("slug") ?? "").trim() === "";
+  const current = id !== null && slugBlank ? await getById(getDb(), id) : null;
+  const parsed = parsePostForm(formData, current?.slug);
   if (!parsed.ok) {
     return {
       error: parsed.error,
@@ -43,8 +40,6 @@ export async function savePost(
     };
   }
 
-  const rawId = formData.get("id");
-  const id = parseId(rawId);
   if (rawId && id === null) {
     return {
       error: "not-found",
