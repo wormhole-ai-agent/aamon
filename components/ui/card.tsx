@@ -38,12 +38,17 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
+function CardTitle({
+  className,
+  large = false,
+  ...props
+}: React.ComponentProps<"div"> & { large?: boolean }) {
   return (
     <div
       data-slot="card-title"
       className={cn(
         "font-heading text-base leading-normal font-medium group-data-[size=sm]/card:text-sm",
+        large && "text-lg group-data-[size=sm]/card:text-lg",
         className,
       )}
       {...props}
@@ -51,11 +56,19 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
+function CardDescription({
+  className,
+  clamp = false,
+  ...props
+}: React.ComponentProps<"div"> & { clamp?: boolean }) {
   return (
     <div
       data-slot="card-description"
-      className={cn("text-muted-foreground text-sm", className)}
+      className={cn(
+        "text-muted-foreground text-sm",
+        clamp && "line-clamp-3",
+        className,
+      )}
       {...props}
     />
   );

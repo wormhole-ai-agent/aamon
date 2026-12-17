@@ -164,7 +164,8 @@ Aamon 是安靜的線上筆記本：純白畫布、墨黑文字、單欄 672px �
 - **形狀：** 圓角 22.4px（`rounded-xl`），比按鈕明顯更圓，形成「容器柔、操作方」的層次。
 - **邊框與陰影：** 1px ring（前景色 10% 不透明度）+ `shadow-xs`（`0 1px 3px rgb(0 0 0 / .05)`）——平面、幾乎無高度感。
 - **內距：** 24px（sm 尺寸 16px）；標題與描述間距 4px。
-- **文章卡：** 整張卡片為連結，含標題（Title）、一行 Ash Gray 描述（「日期 · 摘要」），有分類時再加一枚 secondary Badge；無圖片、無縮圖。
+- **文章卡：** 整張卡片為連結，含 `text-lg` 標題（Title）、最多三行 Ash Gray 摘要（超出以 `…` 截斷）；底列左為 secondary Badge（有分類時）、右為 `text-xs` Ash Gray 日期；無圖片、無縮圖。
+- **載入：** 各路由有 `loading.tsx` 骨架（`components/page-skeletons.tsx`），結構與實際頁面一致、`animate-pulse`，點擊即換頁。
 
 ### Navigation
 
@@ -221,7 +222,7 @@ Paper White `#ffffff`、Card Whisper `#fdfdfd`、Mist Gray `#eeeeee`、Pewter `#
 
 ### Component Prompts
 
-1. _Blog home:_ "A minimal single-column blog homepage on a pure white background, 672px wide, left-aligned. A slim header with a logo and site name link on the left and three ghost icon buttons (category, language, theme) on the right, followed by a vertical stack of post cards spaced 24px apart. Each card has 22px rounded corners, a hairline 10%-black ring, a barely visible shadow, 24px padding, a 16px medium title in near-black and one line of 14px gray metadata 'date · excerpt'. No images, no color."
+1. _Blog home:_ "A minimal single-column blog homepage on a pure white background, 672px wide, left-aligned. A slim header with a logo and site name link on the left and three ghost icon buttons (category, language, theme) on the right, followed by a vertical stack of post cards spaced 24px apart. Each card has 22px rounded corners, a hairline 10%-black ring, a barely visible shadow, 24px padding, an 18px medium title in near-black, up to three lines of 14px gray excerpt, and a bottom row with a small badge on the left and a 12px gray date on the right. No images, no color."
 2. _Article page:_ "A reading page in the same style: small gray '← 返回' link at top left, a 30px semibold title, a row with gray 'author · date' on the left and a small outline share button on the right, then long-form prose body text at 16px with generous 1.75 line height."
 3. _Admin list:_ "A compact admin dashboard, 896px wide, with a top text nav separated by a light gray hairline. A table of posts with a pill badge (black 'Published' / light gray 'Draft'), and small outline buttons with 12px rounded corners for view and edit, plus a soft red-tinted delete button."
 

@@ -31,19 +31,30 @@ export function PostCard({
       <Card interactive>
         <CardHeader>
           <PostTitleTransition slug={post.slug}>
-            <CardTitle>{post.title}</CardTitle>
+            <CardTitle large>{post.title}</CardTitle>
           </PostTitleTransition>
-          <CardDescription>
-            {post.publishedAt?.toLocaleDateString(LOCALE_META[locale].intl, {
-              timeZone: "Asia/Taipei",
-            })}
-            {post.excerpt && ` · ${post.excerpt}`}
-          </CardDescription>
-          {post.category && (
-            <div className="pt-1">
-              <Badge variant="secondary">{post.category.name}</Badge>
-            </div>
+          {post.excerpt && (
+            <CardDescription clamp>
+              {post.excerpt}
+            </CardDescription>
           )}
+          <div className="flex items-center justify-between gap-2 pt-1">
+            {post.category ? (
+              <Badge variant="secondary">{post.category.name}</Badge>
+            ) : (
+              <span />
+            )}
+            {post.publishedAt && (
+              <time
+                dateTime={post.publishedAt.toISOString()}
+                className="text-muted-foreground text-xs"
+              >
+                {post.publishedAt.toLocaleDateString(LOCALE_META[locale].intl, {
+                  timeZone: "Asia/Taipei",
+                })}
+              </time>
+            )}
+          </div>
         </CardHeader>
       </Card>
     </Link>
