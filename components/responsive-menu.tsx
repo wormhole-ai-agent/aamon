@@ -58,7 +58,11 @@ function DesktopMenu<T extends string>({
           onValueChange={(next: T) => onValueChange(next)}
         >
           {options.map((option) => (
-            <DropdownMenuRadioItem key={option.value} value={option.value}>
+            <DropdownMenuRadioItem
+              key={option.value}
+              value={option.value}
+              closeOnClick
+            >
               {option.icon}
               {option.label}
             </DropdownMenuRadioItem>
