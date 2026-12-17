@@ -1,0 +1,73 @@
+"use client";
+
+import { useActionState } from "react";
+import { saveCategory } from "@/app/admin/actions";
+import { useDictionary } from "@/components/i18n-provider";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import type { Category } from "@/lib/categories";
+import { LOCALE_META, LOCALES } from "@/lib/i18n/config";
+
+function FieldError({ message }: { message: string }) {
+  return (
+    <p role="alert" className="text-destructive text-sm">
+      {message}
+    </p>
+  );
+}
+
+export function CategoryEditor({ category }: { category?: Category }) {
+  const [state, action, saving] = useActionState(saveCategory, null);
+  const { form } = useDictionary().admin.categories;
+  const { errors } = useDictionary().admin;
+
+  return (
+    <form action={action} className="flex flex-col gap-4">
+      {category && <input type="hidden" name="id" value={category.id} />}
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="slug">{form.slug}</Label>
+        <Input
+          id="slug"
+          name="slug"
+          defaultValue={state?.values.slug ?? category?.slug}
+          placeholder="cybersecurity"
+          aria-invalid={state?.field === "slug"}
+        />
+        {state?.field === "slug" && (
+          <FieldError message={errors[state.error]} />
+        )}
+      </div>
+      {LOCALES.map((locale) => (
+        <div key={locale} className="flex flex-col gap-2">
+          <Label htmlFor={`name.${locale}`}>
+            {form.name} · {LOCALE_META[locale].label}
+          </Label>
+          <Input
+            id={`name.${locale}`}
+            name={`name.${locale}`}
+            defaultValue={category?.names[locale]}
+            aria-invalid={state?.field === "names"}
+          />
+        </div>
+      ))}
+      {state?.field === "names" && <FieldError message={errors[state.error]} />}
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="sortOrder">{form.order}</Label>
+        <Input
+          id="sortOrder"
+          name="sortOrder"
+          type="number"
+          min={0}
+          defaultValue={category?.sortOrder ?? 0}
+        />
+      </div>
+      {state?.field === "form" && <FieldError message={errors[state.error]} />}
+      <div>
+        <Button type="submit" disabled={saving}>
+          {form.save}
+        </Button>
+      </div>
+    </form>
+  );
+}

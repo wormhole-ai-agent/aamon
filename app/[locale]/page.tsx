@@ -1,23 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import {
-  DirectionalTransition,
-  PostTitleTransition,
-} from "@/components/directional-transition";
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { CategoryNav } from "@/components/category-nav";
+import { DirectionalTransition } from "@/components/directional-transition";
+import { PostCard } from "@/components/post-card";
 import { JsonLd } from "@/components/json-ld";
 import { getDb } from "@/db";
-import { LOCALE_META } from "@/lib/i18n/config";
+import { listPublishedCategories } from "@/lib/categories";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { resolveLocaleParam } from "@/lib/i18n/request";
 import type { LocaleParams } from "@/lib/i18n/request";
 import { localizedPath } from "@/lib/i18n/routing";
-import { homeAlternates, postPath } from "@/lib/i18n/seo";
+import { homeAlternates } from "@/lib/i18n/seo";
 import { listPublished } from "@/lib/posts";
 import { openGraphBase, SITE_NAME, siteTitle } from "@/lib/site";
 import { websiteGraph } from "@/lib/structured-data";
@@ -41,7 +33,10 @@ export async function generateMetadata({
 export default async function Home({ params }: LocaleParams) {
   const locale = await resolveLocaleParam(params);
   const dictionary = getDictionary(locale);
-  const posts = await listPublished(getDb(), locale);
+  const [posts, categories] = await Promise.all([
+    listPublished(getDb(), locale),
+    listPublishedCategories(getDb()),
+  ]);
 
   return (
     <DirectionalTransition>
@@ -53,32 +48,13 @@ export default async function Home({ params }: LocaleParams) {
         {posts.length === 0 && (
           <p className="text-muted-foreground">{dictionary.home.empty}</p>
         )}
+        <CategoryNav
+          categories={categories}
+          locale={locale}
+          allLabel={dictionary.home.all}
+        />
         {posts.map((post) => (
-          <Link
-            key={post.id}
-            href={localizedPath(locale, postPath(post.slug))}
-            lang={
-              post.isFallback
-                ? LOCALE_META[post.contentLocale].htmlLang
-                : undefined
-            }
-            transitionTypes={["nav-forward"]}
-          >
-            <Card interactive>
-              <CardHeader>
-                <PostTitleTransition slug={post.slug}>
-                  <CardTitle>{post.title}</CardTitle>
-                </PostTitleTransition>
-                <CardDescription>
-                  {post.publishedAt?.toLocaleDateString(
-                    LOCALE_META[locale].intl,
-                    { timeZone: "Asia/Taipei" },
-                  )}
-                  {post.excerpt && ` · ${post.excerpt}`}
-                </CardDescription>
-              </CardHeader>
-            </Card>
-          </Link>
+          <PostCard key={post.id} post={post} locale={locale} />
         ))}
         <JsonLd data={websiteGraph(locale)} />
       </main>

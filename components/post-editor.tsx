@@ -21,6 +21,7 @@ import { LOCALE_META, LOCALES, SOURCE_LOCALE } from "@/lib/i18n/config";
 import type { Locale } from "@/lib/i18n/config";
 import { TRANSLATION_FIELDS, translationFieldName } from "@/lib/post-input";
 import type { Translation } from "@/lib/post-input";
+import type { CategoryOption } from "@/lib/categories";
 import type { EditablePost } from "@/lib/posts";
 
 const EMPTY: Translation = { title: "", excerpt: "", content: "" };
@@ -38,14 +39,31 @@ function initialDrafts(post?: EditablePost): Record<Locale, Translation> {
   };
 }
 
-export function PostEditor({ post }: { post?: EditablePost }) {
+const NO_CATEGORY = "none";
+
+export function PostEditor({
+  post,
+  categories,
+}: {
+  post?: EditablePost;
+  categories: Array<CategoryOption>;
+}) {
   const [state, action, saving] = useActionState(savePost, null);
   const [drafts, setDrafts] = useState(() => initialDrafts(post));
   const [sourceLocale, setSourceLocale] = useState<Locale>(
     post?.sourceLocale ?? SOURCE_LOCALE,
   );
+  const [categoryId, setCategoryId] = useState(
+    post?.categoryId === null || post?.categoryId === undefined
+      ? NO_CATEGORY
+      : String(post.categoryId),
+  );
   const [activeLocale, setActiveLocale] = useState<Locale>(sourceLocale);
   const { editor, errors } = useDictionary().admin;
+  const categoryItems = [
+    { value: NO_CATEGORY, label: editor.uncategorized },
+    ...categories.map(({ id, name }) => ({ value: String(id), label: name })),
+  ];
 
   const errorLocale = state?.field === "title" ? state.locale : undefined;
   const [shownState, setShownState] = useState(state);
@@ -83,6 +101,39 @@ export function PostEditor({ post }: { post?: EditablePost }) {
             aria-invalid={state?.field === "slug"}
           />
           {state?.field === "slug" && (
+            <p role="alert" className="text-destructive text-sm">
+              {errors[state.error]}
+            </p>
+          )}
+        </div>
+        <div className="flex flex-col gap-2">
+          <Label>{editor.category}</Label>
+          <input
+            type="hidden"
+            name="categoryId"
+            value={categoryId === NO_CATEGORY ? "" : categoryId}
+          />
+          <Select
+            items={categoryItems}
+            value={categoryId}
+            onValueChange={(next: string | null) => {
+              if (next) {
+                setCategoryId(next);
+              }
+            }}
+          >
+            <SelectTrigger aria-invalid={state?.field === "category"}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent align="end" alignItemWithTrigger={false}>
+              {categoryItems.map((item) => (
+                <SelectItem key={item.value} value={item.value}>
+                  {item.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {state?.field === "category" && (
             <p role="alert" className="text-destructive text-sm">
               {errors[state.error]}
             </p>

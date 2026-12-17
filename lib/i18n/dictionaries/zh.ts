@@ -13,12 +13,18 @@ export const zh = {
   },
   home: {
     empty: "还没有文章。",
+    all: "全部",
   },
   post: {
     back: "← 返回",
     updated: "更新于",
     fallbackNotice: (language: string) =>
       `这篇文章还没有当前语言的版本，以下显示${language}原文。`,
+  },
+  category: {
+    label: "分类",
+    description: (name: string) => `「${name}」分类下的文章。`,
+    empty: "这个分类还没有文章。",
   },
   share: {
     label: "分享",
@@ -57,6 +63,7 @@ export const zh = {
     empty: "还没有文章，点击「新建文章」开始写第一篇。",
     columns: {
       title: "标题",
+      category: "分类",
       status: "状态",
       updatedAt: "更新时间",
       actions: "操作",
@@ -71,6 +78,24 @@ export const zh = {
       confirm: "删除文章",
       cancel: "取消",
     },
+    categories: {
+      title: "分类",
+      newCategory: "新建分类",
+      editCategory: "编辑分类",
+      empty: "还没有分类。",
+      columns: {
+        slug: "网址",
+        names: "名称",
+        posts: "文章数",
+        order: "排序",
+      },
+      form: { slug: "网址", name: "名称", order: "排序", save: "保存" },
+      delete: {
+        title: (name: string) => `删除分类「${name}」？`,
+        description: "此分类下的文章会变成未分类。",
+        confirm: "删除分类",
+      },
+    },
     editor: {
       title: "标题",
       slug: "网址（留空自动生成）",
@@ -82,6 +107,8 @@ export const zh = {
       saveDraft: "保存草稿",
       publish: "发布",
       sourceLocale: "原文语言",
+      category: "分类",
+      uncategorized: "未分类",
       source: "原文",
       aiDraft: "AI 草稿",
       translating: "翻译中…",
@@ -98,6 +125,8 @@ export const zh = {
       invalid: "输入有误",
       "not-found": "找不到文章",
       "slug-taken": "此网址已被使用",
+      "category-invalid": "分类不存在",
+      "category-names-required": "请填写三种语言的名称",
       "no-file": "请选择文件",
       "unsupported-type": "仅支持 PNG / JPEG / WebP / GIF",
       "too-large": "图片不可超过 5 MB",

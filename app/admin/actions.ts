@@ -3,6 +3,13 @@
 import { env } from "cloudflare:workers";
 import { redirect } from "next/navigation";
 import { getDb } from "@/db";
+import {
+  createCategory,
+  deleteCategory,
+  updateCategory,
+} from "@/lib/categories";
+import { parseCategoryForm } from "@/lib/category-input";
+import type { CategoryFormError } from "@/lib/category-input";
 import { renderMarkdown } from "@/lib/markdown";
 import { toXArticle } from "@/lib/x-article";
 import type { XArticle } from "@/lib/x-article";
@@ -54,14 +61,25 @@ export async function savePost(
       ? await createPost(getDb(), parsed.data)
       : await updatePost(getDb(), id, parsed.data);
   if (!result.ok) {
-    const slugTaken = result.reason === "slug-taken";
     return {
-      error: slugTaken ? "slug-taken" : "not-found",
-      field: slugTaken ? ("slug" as const) : ("form" as const),
+      ...saveFailure(result.reason),
       values: submittedValues(formData),
     };
   }
   redirect("/admin");
+}
+
+function saveFailure(
+  reason: "slug-taken" | "not-found" | "category-not-found",
+): PostFormError {
+  switch (reason) {
+    case "slug-taken":
+      return { error: "slug-taken", field: "slug" };
+    case "category-not-found":
+      return { error: "category-invalid", field: "category" };
+    case "not-found":
+      return { error: "not-found", field: "form" };
+  }
 }
 
 export async function removePost(formData: FormData) {
@@ -114,4 +132,43 @@ export async function translateDraft(
   } catch {
     return { ok: false, error: "translate-failed" };
   }
+}
+
+export type SaveCategoryState =
+  (CategoryFormError & { values: { slug: string } }) | null;
+
+export async function saveCategory(
+  _prev: SaveCategoryState,
+  formData: FormData,
+): Promise<SaveCategoryState> {
+  await requireAdmin();
+  const rawId = formData.get("id");
+  const id = parseId(rawId);
+  const values = { slug: String(formData.get("slug") ?? "") };
+  const parsed = parseCategoryForm(formData);
+  if (!parsed.ok) {
+    return { error: parsed.error, field: parsed.field, values };
+  }
+  if (rawId && id === null) {
+    return { error: "category-invalid", field: "form", values };
+  }
+  const result =
+    id === null
+      ? await createCategory(getDb(), parsed.data)
+      : await updateCategory(getDb(), id, parsed.data);
+  if (!result.ok) {
+    return result.reason === "slug-taken"
+      ? { error: "slug-taken", field: "slug", values }
+      : { error: "category-invalid", field: "form", values };
+  }
+  redirect("/admin/categories");
+}
+
+export async function removeCategory(formData: FormData) {
+  await requireAdmin();
+  const id = parseId(formData.get("id"));
+  if (id !== null) {
+    await deleteCategory(getDb(), id);
+  }
+  redirect("/admin/categories");
 }

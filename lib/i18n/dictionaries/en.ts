@@ -13,12 +13,18 @@ export const en = {
   },
   home: {
     empty: "No posts yet.",
+    all: "All",
   },
   post: {
     back: "← Back",
     updated: "Updated",
     fallbackNotice: (language: string) =>
       `This post is not yet available in your language. Showing the original ${language} version.`,
+  },
+  category: {
+    label: "Category",
+    description: (name: string) => `Posts in the “${name}” category.`,
+    empty: "No posts in this category yet.",
   },
   share: {
     label: "Share",
@@ -57,6 +63,7 @@ export const en = {
     empty: "No posts yet. Select “New post” to write the first one.",
     columns: {
       title: "Title",
+      category: "Category",
       status: "Status",
       updatedAt: "Updated",
       actions: "Actions",
@@ -71,6 +78,24 @@ export const en = {
       confirm: "Delete post",
       cancel: "Cancel",
     },
+    categories: {
+      title: "Categories",
+      newCategory: "New category",
+      editCategory: "Edit category",
+      empty: "No categories yet.",
+      columns: {
+        slug: "Slug",
+        names: "Names",
+        posts: "Posts",
+        order: "Order",
+      },
+      form: { slug: "Slug", name: "Name", order: "Order", save: "Save" },
+      delete: {
+        title: (name: string) => `Delete category “${name}”?`,
+        description: "Posts in this category become uncategorized.",
+        confirm: "Delete category",
+      },
+    },
     editor: {
       title: "Title",
       slug: "Slug (leave blank to generate)",
@@ -82,6 +107,8 @@ export const en = {
       saveDraft: "Save draft",
       publish: "Publish",
       sourceLocale: "Original language",
+      category: "Category",
+      uncategorized: "Uncategorized",
       source: "Original",
       aiDraft: "AI draft",
       translating: "Translating…",
@@ -100,6 +127,8 @@ export const en = {
       invalid: "Invalid input",
       "not-found": "Post not found",
       "slug-taken": "This slug is already in use",
+      "category-invalid": "Category not found",
+      "category-names-required": "Enter a name in all three languages",
       "no-file": "Choose a file",
       "unsupported-type": "Only PNG / JPEG / WebP / GIF are supported",
       "too-large": "Images must be 5 MB or smaller",

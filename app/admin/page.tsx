@@ -12,10 +12,8 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
   await requireAdmin();
-  const [posts, locale] = await Promise.all([
-    listAll(getDb()),
-    getRequestLocale(),
-  ]);
+  const locale = await getRequestLocale();
+  const posts = await listAll(getDb(), locale);
   const { admin } = getDictionary(locale);
 
   return (

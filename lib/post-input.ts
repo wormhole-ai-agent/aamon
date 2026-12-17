@@ -3,7 +3,7 @@ import { isLocale, LOCALES } from "./i18n/config";
 import type { Locale } from "./i18n/config";
 import type { ErrorCode } from "./i18n/dictionaries";
 
-const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export const TRANSLATION_FIELDS = ["title", "excerpt", "content"] as const;
 
@@ -49,6 +49,7 @@ const postInputSchema = z
       )
       .default(""),
     status: z.enum(["draft", "published"]),
+    categoryId: z.number().int().positive().nullable().default(null),
     sourceLocale: z.enum(LOCALES),
     translations: z.object(
       Object.fromEntries(
@@ -75,12 +76,13 @@ export type PostInput = {
   slug: string;
   status: "draft" | "published";
   sourceLocale: Locale;
+  categoryId: number | null;
   translations: Translations;
 };
 
 export type PostFormError = {
   error: ErrorCode;
-  field: "title" | "slug" | "form";
+  field: "title" | "slug" | "category" | "form";
   locale?: Locale;
 };
 
@@ -99,6 +101,9 @@ function toFormError(issue: z.core.$ZodIssue | undefined): PostFormError {
   const [key, locale] = issue?.path ?? [];
   if (key === "slug") {
     return { error, field: "slug" };
+  }
+  if (key === "categoryId") {
+    return { error: "category-invalid", field: "category" };
   }
   if (key === "translations" && isLocale(locale)) {
     return { error, field: "title", locale };
@@ -128,7 +133,7 @@ export function parsePostInput(
   if (!result.success) {
     return { ok: false, ...toFormError(result.error.issues[0]) };
   }
-  const { slug, status, sourceLocale } = result.data;
+  const { slug, status, sourceLocale, categoryId } = result.data;
   const translations: Translations = Object.fromEntries(
     LOCALES.flatMap((locale) => {
       const translation = result.data.translations[locale];
@@ -145,7 +150,13 @@ export function parsePostInput(
     `post-${crypto.randomUUID().slice(0, 8)}`;
   return {
     ok: true,
-    data: { slug: generatedSlug, status, sourceLocale, translations },
+    data: {
+      slug: generatedSlug,
+      status,
+      sourceLocale,
+      categoryId,
+      translations,
+    },
   };
 }
 
@@ -155,6 +166,7 @@ export function parsePostForm(formData: FormData, currentSlug?: string) {
       slug: formData.get("slug") ?? "",
       status: formData.get("status") ?? "draft",
       sourceLocale: formData.get("sourceLocale") ?? "",
+      categoryId: parseId(formData.get("categoryId")),
       translations: readTranslations(formData),
     },
     currentSlug,

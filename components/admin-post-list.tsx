@@ -26,6 +26,7 @@ export function AdminPostList({ posts }: { posts: Array<PostSummary> }) {
                   <span className="flex flex-wrap items-center gap-2">
                     <PostStatusBadge status={post.status} />
                     <PostLocales availableLocales={post.availableLocales} />
+                    {post.category && <span>{post.category.name}</span>}
                   </span>
                   <UpdatedAt date={post.updatedAt} />
                 </span>

@@ -1,5 +1,6 @@
 import { expect } from "vitest";
 import { createDraft, updateDraft } from "../lib/drafts";
+import { createCategory } from "../lib/categories";
 import { createPost, getById } from "../lib/posts";
 import { test } from "./fixtures";
 
@@ -58,6 +59,7 @@ test("更新草稿：不存在 404、已發布 409、內容不合法 400", async
     slug: "live",
     status: "published",
     sourceLocale: "en",
+    categoryId: null,
     translations: { en: { title: "Live", excerpt: "", content: "x" } },
   });
   if (!published.ok) {
@@ -106,4 +108,37 @@ test("更新草稿為合併：只傳一個語系不會刪掉其他語系，傳�
   expect(
     (await getById(db, created.id))?.translations["zh-TW"],
   ).toBeUndefined();
+});
+
+test("草稿以分類 slug 指定分類；未知 slug 回 400；更新未帶時保留", async ({
+  db,
+}) => {
+  const category = await createCategory(db, {
+    slug: "security",
+    names: { "zh-TW": "資安", zh: "网络安全", en: "Security" },
+    sortOrder: 0,
+  });
+  if (!category.ok) {
+    throw new Error("category failed");
+  }
+  expect(await createDraft(db, { ...body, category: "nope" })).toMatchObject({
+    ok: false,
+    status: 400,
+    form: { error: "category-invalid", field: "category" },
+  });
+  const created = await createDraft(db, { ...body, category: "security" });
+  if (!created.ok) {
+    throw new Error("create failed");
+  }
+  expect((await getById(db, created.id))?.categoryId).toBe(
+    category.category.id,
+  );
+
+  await updateDraft(db, created.id, body);
+  expect((await getById(db, created.id))?.categoryId).toBe(
+    category.category.id,
+  );
+
+  await updateDraft(db, created.id, { ...body, category: null });
+  expect((await getById(db, created.id))?.categoryId).toBeNull();
 });

@@ -9,6 +9,7 @@ import {
 import { JsonLd } from "@/components/json-ld";
 import { MarkdownContent } from "@/components/markdown-content";
 import { ShareButton } from "@/components/share-button";
+import { Badge } from "@/components/ui/badge";
 import { getDb } from "@/db";
 import { getPublishedBySlug } from "@/lib/posts";
 import { LOCALE_META } from "@/lib/i18n/config";
@@ -16,7 +17,7 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { resolveLocaleParam } from "@/lib/i18n/request";
 import { localizedPath } from "@/lib/i18n/routing";
 import type { Locale } from "@/lib/i18n/config";
-import { postAlternates, postPath } from "@/lib/i18n/seo";
+import { categoryPath, postAlternates, postPath } from "@/lib/i18n/seo";
 import { AUTHOR_NAME, openGraphBase, SITE_URL } from "@/lib/site";
 import { blogPostingGraph } from "@/lib/structured-data";
 
@@ -100,6 +101,18 @@ export default async function PostPage({ params }: Props) {
           </p>
         )}
         <header className="flex flex-col gap-2">
+          {post.category && (
+            <Badge
+              variant="secondary"
+              render={
+                <Link
+                  href={localizedPath(locale, categoryPath(post.category.slug))}
+                />
+              }
+            >
+              {post.category.name}
+            </Badge>
+          )}
           <PostTitleTransition slug={post.slug}>
             <h1 lang={contentLang} className="text-3xl font-semibold">
               {post.title}

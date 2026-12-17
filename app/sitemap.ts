@@ -3,7 +3,8 @@ import { getDb } from "@/db";
 import { LOCALE_META, LOCALES, SOURCE_LOCALE } from "@/lib/i18n/config";
 import type { Locale } from "@/lib/i18n/config";
 import { localizedPath } from "@/lib/i18n/routing";
-import { postPath } from "@/lib/i18n/seo";
+import { categoryPath, postPath } from "@/lib/i18n/seo";
+import { listPublishedCategories } from "@/lib/categories";
 import { listPublished } from "@/lib/posts";
 import { SITE_URL } from "@/lib/site";
 
@@ -37,7 +38,10 @@ function entries(
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await listPublished(getDb(), SOURCE_LOCALE);
+  const [posts, categories] = await Promise.all([
+    listPublished(getDb(), SOURCE_LOCALE),
+    listPublishedCategories(getDb()),
+  ]);
   return [
     ...entries(
       "/",
@@ -46,6 +50,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       posts.length > 0
         ? new Date(Math.max(...posts.map((post) => post.updatedAt.getTime())))
         : undefined,
+    ),
+    ...categories.flatMap((category) =>
+      entries(
+        categoryPath(category.slug),
+        LOCALES,
+        `${SITE_URL}${localizedPath(SOURCE_LOCALE, categoryPath(category.slug))}`,
+      ),
     ),
     ...posts.flatMap((post) =>
       entries(

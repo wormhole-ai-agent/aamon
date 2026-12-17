@@ -34,3 +34,32 @@ test("0001 將既有文章複製為 zh-TW 翻譯並保留舊欄位", async () =>
     await env.DB.prepare("SELECT title, source_locale FROM posts").first(),
   ).toEqual({ title: "舊標題", source_locale: "zh-TW" });
 });
+
+test("0002 保留既有文章為未分類並 seed cybersecurity 分類", async () => {
+  await env.DB.exec("DROP TABLE IF EXISTS post_translations");
+  await env.DB.exec("DROP TABLE IF EXISTS posts");
+  await env.DB.exec("DROP TABLE IF EXISTS categories");
+  await env.DB.exec("DROP TABLE IF EXISTS d1_migrations");
+  const upToOne = env.TEST_MIGRATIONS.slice(0, 2);
+  const rest = env.TEST_MIGRATIONS.slice(2);
+  await applyD1Migrations(env.DB, upToOne);
+  await env.DB.prepare(
+    "INSERT INTO posts (slug, title) VALUES ('old', '舊標題')",
+  ).run();
+
+  await applyD1Migrations(env.DB, rest);
+
+  expect(await env.DB.prepare("SELECT category_id FROM posts").first()).toEqual(
+    { category_id: null },
+  );
+  expect(
+    await env.DB.prepare("SELECT slug, names FROM categories").all(),
+  ).toMatchObject({
+    results: [
+      {
+        slug: "cybersecurity",
+        names: '{"zh-TW":"資安","zh":"网络安全","en":"Cybersecurity"}',
+      },
+    ],
+  });
+});
