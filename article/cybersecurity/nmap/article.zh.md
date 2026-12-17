@@ -2,7 +2,7 @@
 
 一行 `nmap scanme.nmap.org`，就会探测 1,000 个 TCP 端口，告诉你哪些有响应。但对多数新手来说，这也是错误的第一步。
 
-先对你自己的网段跑 `nmap -sn`。它只列出谁在线，不扫端口，所以你先知道哪些值得扫，再决定要不要对准它。能不能扫一台主机，取决于有没有授权，因此本文的示例只用 `scanme.nmap.org`（Nmap 项目提供给大家练习的主机）或你自己的机器。这篇在 Linux 上操作，内容包括找出主机、扫描端口、识别服务、保存结果。
+先对你自己的网段跑 `nmap -sn`。它只列出谁在线，不扫端口，所以你先知道哪些值得扫，再决定要不要对准它。能不能扫一台主机，取决于有没有授权，因此本文的示例只用 `scanme.nmap.org`（Nmap 项目提供给大家练习的主机）或你自己的机器。下面的命令都在 Linux 上执行。
 
 ## Nmap 是什么
 
@@ -31,12 +31,12 @@ nmap scanme.nmap.org
 
 默认情况下，Nmap 会扫描目标的 1,000 个 TCP 端口，并报告每个端口的状态。状态共有六种：
 
-- **open**：有应用程序正在接受连接
-- **closed**：端口有响应，但没有程序在监听
-- **filtered**：数据包过滤让 Nmap 无法判断
-- **unfiltered**：可以访问到，但无法判断是 open 还是 closed（只有 ACK 扫描会报告这个状态）
-- **open|filtered**：Nmap 无法判断是哪一种；常见于 UDP、FIN、NULL 与 Xmas 扫描
-- **closed|filtered**：Nmap 无法判断是哪一种；只有 IP ID idle 扫描会报告这个状态
+- open：有应用程序正在接受连接
+- closed：端口有响应，但没有程序在监听
+- filtered：数据包过滤让 Nmap 无法判断
+- unfiltered：可以访问到，但无法判断是 open 还是 closed（只有 ACK 扫描会报告这个状态）
+- open|filtered：Nmap 无法判断是哪一种；常见于 UDP、FIN、NULL 与 Xmas 扫描
+- closed|filtered：Nmap 无法判断是哪一种；只有 IP ID idle 扫描会报告这个状态
 
 你看到的大多是 open、closed 或 filtered。filtered 通常表示防火墙丢掉了你的探测包。
 
@@ -77,7 +77,7 @@ sudo nmap -sU -p 53 your-own-host
 
 ## 服务、版本与操作系统
 
-开放的端口号只是线索，不是答案。`-sV` 会探测开放的端口，识别服务与它的版本：
+开放的端口号只透露一点线索。`-sV` 会探测开放的端口，识别服务与它的版本：
 
 ```
 nmap -sV scanme.nmap.org
@@ -95,7 +95,7 @@ nmap -v -A scanme.nmap.org
 
 ## 速度、时序与保存输出
 
-Nmap 有六种时序模板，从 `-T0` 到 `-T5`，也可以用名称指定，由 paranoid 到 insane。`-T3`（normal）是默认值。`-T0` 每次探测之间等 5 分钟，`-T1` 等 15 秒，这是为了躲避入侵检测，不适合日常使用。`-T4` 适合快速且稳定的网络。`-T5` 可能牺牲准确度。
+Nmap 有六种时序模板，从 `-T0` 到 `-T5`，也可以用名称指定，由 paranoid 到 insane。`-T3`（normal）是默认值。`-T0` 每次探测之间等 5 分钟，`-T1` 等 15 秒，这是用来躲避入侵检测的。`-T4` 适合快速且稳定的网络。`-T5` 可能牺牲准确度。
 
 ```
 nmap -T4 -A -oA scan_result scanme.nmap.org
@@ -122,30 +122,16 @@ nmap --script-help "http-*"
 
 先取得授权；如果是别人的机器，要有书面同意。单纯的端口扫描在美国属于灰色地带，《Nmap Book》也说，意图是从你接下来做的事推断出来的。2000 年，佐治亚州的联邦法院在 Moulton v. VC3 一案认定，未经授权的端口扫描没有造成损害，所以不违反 CFAA。别拿这个当靠山：那只是一个地方法院的判决，扫描的人还是丢了合同、付出高额诉讼费，而且各州、各国的法律都不一样。更常见的下场是被 ISP 警告或断网。
 
-`scanme.nmap.org` 只允许 Nmap 扫描，不得进行漏洞利用或拒绝服务测试，《Nmap Book》建议每天扫描不要超过约 12 次。想自建实验环境，Rapid7 表示 Metasploitable 2 应放在 host-only 或 NAT 网络中。TryHackMe 的 Nmap room 与 HTB Academy 的 Nmap 模块也是练习的好地方。
+`scanme.nmap.org` 只允许 Nmap 扫描，不准做漏洞利用或拒绝服务测试，《Nmap Book》建议每天扫描不要超过约 12 次。想自建实验环境，Rapid7 表示 Metasploitable 2 应放在 host-only 或 NAT 网络中。TryHackMe 的 Nmap room 与 HTB Academy 的 Nmap 模块也能拿来练习。
 
 ## 接下来
 
 要快速扫一大段范围，masscan 就是为速度设计的。它的 README 说它没有默认端口、不支持 DNS 名称，而且只做 SYN 扫描。常见做法是先用更快的工具找出开放的端口，再交给 Nmap 获取服务与脚本的细节。博客上的速度数字彼此矛盾，请在自己的网络上实测。
 
-面对一个新网络，先对你的网段运行 `nmap -sn`，再对你拥有的每台主机运行 `nmap -T4 -A -oA`，并在改动任何设置之前先读完保存下来的输出。
-
 ## Sources
 
-- [Nmap Book: Introduction](https://nmap.org/book/intro.html)
-- [Nmap home page](https://nmap.org/)
-- [Nmap legal: license (NPSL)](https://nmap.org/book/man-legal.html)
-- [Nmap CHANGELOG](https://raw.githubusercontent.com/nmap/nmap/master/CHANGELOG)
-- [Port scanning basics](https://nmap.org/book/man-port-scanning-basics.html)
-- [Host discovery](https://nmap.org/book/man-host-discovery.html)
-- [Port scanning techniques](https://nmap.org/book/man-port-scanning-techniques.html)
-- [Service and version detection](https://nmap.org/book/man-version-detection.html)
-- [OS detection](https://nmap.org/book/man-os-detection.html)
-- [Timing and performance](https://nmap.org/book/man-performance.html)
-- [Output formats](https://nmap.org/book/man-output.html)
-- [NSE usage](https://nmap.org/book/nse-usage.html)
-- [Nmap Book: Legal Issues](https://nmap.org/book/legal-issues.html)
+- [Nmap Book: Host discovery](https://nmap.org/book/man-host-discovery.html)
+- [Nmap Book: Port scanning techniques](https://nmap.org/book/man-port-scanning-techniques.html)
+- [Nmap Book: NSE usage](https://nmap.org/book/nse-usage.html)
+- [Nmap Book: Legal issues](https://nmap.org/book/legal-issues.html)
 - [Moulton v. VC3 (2000)](https://internetlibrary.com/pdf/Moulton-VC3.pdf)
-- [Metasploitable 2 (Rapid7 docs)](https://docs.rapid7.com/metasploit/metasploitable-2/)
-- [TryHackMe: Nmap room](https://tryhackme.com/room/nmap01)
-- [masscan README](https://github.com/robertdavidgraham/masscan)

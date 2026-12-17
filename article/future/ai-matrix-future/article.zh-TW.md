@@ -2,11 +2,11 @@
 
 2025 年，全球賣出約 7,000 台全尺寸人形機器人，而統計這個產業的國際機構說，明確的商業模式還沒出現。同樣這幾年，22 到 25 歲、從事最容易被 AI 影響職業的年輕人，就業相對於較不受影響的工作下降了大約 10% 到 13%。機器人還在試點階段，入門職位的衝擊卻已經出現在薪資資料裡。
 
-這個落差透露了未來的走向，而威脅出現的位置，跟《駭客任務》放的地方不一樣。電影想像的是機器把我們關起來。目前的證據指向更安靜的事：我們跳過了讓自己變得有能力的練習，而且從職涯階梯最底層的人開始。人類該做什麼，也就順著這點推出來：留住人們學習的路，在自己和答案機器之間放一點摩擦，並確保成果被分享。
+《駭客任務》把威脅放在把人類關起來的機器身上。目前的證據顯示的是更安靜的事：我們跳過了讓自己變得有能力的練習，而且從職涯階梯最底層的人開始。人類該做什麼，也就順著這點推出來：留住人們學習的路，在自己和答案機器之間放一點摩擦，並確保成果被分享。
 
 ## 未來世界大概長什麼樣
 
-### 模型的腿越來越長
+### 模型能做的任務越來越長
 
 研究機構 METR 衡量的是：AI 能獨立完成多長的任務，成功率達 50%。在 2026 年 11 月的更新裡，頂尖模型達到約 40 小時，前一次公開的數字約 12 小時。整套任務的倍增時間約 3.6 個月，信賴區間大約是 2 到 5 個月。
 
@@ -18,13 +18,13 @@
 
 國際機器人聯合會（IFR）在 2026 年的報告裡，第一次把人形機器人納入統計。2025 年賣出約 7,000 台全尺寸機型，來自 171 家製造商，其中過半在中國。IFR 自己點出障礙：安全標準、高昂的訓練與維護成本，以及沒有明確的商業案例。
 
-對照一下早已在工廠運轉的一般工業機器人。2025 年新裝機超過 60 萬台，全球在運作的約有 500 萬台。最先到來的機器人未來，看起來像一條組裝線。
+對照一下早已在工廠運轉的一般工業機器人。2025 年新裝機超過 60 萬台，全球在運作的約有 500 萬台。
 
 ![工廠地板上整排橘色的工業機械手臂，邊緣站著一台小型人形機器人原型機](https://media.aamon.cc/images/6c892ab1-b1b8-4a59-b7ea-bf06ef6b58b4.jpg)
 
 ### 錢已經砸下去了
 
-史丹佛統計，2025 年美國的 AI 私人投資為 2,859 億美元，中國是 124 億美元，歐洲是 209 億美元。有追蹤機構把四大雲端業者加總，估計它們 2026 年的資本支出約 7,000 億美元以上。這些加總的會計口徑不一致，所以請當成一個範圍，不要當成精確數字。
+史丹佛統計，2025 年美國的 AI 私人投資為 2,859 億美元，中國是 124 億美元，歐洲是 209 億美元。有追蹤機構把四大雲端業者加總，估計它們 2026 年的資本支出約 7,000 億美元以上。這些加總的會計口徑不一致，所以請當成一個範圍。
 
 ## 工作的數字互相打架
 
@@ -39,7 +39,7 @@
 
 實際觀察到的比較窄。史丹佛的研究者用 ADP 薪資資料發現，最容易受 AI 影響的職業裡，22 到 25 歲的就業相對於最不受影響的職業下降約 13%，而且下降集中在讓 AI 直接代做任務的用法，不是輔助勞工的用法。修訂版報告的是 10% 到 13%，並說明這個幅度可能只是 ADP 樣本的特徵。耶魯預算實驗室看的是整個勞動市場，發現職業組成的變動仍在歷史範圍內，ChatGPT 推出後也沒有加速。
 
-兩邊可以同時成立。集中在某個年齡層、少數職業的衝擊，放進總體資料裡就被稀釋了。較高的利率與整體招聘放緩，也會打擊入門職位，耶魯的研究者就偏向這個解釋。高盛還補了一個時機論：他們的分析師認為，大規模裁員可能要等到經濟衰退才會發生。現在的勞動市場看起來平靜，不代表安全。
+兩邊可以同時成立。集中在某個年齡層、少數職業的衝擊，放進總體資料裡就被稀釋了。較高的利率與整體招聘放緩，也會打擊入門職位，耶魯的研究者就偏向這個解釋。高盛還補了一個時機論：他們的分析師認為，大規模裁員可能要等到經濟衰退才會發生。
 
 ![一座光構成的階梯，最底下幾階正在消失，階梯底部站著一個小小的身影](https://media.aamon.cc/images/74646bce-abef-4060-8db6-c635e9045292.jpg)
 
@@ -59,7 +59,7 @@
 
 這部 1999 年上映的電影，讓機器把人類當成生物電能來養殖，並用一個模擬世界讓他們保持平靜。哲學家看待它的認真程度，比這個設定值得的還高。Nick Bostrom 2003 年的模擬論證，常被簡化成「我們活在模擬裡」，它根本沒這麼說。它說的是以下三件事至少一件為真：文明在跑出這類模擬前就滅絕了，它們選擇不跑，或者我們幾乎確定就身在其中。Bostrom 建議把信心大致平均分配。David Chalmers 在《Reality+》裡走另一條路：虛擬物件是真實的數位物件，不是幻覺，所以活在模擬裡不會讓你的人生變假。Baudrillard 的書在電影裡出現過，他本人卻不喜歡這部電影。他認為電影把虛擬當成與真實相對的假世界，而這種二分正是他的理論所反對的。
 
-現代版的 Matrix 不是一個膠囊，而是時間與注意力。Gallup 發現，美國青少年在七個社群 app 上，平均每天花 4.8 小時。可是最好的因果測試反而讓人謙卑。在 Meta 的 2020 年選舉實驗裡，把用戶改成時間序動態或停用平台，確實降低了使用量，政治態度與極化卻幾乎沒變。這些研究大約進行三個月、落在選舉期間，所以無法回答長期問題。不過就這份證據來看，演算法是個不太稱職的反派。
+現代版的 Matrix 不是一個膠囊，而是時間與注意力。Gallup 發現，美國青少年在七個社群 app 上，平均每天花 4.8 小時。可是最好的因果測試反而讓人謙卑。在 Meta 的 2020 年選舉實驗裡，把用戶改成時間序動態或停用平台，確實降低了使用量，政治態度與極化卻幾乎沒變。這些研究大約進行三個月、落在選舉期間，所以無法回答長期問題。
 
 AI 伴侶則讓依賴的故事更難被忽視。Common Sense Media 發現 72% 的美國青少年用過，雖然它的定義也包含 ChatGPT 這類通用聊天機器人。同一份調查也發現，80% 的使用者說，他們花在真人朋友的時間比花在 AI 上的多。這是自陳資料，而且兩面都說得通。Neuralink 在 2026 年 1 月回報有 21 位參與者，所以腦機介面版的「插頭」，目前仍只是少數病人在用的醫療器材。
 
@@ -79,7 +79,7 @@ PNAS 上有一項田野實驗，對象是近 1,000 名高中數學學生，在�
 
 ### 對雇主：保護學徒制
 
-新手從工作中的 AI 獲益最多，而他們也正是史丹佛資料顯示正在失去入門職位的那一群。AI 擅長的建立技能的工作，正是初階人員過去用來學習的那些。一家為了省錢而砍掉最底層階梯的公司，是在拿未來的資深員工去抵押。有意識地留一部分這類工作給人做，並把它當成培訓成本，而不是缺乏效率。
+新手從工作中的 AI 獲益最多，而他們也正是史丹佛資料顯示正在失去入門職位的那一群。AI 擅長的建立技能的工作，正是初階人員過去用來學習的那些。一家為了省錢而砍掉最底層階梯的公司，是在拿未來的資深員工去抵押。有意識地留一部分這類工作給人做，並把它算進培訓成本。
 
 ### 對社會：建立在已被驗證的東西上
 
@@ -89,40 +89,12 @@ PNAS 上有一項田野實驗，對象是近 1,000 名高中數學學生，在�
 
 ## 我們現在在哪裡
 
-《駭客任務》需要一個有計畫的反派。這裡的預測沒有反派，只有未來幾年，我們一個職場、一間教室地決定，AI 是我們拿來思考的工具，還是讓我們不再動腦的那一個。模型可能繼續倍增，曲線也可能趨緩。專家對滅絕風險的看法，從連署警告到「zero concerns」都有。我們不知道誰是對的。有件事我們確實知道，而且做起來成本很低：保護人們學習的地方，在自己和答案之間留一點摩擦，並盯著入門職位的數字。
+模型可能繼續倍增，曲線也可能趨緩。專家對滅絕風險的看法，從連署警告到「zero concerns」都有，沒人知道誰是對的。現在有三件事成本很低：保護人們學習的地方，在自己和答案之間留一點摩擦，並盯著入門職位的數字。
 
 ## Sources
 
 - [Stanford HAI, AI Index Report 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report)
-- [METR, Q4 2026 capability update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)
-- [IFR, Five million robots now operate in factories globally](https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally)
 - [IFR, World Robotics 2026 service robots executive summary](https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Service_Robots.pdf)
-- [Hyperscaler AI capex tracker 2026](https://www.yieldtheory.app/research/hyperscaler-ai-capex-tracker-2026)
-- [IMF, AI will transform the global economy](https://www.imf.org/en/Blogs/Articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity)
-- [McKinsey Global Institute, Agents, robots, and us](https://www.mckinsey.com/mgi/our-research/agents-robots-and-us-skill-partnerships-in-the-age-of-ai)
-- [Fortune, Goldman Sachs forecast of jobs lost to AI](https://fortune.com/2026/10/22/goldman-sachs-forecast-how-many-jobs-lost-to-ai-9-percent/)
-- [World Economic Forum, Future of Jobs Report 2025](https://www.weforum.org/publications/the-future-of-jobs-report-2025)
 - [Brynjolfsson, Chandar, Chen, Canaries in the Coal Mine](https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf)
 - [Yale Budget Lab, Evaluating the impact of AI on the labor market](https://budgetlab.yale.edu/research/evaluating-impact-ai-labor-market-current-state-affairs)
-- [Acemoglu, The Simple Macroeconomics of AI](https://www.nber.org/system/files/working_papers/w32487/w32487.pdf)
-- [Apollo Research, Frontier Models are Capable of In-context Scheming](https://arxiv.org/abs/2412.04984)
-- [Anthropic, Agentic Misalignment](https://www.anthropic.com/research/agentic-misalignment)
-- [OpenAI, Detecting and reducing scheming in AI models](https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/)
-- [Future of Life Institute, Call to prohibit superintelligence](https://futureoflife.org/press-release/prominent-scientists-faith-leaders-policymakers-and-artists-call-for-a-prohibition-on-superintelligence/)
-- [Narayanan and Kapoor, AI as Normal Technology](https://knightcolumbia.org/research/ai-as-normal-technology)
-- [EUR-Lex, Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)
-- [Brookings, Takeaways from the India AI Impact Summit](https://www.brookings.edu/articles/takeaways-from-the-india-ai-impact-summit)
-- [Bostrom, Are You Living in a Computer Simulation?](https://simulation-argument.com/simulation/)
-- [Chalmers, Reality+ précis](https://consc.net/papers/realityprecis.pdf)
-- [What Did Baudrillard Think of The Matrix](https://www.thetedkarchive.com/library/jonas-ceika-what-did-baudrillard-think-of-the-matrix)
-- [Gallup, Teens spend an average of 4.8 hours on social media per day](https://news.gallup.com/poll/512576/teens-spend-average-hours-social-media-per-day.aspx)
-- [Meta 2020 election study, Science](https://www.science.org/doi/10.1126/science.abp9364)
-- [PNAS, deactivating Facebook and Instagram experiment](https://www.pnas.org/doi/10.1073/pnas.2321584121)
-- [Common Sense Media, Nearly 3 in 4 teens have used AI companions](https://www.commonsensemedia.org/press-releases/nearly-3-in-4-teens-have-used-ai-companions-new-national-survey-finds)
-- [Neuralink updates](https://neuralink.com/updates/)
-- [World Bank, From Chalkboards to Chatbots](https://openknowledge.worldbank.org/entities/publication/15e1ff08-15ae-4f7a-b2a8-d146e6c113ee/full)
 - [Bastani et al., Generative AI without guardrails can harm learning](https://www.pnas.org/doi/10.1073/pnas.2422633122)
-- [Anthropic, AI assistance and coding skills](https://www.anthropic.com/research/AI-assistance-coding-skills)
-- [Brynjolfsson, Li, Raymond, Generative AI at Work](https://www.nber.org/papers/w31161)
-- [Dell'Acqua et al., Navigating the Jagged Technological Frontier](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4573321)
-- [OpenResearch unconditional cash study, NBER w32719](https://www.nber.org/system/files/working_papers/w32719/w32719.pdf)

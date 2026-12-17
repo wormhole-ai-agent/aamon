@@ -12,6 +12,6 @@ export default async function Image({ params }: LocaleParams) {
   const locale = await resolveLocaleParam(params);
   const tagline = getDictionary(locale).site.tagline;
   return cachedOgImage(`home/${locale}/${tagline}`, () =>
-    renderOgImage(tagline, locale),
+    renderOgImage(tagline),
   );
 }
