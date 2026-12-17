@@ -2,9 +2,9 @@ import type { Dictionary } from "./zh-TW";
 
 export const en = {
   site: {
-    tagline: "Notes on software and life",
+    tagline: "Notes on the future, information security and AI",
     description:
-      "Aamon's personal blog — hands-on notes on web development, Cloudflare and AI tools, plus essays on reading and life.",
+      "Aamon's personal blog: the future, information security and AI.",
   },
   preferences: {
     language: "Language",
@@ -50,7 +50,7 @@ export const en = {
     sections: [
       {
         heading: "What I do",
-        body: "Hands-on notes on web development, Cloudflare and AI tools.",
+        body: "Observations and notes on the future, information security and AI.",
       },
     ],
   },

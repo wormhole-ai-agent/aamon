@@ -2,9 +2,9 @@ import type { Dictionary } from "./zh-TW";
 
 export const zh = {
   site: {
-    tagline: "软件开发与生活笔记",
+    tagline: "未来、信息安全与 AI 笔记",
     description:
-      "Aamon 的个人博客：记录 Web 开发、Cloudflare、AI 工具的实践心得，以及阅读与生活随笔。",
+      "Aamon 的个人博客：未来、信息安全、AI。",
   },
   preferences: {
     language: "语言",
@@ -50,7 +50,7 @@ export const zh = {
     sections: [
       {
         heading: "我在做什么",
-        body: "Web 开发、Cloudflare 与 AI 工具的实践与心得。",
+        body: "未来、信息安全与 AI 的观察与心得。",
       },
     ],
   },
