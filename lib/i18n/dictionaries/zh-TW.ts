@@ -9,6 +9,7 @@ export const zhTW = {
     themes: { light: "淺色", dark: "深色", system: "跟隨系統" },
   },
   home: {
+    categories: "分類",
     empty: "還沒有文章。",
     all: "全部",
   },

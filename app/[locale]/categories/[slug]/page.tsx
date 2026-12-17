@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
-import { CategoryNav } from "@/components/category-nav";
 import { DirectionalTransition } from "@/components/directional-transition";
 import { PostCard } from "@/components/post-card";
 import { getDb } from "@/db";
-import {
-  categoryName,
-  getCategoryBySlug,
-  listPublishedCategories,
-} from "@/lib/categories";
+import { categoryName, getCategoryBySlug } from "@/lib/categories";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { resolveLocaleParam } from "@/lib/i18n/request";
 import { categoryAlternates } from "@/lib/i18n/seo";
@@ -59,10 +54,7 @@ export default async function CategoryPage({ params }: Props) {
   if (!category) {
     notFound();
   }
-  const [posts, categories] = await Promise.all([
-    listPublished(getDb(), locale, slug),
-    listPublishedCategories(getDb()),
-  ]);
+  const posts = await listPublished(getDb(), locale, slug);
   if (posts.length === 0) {
     notFound();
   }
@@ -78,12 +70,6 @@ export default async function CategoryPage({ params }: Props) {
             {dictionary.category.description(categoryName(category, locale))}
           </p>
         </header>
-        <CategoryNav
-          categories={categories}
-          locale={locale}
-          allLabel={dictionary.home.all}
-          activeSlug={slug}
-        />
         {posts.map((post) => (
           <PostCard key={post.id} post={post} locale={locale} />
         ))}
