@@ -33,7 +33,11 @@ type ResponsiveMenuProps<T extends string> = {
 };
 
 function triggerButton(label: string) {
-  return <Button variant="ghost" size="icon" aria-label={label} />;
+  return <Button variant="ghost" size="icon-lg" aria-label={label} />;
+}
+
+function TriggerIcon({ children }: { children: React.ReactNode }) {
+  return <span className="contents [&_svg]:size-5!">{children}</span>;
 }
 
 function DesktopMenu<T extends string>({
@@ -46,7 +50,7 @@ function DesktopMenu<T extends string>({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={triggerButton(label)}>
-        {icon}
+        <TriggerIcon>{icon}</TriggerIcon>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuRadioGroup
@@ -74,7 +78,9 @@ function MobileMenu<T extends string>({
 }: ResponsiveMenuProps<T>) {
   return (
     <Drawer>
-      <DrawerTrigger render={triggerButton(label)}>{icon}</DrawerTrigger>
+      <DrawerTrigger render={triggerButton(label)}>
+        <TriggerIcon>{icon}</TriggerIcon>
+      </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>{label}</DrawerTitle>

@@ -11,6 +11,7 @@ export const zh = {
     themes: { light: "浅色", dark: "深色", system: "跟随系统" },
   },
   home: {
+    categories: "分类",
     empty: "还没有文章。",
     all: "全部",
   },

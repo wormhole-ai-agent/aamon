@@ -12,6 +12,7 @@ export const en = {
     themes: { light: "Light", dark: "Dark", system: "System" },
   },
   home: {
+    categories: "Categories",
     empty: "No posts yet.",
     all: "All",
   },
