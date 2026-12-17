@@ -15,6 +15,13 @@
       "when": 1797311374967,
       "tag": "0001_post_translations",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797474799420,
+      "tag": "0002_categories",
+      "breakpoints": true
     }
   ]
 }

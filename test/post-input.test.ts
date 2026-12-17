@@ -125,3 +125,16 @@ test("slug 留空時沿用目前 slug，而不是重新產生", () => {
     data: { slug: "my-post" },
   });
 });
+
+test("categoryId：空字串為未分類，數字字串轉成 id", () => {
+  expect(parsePostForm(form({ "title.zh-TW": "標題" }))).toMatchObject({
+    ok: true,
+    data: { categoryId: null },
+  });
+  expect(
+    parsePostForm(form({ "title.zh-TW": "標題", categoryId: "3" })),
+  ).toMatchObject({ ok: true, data: { categoryId: 3 } });
+  expect(
+    parsePostForm(form({ "title.zh-TW": "標題", categoryId: "" })),
+  ).toMatchObject({ ok: true, data: { categoryId: null } });
+});

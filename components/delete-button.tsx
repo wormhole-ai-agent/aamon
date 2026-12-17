@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { useFormStatus } from "react-dom";
-import { removePost } from "@/app/admin/actions";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -27,17 +26,28 @@ import {
   DrawerTrigger,
 } from "@/components/ui/drawer";
 
-type DeletePostButtonProps = { id: number; title: string };
+type DeleteLabels = {
+  title: (name: string) => string;
+  description: string;
+  confirm: string;
+};
+
+type DeleteButtonProps = {
+  id: number;
+  title: string;
+  action: (formData: FormData) => Promise<void>;
+  labels: DeleteLabels;
+};
 
 function DeleteForm({
   id,
+  action,
   children,
-}: {
-  id: number;
+}: Pick<DeleteButtonProps, "id" | "action"> & {
   children: React.ReactNode;
 }) {
   return (
-    <form action={removePost} className="contents">
+    <form action={action} className="contents">
       <input type="hidden" name="id" value={id} />
       {children}
     </form>
@@ -62,13 +72,13 @@ function MobileConfirm({ children }: { children: React.ReactNode }) {
   );
 }
 
-function DesktopDelete({ id, title }: DeletePostButtonProps) {
+function DesktopDelete({ id, title, action, labels }: DeleteButtonProps) {
   const cancelRef = useRef<HTMLButtonElement>(null);
-  const labels = useDictionary().admin.delete;
+  const common = useDictionary().admin.delete;
   return (
     <AlertDialog>
       <AlertDialogTrigger render={<Button variant="destructive" size="sm" />}>
-        {labels.trigger}
+        {common.trigger}
       </AlertDialogTrigger>
       <AlertDialogContent initialFocus={cancelRef}>
         <AlertDialogHeader>
@@ -76,8 +86,8 @@ function DesktopDelete({ id, title }: DeletePostButtonProps) {
           <AlertDialogDescription>{labels.description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel ref={cancelRef}>{labels.cancel}</AlertDialogCancel>
-          <DeleteForm id={id}>
+          <AlertDialogCancel ref={cancelRef}>{common.cancel}</AlertDialogCancel>
+          <DeleteForm id={id} action={action}>
             <DesktopConfirm>{labels.confirm}</DesktopConfirm>
           </DeleteForm>
         </AlertDialogFooter>
@@ -86,13 +96,13 @@ function DesktopDelete({ id, title }: DeletePostButtonProps) {
   );
 }
 
-function MobileDelete({ id, title }: DeletePostButtonProps) {
+function MobileDelete({ id, title, action, labels }: DeleteButtonProps) {
   const cancelRef = useRef<HTMLButtonElement>(null);
-  const labels = useDictionary().admin.delete;
+  const common = useDictionary().admin.delete;
   return (
     <Drawer>
       <DrawerTrigger render={<Button variant="destructive" size="sm" />}>
-        {labels.trigger}
+        {common.trigger}
       </DrawerTrigger>
       <DrawerContent initialFocus={cancelRef}>
         <DrawerHeader>
@@ -101,14 +111,14 @@ function MobileDelete({ id, title }: DeletePostButtonProps) {
         </DrawerHeader>
         <div className="h-4" />
         <DrawerFooter>
-          <DeleteForm id={id}>
+          <DeleteForm id={id} action={action}>
             <MobileConfirm>{labels.confirm}</MobileConfirm>
           </DeleteForm>
           <DrawerClose
             ref={cancelRef}
             render={<Button variant="outline" size="lg" />}
           >
-            {labels.cancel}
+            {common.cancel}
           </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
@@ -116,7 +126,7 @@ function MobileDelete({ id, title }: DeletePostButtonProps) {
   );
 }
 
-export function DeletePostButton(props: DeletePostButtonProps) {
+export function DeleteButton(props: DeleteButtonProps) {
   return (
     <>
       <span className="hidden md:contents">

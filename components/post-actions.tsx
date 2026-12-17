@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { DeletePostButton } from "@/components/delete-post-button";
+import { removePost } from "@/app/admin/actions";
+import { DeleteButton } from "@/components/delete-button";
 import { useDictionary, useLocale } from "@/components/i18n-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -66,7 +67,12 @@ export function PostActions({ post }: { post: PostSummary }) {
       >
         {admin.edit}
       </Button>
-      <DeletePostButton id={post.id} title={post.title} />
+      <DeleteButton
+        id={post.id}
+        title={post.title}
+        action={removePost}
+        labels={admin.delete}
+      />
     </>
   );
 }

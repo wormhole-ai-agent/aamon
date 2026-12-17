@@ -11,12 +11,18 @@ export const zhTW = {
   },
   home: {
     empty: "還沒有文章。",
+    all: "全部",
   },
   post: {
     back: "← 返回",
     updated: "更新於",
     fallbackNotice: (language: string) =>
       `此文章尚無目前語言的版本，以下顯示${language}原文。`,
+  },
+  category: {
+    label: "分類",
+    description: (name: string) => `「${name}」分類下的文章。`,
+    empty: "這個分類還沒有文章。",
   },
   share: {
     label: "分享",
@@ -55,6 +61,7 @@ export const zhTW = {
     empty: "還沒有文章，按「新增文章」開始寫第一篇。",
     columns: {
       title: "標題",
+      category: "分類",
       status: "狀態",
       updatedAt: "更新時間",
       actions: "操作",
@@ -69,6 +76,24 @@ export const zhTW = {
       confirm: "刪除文章",
       cancel: "取消",
     },
+    categories: {
+      title: "分類",
+      newCategory: "新增分類",
+      editCategory: "編輯分類",
+      empty: "還沒有分類。",
+      columns: {
+        slug: "網址",
+        names: "名稱",
+        posts: "文章數",
+        order: "排序",
+      },
+      form: { slug: "網址", name: "名稱", order: "排序", save: "儲存" },
+      delete: {
+        title: (name: string) => `刪除分類「${name}」？`,
+        description: "此分類的文章會變成未分類。",
+        confirm: "刪除分類",
+      },
+    },
     editor: {
       title: "標題",
       slug: "網址（留空自動產生）",
@@ -80,6 +105,8 @@ export const zhTW = {
       saveDraft: "儲存草稿",
       publish: "發佈",
       sourceLocale: "原文語言",
+      category: "分類",
+      uncategorized: "未分類",
       source: "原文",
       aiDraft: "AI 草稿",
       translating: "翻譯中…",
@@ -96,6 +123,8 @@ export const zhTW = {
       invalid: "輸入有誤",
       "not-found": "找不到文章",
       "slug-taken": "此網址已被使用",
+      "category-invalid": "分類不存在",
+      "category-names-required": "請填寫三種語言的名稱",
       "no-file": "請選擇檔案",
       "unsupported-type": "僅支援 PNG / JPEG / WebP / GIF",
       "too-large": "圖片不可超過 5 MB",

@@ -27,6 +27,7 @@ export function AdminPostTable({
       <TableHeader>
         <TableRow>
           <TableHead>{columns.title}</TableHead>
+          <TableHead>{columns.category}</TableHead>
           <TableHead>{columns.status}</TableHead>
           <TableHead>{columns.updatedAt}</TableHead>
           <TableHead>
@@ -43,6 +44,7 @@ export function AdminPostTable({
                 <PostLocales availableLocales={post.availableLocales} />
               </div>
             </TableCell>
+            <TableCell>{post.category?.name}</TableCell>
             <TableCell>
               <PostStatusBadge status={post.status} />
             </TableCell>

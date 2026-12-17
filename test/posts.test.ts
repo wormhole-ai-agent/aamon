@@ -12,6 +12,7 @@ import {
   listPublishedByLocale,
   updatePost,
 } from "../lib/posts";
+import { createCategory } from "../lib/categories";
 import { test } from "./fixtures";
 
 const zhTW = { title: "標題", excerpt: "摘要", content: "內容" };
@@ -22,6 +23,7 @@ function input(overrides: Partial<PostInput> = {}): PostInput {
     slug: "post",
     status: "draft",
     sourceLocale: "zh-TW",
+    categoryId: null,
     translations: { "zh-TW": zhTW },
     ...overrides,
   };
@@ -68,7 +70,7 @@ test("後台列表以原文顯示並列出已翻譯語言", async ({ db }) => {
     db,
     input({ sourceLocale: "en", translations: { en, zh: zhTW } }),
   );
-  const [item] = await listAll(db);
+  const [item] = await listAll(db, "zh-TW");
   expect(item).toMatchObject({
     title: "Title",
     contentLocale: "en",
@@ -201,4 +203,52 @@ test("一次查詢取得各語言列表，與單語查詢一致；摘要查詢�
   const summary = await getPublishedSummaryBySlug(db, "multi", "en");
   expect(summary?.title).toBe("Title");
   expect(summary).not.toHaveProperty("content");
+});
+
+const names = { "zh-TW": "資安", zh: "网络安全", en: "Security" };
+
+async function makeCategory(
+  db: Parameters<typeof createCategory>[0],
+  slug = "security",
+) {
+  const result = await createCategory(db, { slug, names, sortOrder: 0 });
+  if (!result.ok) {
+    throw new Error("category failed");
+  }
+  return result.category;
+}
+
+test("文章帶分類：依語言顯示名稱，並可依分類篩選", async ({ db }) => {
+  const category = await makeCategory(db);
+  await createPost(
+    db,
+    input({ slug: "a", status: "published", categoryId: category.id }),
+  );
+  await createPost(db, input({ slug: "b", status: "published" }));
+
+  const all = await listPublished(db, "en");
+  expect(all.map((post) => [post.slug, post.category?.name])).toEqual(
+    expect.arrayContaining([
+      ["a", "Security"],
+      ["b", undefined],
+    ]),
+  );
+  const filtered = await listPublished(db, "zh", "security");
+  expect(filtered.map((post) => post.slug)).toEqual(["a"]);
+  expect(filtered[0]?.category).toEqual({ slug: "security", name: "网络安全" });
+  expect(await listPublished(db, "zh", "missing")).toEqual([]);
+});
+
+test("分類不存在時建立與更新都回 category-not-found", async ({ db }) => {
+  expect(await createPost(db, input({ categoryId: 999 }))).toEqual({
+    ok: false,
+    reason: "category-not-found",
+  });
+  const created = await createPost(db, input());
+  if (!created.ok) {
+    throw new Error("create failed");
+  }
+  expect(
+    await updatePost(db, created.post.id, input({ categoryId: 999 })),
+  ).toEqual({ ok: false, reason: "category-not-found" });
 });

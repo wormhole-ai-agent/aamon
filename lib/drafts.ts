@@ -1,19 +1,54 @@
 import type { Db } from "../db";
+import { getCategoryBySlug } from "./categories";
 import { parsePostInput } from "./post-input";
 import type { PostFormError } from "./post-input";
 import { createPost, getById, updatePost } from "./posts";
 
+const CATEGORY_INVALID: PostFormError = {
+  error: "category-invalid",
+  field: "category",
+};
+
+type CategoryChoice =
+  { ok: true; categoryId?: number | null } | { ok: false; form: PostFormError };
+
+async function resolveCategory(db: Db, body: object): Promise<CategoryChoice> {
+  if (!("category" in body)) {
+    return { ok: true };
+  }
+  if (body.category === null || body.category === "") {
+    return { ok: true, categoryId: null };
+  }
+  const category =
+    typeof body.category === "string"
+      ? await getCategoryBySlug(db, body.category)
+      : null;
+  return category
+    ? { ok: true, categoryId: category.id }
+    : { ok: false, form: CATEGORY_INVALID };
+}
+
 export type CreateDraftResult =
   | { ok: true; id: number; slug: string }
   | { ok: false; status: 400; form: PostFormError }
-  | { ok: false; status: 409 | 500; error: "slug-taken" | "not-found" };
+  | {
+      ok: false;
+      status: 409 | 500;
+      error: "slug-taken" | "not-found" | "category-not-found";
+    };
 
 export async function createDraft(
   db: Db,
   raw: unknown,
 ): Promise<CreateDraftResult> {
+  const body = typeof raw === "object" && raw !== null ? raw : {};
+  const category = await resolveCategory(db, body);
+  if (!category.ok) {
+    return { ok: false, status: 400, form: category.form };
+  }
   const parsed = parsePostInput({
-    ...(typeof raw === "object" ? raw : null),
+    ...body,
+    categoryId: category.categoryId ?? null,
     status: "draft",
   });
   if (!parsed.ok) {
@@ -40,7 +75,7 @@ export type UpdateDraftResult =
   | {
       ok: false;
       status: 404 | 409;
-      error: "not-found" | "not-draft" | "slug-taken";
+      error: "not-found" | "not-draft" | "slug-taken" | "category-not-found";
     };
 
 export async function updateDraft(
@@ -56,6 +91,10 @@ export async function updateDraft(
     return { ok: false, status: 409, error: "not-draft" };
   }
   const body = typeof raw === "object" && raw !== null ? raw : {};
+  const category = await resolveCategory(db, body);
+  if (!category.ok) {
+    return { ok: false, status: 400, form: category.form };
+  }
   const incoming =
     "translations" in body &&
     typeof body.translations === "object" &&
@@ -67,6 +106,10 @@ export async function updateDraft(
       slug: current.slug,
       sourceLocale: current.sourceLocale,
       ...body,
+      categoryId:
+        category.categoryId === undefined
+          ? current.categoryId
+          : category.categoryId,
       translations: { ...current.translations, ...incoming },
       status: "draft",
     },

@@ -39,6 +39,12 @@ export default async function AdminLayout({
             {admin.title}
           </Link>
           <Link
+            href="/admin/categories"
+            className="text-muted-foreground inline-flex min-h-6 items-center text-sm pointer-coarse:min-h-11"
+          >
+            {admin.categories.title}
+          </Link>
+          <Link
             href={localizedPath(locale)}
             className="text-muted-foreground inline-flex min-h-6 items-center text-sm pointer-coarse:min-h-11"
           >

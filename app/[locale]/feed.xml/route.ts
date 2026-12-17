@@ -56,6 +56,9 @@ export async function GET(_request: Request, { params }: LocaleParams) {
       post.publishedAt
         ? `<pubDate>${post.publishedAt.toUTCString()}</pubDate>`
         : "",
+      post.category
+        ? `<category>${escapeXml(post.category.name)}</category>`
+        : "",
       post.excerpt
         ? `<description>${escapeXml(post.excerpt)}</description>`
         : "",

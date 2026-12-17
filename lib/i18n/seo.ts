@@ -1,4 +1,4 @@
-import { LOCALE_META, LOCALES } from "./config";
+import { LOCALE_META, LOCALES, SOURCE_LOCALE } from "./config";
 import type { Locale } from "./config";
 import { localizedPath } from "./routing";
 
@@ -25,6 +25,22 @@ export function homeAlternates(locale: Locale) {
     canonical: localizedPath(locale),
     types: feedTypes(locale),
     languages: { ...languageAlternates("/", LOCALES), "x-default": "/" },
+  };
+}
+
+export function categoryPath(slug: string): string {
+  return `/categories/${slug}`;
+}
+
+export function categoryAlternates(locale: Locale, slug: string) {
+  const path = categoryPath(slug);
+  return {
+    canonical: localizedPath(locale, path),
+    types: feedTypes(locale),
+    languages: {
+      ...languageAlternates(path, LOCALES),
+      "x-default": localizedPath(SOURCE_LOCALE, path),
+    },
   };
 }
 
