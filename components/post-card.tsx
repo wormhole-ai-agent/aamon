@@ -34,9 +34,7 @@ export function PostCard({
             <CardTitle large>{post.title}</CardTitle>
           </PostTitleTransition>
           {post.excerpt && (
-            <CardDescription clamp>
-              {post.excerpt}
-            </CardDescription>
+            <CardDescription clamp>{post.excerpt}</CardDescription>
           )}
           <div className="flex items-center justify-between gap-2 pt-1">
             {post.category ? (
