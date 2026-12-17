@@ -3,8 +3,7 @@ import type { Dictionary } from "./zh-TW";
 export const zh = {
   site: {
     tagline: "未来、信息安全与 AI 笔记",
-    description:
-      "Aamon 的个人博客：未来、信息安全、AI。",
+    description: "Aamon 的个人博客：未来、信息安全、AI。",
   },
   preferences: {
     language: "语言",

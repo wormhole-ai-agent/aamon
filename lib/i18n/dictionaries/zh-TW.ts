@@ -1,8 +1,7 @@
 export const zhTW = {
   site: {
     tagline: "未來、資訊安全與 AI 筆記",
-    description:
-      "Aamon 的個人部落格：未來、資訊安全、AI。",
+    description: "Aamon 的個人部落格：未來、資訊安全、AI。",
   },
   preferences: {
     language: "語言",
