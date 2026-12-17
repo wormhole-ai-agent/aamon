@@ -1,9 +1,9 @@
 "use client";
 
+import { useAdminDictionary } from "@/components/admin-dictionary";
 import { SparklesIcon } from "lucide-react";
 import { useState, useTransition } from "react";
 import { translateDraft } from "@/app/admin/actions";
-import { useDictionary } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/lib/i18n/config";
 import type { ErrorCode } from "@/lib/i18n/dictionaries";
@@ -22,7 +22,7 @@ export function AiDraftButton({
   to,
   onDraft,
 }: AiDraftButtonProps) {
-  const { editor, errors } = useDictionary().admin;
+  const { editor, errors } = useAdminDictionary().admin;
   const [error, setError] = useState<ErrorCode | null>(null);
   const [pending, startTransition] = useTransition();
 

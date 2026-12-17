@@ -1,5 +1,6 @@
 "use client";
 
+import { useAdminDictionary } from "@/components/admin-dictionary";
 import { useRef } from "react";
 import { useFormStatus } from "react-dom";
 import {
@@ -13,7 +14,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { useDictionary } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
 import {
   Drawer,
@@ -74,7 +74,7 @@ function MobileConfirm({ children }: { children: React.ReactNode }) {
 
 function DesktopDelete({ id, title, action, labels }: DeleteButtonProps) {
   const cancelRef = useRef<HTMLButtonElement>(null);
-  const common = useDictionary().admin.delete;
+  const common = useAdminDictionary().admin.delete;
   return (
     <AlertDialog>
       <AlertDialogTrigger render={<Button variant="destructive" size="sm" />}>
@@ -98,7 +98,7 @@ function DesktopDelete({ id, title, action, labels }: DeleteButtonProps) {
 
 function MobileDelete({ id, title, action, labels }: DeleteButtonProps) {
   const cancelRef = useRef<HTMLButtonElement>(null);
-  const common = useDictionary().admin.delete;
+  const common = useAdminDictionary().admin.delete;
   return (
     <Drawer>
       <DrawerTrigger render={<Button variant="destructive" size="sm" />}>

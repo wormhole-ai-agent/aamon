@@ -72,6 +72,7 @@ export async function GET(_request: Request, { params }: LocaleParams) {
     `<link>${escapeXml(home)}</link>`,
     `<description>${escapeXml(getDictionary(locale).site.description)}</description>`,
     `<language>${LOCALE_META[locale].htmlLang}</language>`,
+    `<lastBuildDate>${(posts[0]?.updatedAt ?? new Date()).toUTCString()}</lastBuildDate>`,
     ...items,
     "</channel></rss>",
   ].join("");

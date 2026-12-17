@@ -1,13 +1,13 @@
 "use client";
 
+import { useAdminDictionary } from "@/components/admin-dictionary";
 import Link from "next/link";
 import { removeCategory } from "@/app/admin/actions";
 import { DeleteButton } from "@/components/delete-button";
-import { useDictionary } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
 
 export function CategoryActions({ id, name }: { id: number; name: string }) {
-  const { admin } = useDictionary();
+  const { admin } = useAdminDictionary();
   return (
     <>
       <Button

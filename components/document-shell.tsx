@@ -38,6 +38,11 @@ export function documentMetadata(locale: Locale): Metadata {
   };
 }
 
+function clientMessages(locale: Locale) {
+  const { share, preferences, notFound, error } = getDictionary(locale);
+  return { share, preferences, notFound, error };
+}
+
 export async function DocumentShell({
   locale,
   children,
@@ -50,7 +55,9 @@ export async function DocumentShell({
     <html lang={LOCALE_META[locale].htmlLang} className={themeClassName(theme)}>
       <body className={`${fontSans.variable} ${fontMono.variable} antialiased`}>
         <link rel="describedby" type="text/markdown" href="/llms.txt" />
-        <I18nProvider locale={locale}>{children}</I18nProvider>
+        <I18nProvider locale={locale} messages={clientMessages(locale)}>
+          {children}
+        </I18nProvider>
       </body>
     </html>
   );
