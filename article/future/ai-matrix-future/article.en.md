@@ -2,11 +2,11 @@
 
 In 2025, about 7,000 full-size humanoid robots were sold worldwide, and the industry's own statistics body says a clear business case is still missing. Over the same few years, workers aged 22 to 25 in the occupations most exposed to AI saw their employment fall roughly 10–13% relative to less exposed jobs. The robots are still a pilot project. The entry-level hit is already in the payroll data.
 
-That gap says something about where the future is heading, and it is not where The Matrix put the threat. The film imagines machines that imprison us. The evidence so far points to something quieter: we skip the practice that makes us capable, starting with the people at the bottom of the career ladder. What humans should do follows from that. Keep the paths where people learn, put friction between yourself and the answer machine, and make sure the gains are shared.
+The Matrix put the threat in machines that imprison us. The evidence so far shows something quieter: we skip the practice that makes us capable, starting with the people at the bottom of the career ladder. What humans should do follows from that: keep the paths where people learn, put friction between yourself and the answer machine, and make sure the gains are shared.
 
 ## What the near future looks like
 
-### Models are getting longer legs
+### Models handle longer tasks
 
 The research group METR measures how long a task an AI can finish on its own at a 50% success rate. In its November 2026 update, the top models reached about 40 hours. The previous public figure was about 12 hours. The doubling time over the full task suite is about 3.6 months, with a confidence interval of roughly 2 to 5 months.
 
@@ -18,13 +18,13 @@ Stanford's 2026 AI Index shows the same shape from another angle. SWE-bench Veri
 
 The International Federation of Robotics counted humanoid robots for the first time in its 2026 report. About 7,000 full-size units were sold in 2025, from 171 manufacturers, more than half of them in China. The IFR names the obstacles itself: safety standards, high training and maintenance costs, and no clear business case.
 
-Compare that with the ordinary industrial robots that already run factories. More than 600,000 were installed in 2025, and about five million operate worldwide. The robot future that arrives first looks like an assembly line.
+Compare that with the ordinary industrial robots that already run factories. More than 600,000 were installed in 2025, and about five million operate worldwide.
 
 ![Orange industrial robot arms on a factory floor, with one small humanoid prototype at the edge](https://media.aamon.cc/images/6c892ab1-b1b8-4a59-b7ea-bf06ef6b58b4.jpg)
 
 ### The money is already spent
 
-Stanford counts US private AI investment at $285.9 billion in 2025, against $12.4 billion in China and $20.9 billion in Europe. Trackers that add up the four largest cloud companies put their 2026 capital spending at roughly $700 billion or more. Those tallies use inconsistent accounting, so read it as a range, not a figure.
+Stanford counts US private AI investment at $285.9 billion in 2025, against $12.4 billion in China and $20.9 billion in Europe. Trackers that add up the four largest cloud companies put their 2026 capital spending at roughly $700 billion or more. Those tallies use inconsistent accounting, so read it as a range.
 
 ## The jobs numbers are fighting each other
 
@@ -39,7 +39,7 @@ Exposure, automatable hours, displaced workers and net jobs are four different q
 
 What has actually been observed is narrower. Stanford researchers using ADP payroll data found that employment for 22–25-year-olds in the most exposed occupations dropped about 13% relative to the least exposed, and the decline sat in uses of AI that automate the task, not those that assist the worker. The revised version reports 10–13% and notes the size may be specific to the ADP sample. Yale's Budget Lab, looking at the whole labor market, finds the occupational mix is moving within its historical range, with no acceleration since ChatGPT launched.
 
-Both can be true. A shock concentrated in one age group and a few occupations disappears in aggregate data. Higher interest rates and a general hiring slowdown also hit entry-level roles, and the Yale researchers lean on that explanation. Goldman adds a timing argument: its analysts think large layoffs may wait for a recession. A calm labor market today is not proof of safety.
+Both can be true. A shock concentrated in one age group and a few occupations disappears in aggregate data. Higher interest rates and a general hiring slowdown also hit entry-level roles, and the Yale researchers lean on that explanation. Goldman adds a timing argument: its analysts think large layoffs may wait for a recession.
 
 ![A staircase of light whose lowest steps are fading away, a small figure at its base](https://media.aamon.cc/images/74646bce-abef-4060-8db6-c635e9045292.jpg)
 
@@ -59,7 +59,7 @@ Governance is moving slowly. The EU's 2026 omnibus pushed the high-risk system o
 
 The film, released in 1999, has machines farming humans for bio-electricity inside a simulation that keeps them calm. Philosophers took it more seriously than the premise deserves. Nick Bostrom's 2003 simulation argument is often summarized as "we live in a simulation." It says no such thing. It says at least one of three things is true: civilizations die out before running such simulations, they choose not to, or we are almost certainly in one. Bostrom suggested spreading your confidence roughly evenly. David Chalmers goes the other way in _Reality+_: virtual objects are real digital objects, not illusions, so living in a simulation would not make your life fake. Baudrillard, whose book appears on screen, disliked the film. He thought it treated the virtual as a false world set against a real one, which is the split his theory rejects.
 
-The modern version of the Matrix is not a pod. It is time and attention. Gallup found US teenagers spend an average of 4.8 hours a day on seven social apps. The best causal tests are humbling, though. In Meta's 2020 election experiments, switching users to a chronological feed or deactivating the platforms cut usage but left political attitudes and polarization essentially unchanged. The studies ran about three months during an election, so they do not settle the long-run question. On this evidence, the algorithm is a poor villain.
+The modern version of the Matrix is not a pod. It is time and attention. Gallup found US teenagers spend an average of 4.8 hours a day on seven social apps. The best causal tests are humbling, though. In Meta's 2020 election experiments, switching users to a chronological feed or deactivating the platforms cut usage but left political attitudes and polarization essentially unchanged. The studies ran about three months during an election, so they do not settle the long-run question.
 
 AI companions are where the dependence story is harder to dismiss. Common Sense Media found 72% of US teens have used one, though its definition includes general chatbots such as ChatGPT. The same survey found 80% of users say they spend more time with real friends than with the AI. This is self-reported, and it cuts both ways. Neuralink reports 21 participants as of January 2026, so the brain-interface version of the plug is still a medical device for a handful of patients.
 
@@ -79,7 +79,7 @@ A workable rule follows: attempt the problem first, ask the AI to explain, not t
 
 ### As employers: protect the apprenticeship
 
-Novices gain the most from AI at work, and they are also the group the Stanford data shows losing entry-level positions. The skill-building tasks AI does well are the same ones juniors used to learn on. A company that cuts the bottom rung to save money is borrowing against its own future senior staff. Keep some of that work human on purpose, and treat it as training cost, not inefficiency.
+Novices gain the most from AI at work, and they are also the group the Stanford data shows losing entry-level positions. The skill-building tasks AI does well are the same ones juniors used to learn on. A company that cuts the bottom rung to save money is borrowing against its own future senior staff. Keep some of that work human on purpose and book it as training cost.
 
 ### As a society: build on what has been tested
 
@@ -89,40 +89,12 @@ That argues for two things now. First, measure. Required reporting of AI inciden
 
 ## Where this leaves us
 
-The Matrix needed a villain with a plan. The forecast here has none, only a few years in which we decide, one workplace and classroom at a time, whether AI is the tool we think with or the one we stop thinking beside. The models may keep doubling, or the curve may flatten. Expert opinion on extinction risk runs from signed warnings to "zero concerns." We do not know who is right. What we do know is cheap to act on. Protect the places where people learn, keep some friction between you and the answer, and watch the entry-level numbers.
+The models may keep doubling, or the curve may flatten. Expert opinion on extinction risk runs from signed warnings to "zero concerns," and nobody knows who is right. Three things cost little to do now: protect the places where people learn, keep some friction between you and the answer, and watch the entry-level numbers.
 
 ## Sources
 
 - [Stanford HAI, AI Index Report 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report)
-- [METR, Q4 2026 capability update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)
-- [IFR, Five million robots now operate in factories globally](https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally)
 - [IFR, World Robotics 2026 service robots executive summary](https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Service_Robots.pdf)
-- [Hyperscaler AI capex tracker 2026](https://www.yieldtheory.app/research/hyperscaler-ai-capex-tracker-2026)
-- [IMF, AI will transform the global economy](https://www.imf.org/en/Blogs/Articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity)
-- [McKinsey Global Institute, Agents, robots, and us](https://www.mckinsey.com/mgi/our-research/agents-robots-and-us-skill-partnerships-in-the-age-of-ai)
-- [Fortune, Goldman Sachs forecast of jobs lost to AI](https://fortune.com/2026/10/22/goldman-sachs-forecast-how-many-jobs-lost-to-ai-9-percent/)
-- [World Economic Forum, Future of Jobs Report 2025](https://www.weforum.org/publications/the-future-of-jobs-report-2025)
 - [Brynjolfsson, Chandar, Chen, Canaries in the Coal Mine](https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf)
 - [Yale Budget Lab, Evaluating the impact of AI on the labor market](https://budgetlab.yale.edu/research/evaluating-impact-ai-labor-market-current-state-affairs)
-- [Acemoglu, The Simple Macroeconomics of AI](https://www.nber.org/system/files/working_papers/w32487/w32487.pdf)
-- [Apollo Research, Frontier Models are Capable of In-context Scheming](https://arxiv.org/abs/2412.04984)
-- [Anthropic, Agentic Misalignment](https://www.anthropic.com/research/agentic-misalignment)
-- [OpenAI, Detecting and reducing scheming in AI models](https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/)
-- [Future of Life Institute, Call to prohibit superintelligence](https://futureoflife.org/press-release/prominent-scientists-faith-leaders-policymakers-and-artists-call-for-a-prohibition-on-superintelligence/)
-- [Narayanan and Kapoor, AI as Normal Technology](https://knightcolumbia.org/research/ai-as-normal-technology)
-- [EUR-Lex, Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)
-- [Brookings, Takeaways from the India AI Impact Summit](https://www.brookings.edu/articles/takeaways-from-the-india-ai-impact-summit)
-- [Bostrom, Are You Living in a Computer Simulation?](https://simulation-argument.com/simulation/)
-- [Chalmers, Reality+ précis](https://consc.net/papers/realityprecis.pdf)
-- [What Did Baudrillard Think of The Matrix](https://www.thetedkarchive.com/library/jonas-ceika-what-did-baudrillard-think-of-the-matrix)
-- [Gallup, Teens spend an average of 4.8 hours on social media per day](https://news.gallup.com/poll/512576/teens-spend-average-hours-social-media-per-day.aspx)
-- [Meta 2020 election study, Science](https://www.science.org/doi/10.1126/science.abp9364)
-- [PNAS, deactivating Facebook and Instagram experiment](https://www.pnas.org/doi/10.1073/pnas.2321584121)
-- [Common Sense Media, Nearly 3 in 4 teens have used AI companions](https://www.commonsensemedia.org/press-releases/nearly-3-in-4-teens-have-used-ai-companions-new-national-survey-finds)
-- [Neuralink updates](https://neuralink.com/updates/)
-- [World Bank, From Chalkboards to Chatbots](https://openknowledge.worldbank.org/entities/publication/15e1ff08-15ae-4f7a-b2a8-d146e6c113ee/full)
 - [Bastani et al., Generative AI without guardrails can harm learning](https://www.pnas.org/doi/10.1073/pnas.2422633122)
-- [Anthropic, AI assistance and coding skills](https://www.anthropic.com/research/AI-assistance-coding-skills)
-- [Brynjolfsson, Li, Raymond, Generative AI at Work](https://www.nber.org/papers/w31161)
-- [Dell'Acqua et al., Navigating the Jagged Technological Frontier](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4573321)
-- [OpenResearch unconditional cash study, NBER w32719](https://www.nber.org/system/files/working_papers/w32719/w32719.pdf)

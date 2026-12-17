@@ -2,7 +2,7 @@
 
 One command, `nmap scanme.nmap.org`, probes 1,000 TCP ports and tells you which ones answer. That is also the wrong first command for most beginners.
 
-Start with `nmap -sn` on your own network. It lists what is alive and skips the port scan, so you learn what is worth scanning before you aim anything at it. Whether you may scan a host at all depends on authorization, so the examples here use only `scanme.nmap.org`, which the Nmap project provides for practice, or your own machines. This guide runs on Linux and covers finding hosts, scanning ports, identifying services and saving the results.
+Start with `nmap -sn` on your own network. It lists what is alive and skips the port scan, so you learn what is worth scanning before you aim anything at it. Whether you may scan a host at all depends on authorization, so the examples here use only `scanme.nmap.org`, which the Nmap project provides for practice, or your own machines. The commands below run on Linux.
 
 ## What Nmap is
 
@@ -31,12 +31,12 @@ nmap scanme.nmap.org
 
 By default Nmap scans 1,000 TCP ports on the target and reports each one's state. There are six states:
 
-- **open**: an application is accepting connections
-- **closed**: the port answers, but nothing is listening
-- **filtered**: packet filtering stops Nmap from telling
-- **unfiltered**: reachable, but open or closed is unknown (only the ACK scan reports this)
-- **open|filtered**: Nmap cannot tell which; common with UDP, FIN, NULL and Xmas scans
-- **closed|filtered**: Nmap cannot tell which; only the IP ID idle scan reports this
+- open: an application is accepting connections
+- closed: the port answers, but nothing is listening
+- filtered: packet filtering stops Nmap from telling
+- unfiltered: reachable, but open or closed is unknown (only the ACK scan reports this)
+- open|filtered: Nmap cannot tell which; common with UDP, FIN, NULL and Xmas scans
+- closed|filtered: Nmap cannot tell which; only the IP ID idle scan reports this
 
 Most of what you see will be open, closed or filtered. Filtered usually means a firewall is dropping your probes.
 
@@ -77,7 +77,7 @@ To pick ports yourself, use `-p`, for example `-p 22,80,443` or `-p 1-1024`.
 
 ## Services, versions and operating systems
 
-An open port number is a hint, not an answer. `-sV` probes open ports to identify the service and its version:
+An open port number only hints at what runs behind it. `-sV` probes open ports to identify the service and its version:
 
 ```
 nmap -sV scanme.nmap.org
@@ -95,7 +95,7 @@ nmap -v -A scanme.nmap.org
 
 ## Speed, timing and saving output
 
-Nmap has six timing templates, `-T0` to `-T5`, or by name from paranoid to insane. `-T3` (normal) is the default. `-T0` waits five minutes between probes and `-T1` fifteen seconds, which is for evading intrusion detection, not for everyday use. `-T4` suits fast, reliable networks. `-T5` can cost accuracy.
+Nmap has six timing templates, `-T0` to `-T5`, or by name from paranoid to insane. `-T3` (normal) is the default. `-T0` waits five minutes between probes and `-T1` fifteen seconds, which exist to evade intrusion detection. `-T4` suits fast, reliable networks. `-T5` can cost accuracy.
 
 ```
 nmap -T4 -A -oA scan_result scanme.nmap.org
@@ -128,24 +128,10 @@ Get permission first, in writing if it is anyone else's machine. A plain port sc
 
 For quick discovery on a large range, masscan is built for speed. Its README says it has no default ports, no DNS name support and only does SYN scans. A common pattern is to find open ports with a faster tool, then hand them to Nmap for service and script detail. Speed figures in blog posts disagree with each other, so measure on your own network.
 
-On a new network, run `nmap -sn` on your range, then `nmap -T4 -A -oA` on each host you own, and read the saved output before you change anything.
-
 ## Sources
 
-- [Nmap Book: Introduction](https://nmap.org/book/intro.html)
-- [Nmap home page](https://nmap.org/)
-- [Nmap legal: license (NPSL)](https://nmap.org/book/man-legal.html)
-- [Nmap CHANGELOG](https://raw.githubusercontent.com/nmap/nmap/master/CHANGELOG)
-- [Port scanning basics](https://nmap.org/book/man-port-scanning-basics.html)
-- [Host discovery](https://nmap.org/book/man-host-discovery.html)
-- [Port scanning techniques](https://nmap.org/book/man-port-scanning-techniques.html)
-- [Service and version detection](https://nmap.org/book/man-version-detection.html)
-- [OS detection](https://nmap.org/book/man-os-detection.html)
-- [Timing and performance](https://nmap.org/book/man-performance.html)
-- [Output formats](https://nmap.org/book/man-output.html)
-- [NSE usage](https://nmap.org/book/nse-usage.html)
-- [Nmap Book: Legal Issues](https://nmap.org/book/legal-issues.html)
+- [Nmap Book: Host discovery](https://nmap.org/book/man-host-discovery.html)
+- [Nmap Book: Port scanning techniques](https://nmap.org/book/man-port-scanning-techniques.html)
+- [Nmap Book: NSE usage](https://nmap.org/book/nse-usage.html)
+- [Nmap Book: Legal issues](https://nmap.org/book/legal-issues.html)
 - [Moulton v. VC3 (2000)](https://internetlibrary.com/pdf/Moulton-VC3.pdf)
-- [Metasploitable 2 (Rapid7 docs)](https://docs.rapid7.com/metasploit/metasploitable-2/)
-- [TryHackMe: Nmap room](https://tryhackme.com/room/nmap01)
-- [masscan README](https://github.com/robertdavidgraham/masscan)

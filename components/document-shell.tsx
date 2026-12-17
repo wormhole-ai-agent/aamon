@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Geist_Mono } from "next/font/google";
+import { Courier_Prime, LXGW_WenKai_Mono_TC } from "next/font/google";
 import { I18nProvider } from "@/components/i18n-provider";
 import { LOCALE_META } from "@/lib/i18n/config";
 import type { Locale } from "@/lib/i18n/config";
@@ -9,21 +9,23 @@ import { openGraphBase, SITE_NAME, SITE_URL } from "@/lib/site";
 import { themeClassName } from "@/lib/theme";
 import "@/app/globals.css";
 
-const fontSans = DM_Sans({
+const fontCourier = Courier_Prime({
+  weight: ["400", "700"],
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-courier",
 });
 
-const fontMono = Geist_Mono({
+const fontWenkai = LXGW_WenKai_Mono_TC({
+  weight: ["400", "700"],
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-wenkai",
   preload: false,
 });
 
 export const documentViewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#171717" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
   colorScheme: "light dark",
 };
@@ -52,8 +54,11 @@ export async function DocumentShell({
 }) {
   const theme = await getRequestTheme();
   return (
-    <html lang={LOCALE_META[locale].htmlLang} className={themeClassName(theme)}>
-      <body className={`${fontSans.variable} ${fontMono.variable} antialiased`}>
+    <html
+      lang={LOCALE_META[locale].htmlLang}
+      className={`${themeClassName(theme)} ${fontCourier.variable} ${fontWenkai.variable}`}
+    >
+      <body className="antialiased">
         <link rel="describedby" type="text/markdown" href="/llms.txt" />
         <I18nProvider locale={locale} messages={clientMessages(locale)}>
           {children}

@@ -19,10 +19,10 @@ export default async function Image({
   ]);
   const post = await getPublishedSummaryBySlug(getDb(), slug, locale);
   if (!post) {
-    return renderOgImage(SITE_NAME, locale);
+    return renderOgImage(SITE_NAME);
   }
   return cachedOgImage(
     `post/${locale}/${slug}/${post.updatedAt.getTime()}`,
-    () => renderOgImage(post.title, post.contentLocale),
+    () => renderOgImage(post.title),
   );
 }
