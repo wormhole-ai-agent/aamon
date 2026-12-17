@@ -45,6 +45,7 @@ export function blogPostingGraph(post: LocalizedPost) {
         "@id": `${url}#article`,
         headline: post.title,
         description: post.excerpt || undefined,
+        articleSection: post.category?.name,
         url,
         image: `${url}/opengraph-image`,
         mainEntityOfPage: url,

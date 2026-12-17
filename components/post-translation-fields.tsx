@@ -1,8 +1,8 @@
 "use client";
 
+import { useAdminDictionary } from "@/components/admin-dictionary";
 import { useRef, useState, useTransition } from "react";
 import { previewMarkdown } from "@/app/admin/actions";
-import { useDictionary } from "@/components/i18n-provider";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -44,7 +44,7 @@ export function PostTranslationFields({
   titleError,
   actions,
 }: PostTranslationFieldsProps) {
-  const { editor, errors } = useDictionary().admin;
+  const { editor, errors } = useAdminDictionary().admin;
   const [previewHtml, setPreviewHtml] = useState("");
   const [uploadError, setUploadError] = useState<ErrorCode | null>(null);
   const [busy, startTransition] = useTransition();

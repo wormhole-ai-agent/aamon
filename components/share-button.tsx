@@ -26,7 +26,7 @@ function shareTargets(url: string, title: string) {
   return [
     {
       label: "X",
-      href: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
+      href: `https://x.com/intent/post?url=${encodedUrl}&text=${encodedTitle}`,
     },
     {
       label: "Facebook",

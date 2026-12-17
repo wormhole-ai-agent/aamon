@@ -37,25 +37,27 @@ function entries(
   }));
 }
 
+function latestUpdate(posts: ReadonlyArray<{ updatedAt: Date }>) {
+  return posts.length > 0
+    ? new Date(Math.max(...posts.map((post) => post.updatedAt.getTime())))
+    : undefined;
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, categories] = await Promise.all([
     listPublished(getDb(), SOURCE_LOCALE),
     listPublishedCategories(getDb()),
   ]);
   return [
-    ...entries(
-      "/",
-      LOCALES,
-      SITE_URL,
-      posts.length > 0
-        ? new Date(Math.max(...posts.map((post) => post.updatedAt.getTime())))
-        : undefined,
-    ),
+    ...entries("/", LOCALES, SITE_URL, latestUpdate(posts)),
     ...categories.flatMap((category) =>
       entries(
         categoryPath(category.slug),
         LOCALES,
         `${SITE_URL}${localizedPath(SOURCE_LOCALE, categoryPath(category.slug))}`,
+        latestUpdate(
+          posts.filter((post) => post.category?.slug === category.slug),
+        ),
       ),
     ),
     ...posts.flatMap((post) =>

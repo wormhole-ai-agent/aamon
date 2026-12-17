@@ -1,8 +1,8 @@
 "use client";
 
+import { useAdminDictionary } from "@/components/admin-dictionary";
 import { useActionState } from "react";
 import { saveCategory } from "@/app/admin/actions";
-import { useDictionary } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,8 +19,8 @@ function FieldError({ message }: { message: string }) {
 
 export function CategoryEditor({ category }: { category?: Category }) {
   const [state, action, saving] = useActionState(saveCategory, null);
-  const { form } = useDictionary().admin.categories;
-  const { errors } = useDictionary().admin;
+  const { form } = useAdminDictionary().admin.categories;
+  const { errors } = useAdminDictionary().admin;
 
   return (
     <form action={action} className="flex flex-col gap-4">

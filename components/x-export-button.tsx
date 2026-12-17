@@ -1,9 +1,9 @@
 "use client";
 
+import { useAdminDictionary } from "@/components/admin-dictionary";
 import { ClipboardCopyIcon } from "lucide-react";
 import { useState, useTransition } from "react";
 import { exportXArticle } from "@/app/admin/actions";
-import { useDictionary } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
 import type { XArticle } from "@/lib/x-article";
 
@@ -24,7 +24,7 @@ async function copyArticle(source: string): Promise<Outcome> {
 }
 
 export function XExportButton({ source }: { source: string }) {
-  const { editor } = useDictionary().admin;
+  const { editor } = useAdminDictionary().admin;
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [pending, startTransition] = useTransition();
 

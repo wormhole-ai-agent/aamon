@@ -1,9 +1,9 @@
 "use client";
 
+import { useAdminDictionary } from "@/components/admin-dictionary";
 import { useActionState, useState } from "react";
 import { savePost } from "@/app/admin/actions";
 import { AiDraftButton } from "@/components/ai-draft-button";
-import { useDictionary } from "@/components/i18n-provider";
 import { PostTranslationFields } from "@/components/post-translation-fields";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -59,7 +59,7 @@ export function PostEditor({
       : String(post.categoryId),
   );
   const [activeLocale, setActiveLocale] = useState<Locale>(sourceLocale);
-  const { editor, errors } = useDictionary().admin;
+  const { editor, errors } = useAdminDictionary().admin;
   const categoryItems = [
     { value: NO_CATEGORY, label: editor.uncategorized },
     ...categories.map(({ id, name }) => ({ value: String(id), label: name })),

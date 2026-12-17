@@ -1,9 +1,10 @@
 "use client";
 
+import { useAdminDictionary } from "@/components/admin-dictionary";
 import Link from "next/link";
 import { removePost } from "@/app/admin/actions";
 import { DeleteButton } from "@/components/delete-button";
-import { useDictionary, useLocale } from "@/components/i18n-provider";
+import { useLocale } from "@/components/i18n-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { LOCALE_META } from "@/lib/i18n/config";
@@ -11,7 +12,7 @@ import { localizedPath } from "@/lib/i18n/routing";
 import type { PostSummary } from "@/lib/posts";
 
 export function PostStatusBadge({ status }: Pick<PostSummary, "status">) {
-  const labels = useDictionary().admin.status;
+  const labels = useAdminDictionary().admin.status;
   return (
     <Badge variant={status === "published" ? "default" : "secondary"}>
       {labels[status]}
@@ -46,7 +47,7 @@ export function UpdatedAt({ date }: { date: Date }) {
 
 export function PostActions({ post }: { post: PostSummary }) {
   const locale = useLocale();
-  const { admin } = useDictionary();
+  const { admin } = useAdminDictionary();
   return (
     <>
       {post.status === "published" && (
