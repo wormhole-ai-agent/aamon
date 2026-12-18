@@ -1,84 +1,84 @@
 ---
 name: Aamon
 colors:
-  background: "#ffffff"
-  on-background: "#0a0a0a"
-  surface: "#ffffff"
-  surface-container-lowest: "#ffffff"
-  surface-container-low: "#fdfdfd"
-  surface-container: "#fdfdfd"
-  surface-container-high: "#eeeeee"
-  surface-variant: "#eeeeee"
-  on-surface: "#0a0a0a"
-  on-surface-variant: "#737373"
-  outline: "#868686"
-  outline-variant: "#eeeeee"
-  primary: "#171717"
-  on-primary: "#fafafa"
-  secondary: "#d4d4d4"
-  on-secondary: "#0a0a0a"
-  accent: "#eeeeee"
-  on-accent: "#171717"
-  focus-ring: "#a1a1a1"
-  error: "#c9000c"
+  background: "#000000"
+  on-background: "#5cb83c"
+  surface: "#000000"
+  surface-container-lowest: "#000000"
+  surface-container-low: "#050505"
+  surface-container: "#050505"
+  surface-container-high: "#081804"
+  surface-variant: "#081804"
+  on-surface: "#5cb83c"
+  on-surface-variant: "#51933b"
+  outline: "#1b3712"
+  outline-variant: "#1b3712"
+  primary: "#5cb83c"
+  on-primary: "#000000"
+  secondary: "#1b3712"
+  on-secondary: "#5cb83c"
+  accent: "#5cb83c"
+  on-accent: "#000000"
+  focus-ring: "#5cb83c"
+  error: "#ff0000"
   on-error: "#ffffff"
-  inverse-surface: "#171717"
-  inverse-on-surface: "#fafafa"
+  inverse-surface: "#5cb83c"
+  inverse-on-surface: "#000000"
 typography:
   display-lg:
-    fontFamily: DM Sans
+    fontFamily: JetBrains Mono
     fontSize: 30px
-    fontWeight: "600"
+    fontWeight: "700"
     lineHeight: 36px
     letterSpacing: "0"
   headline-md:
-    fontFamily: DM Sans
+    fontFamily: JetBrains Mono
     fontSize: 24px
-    fontWeight: "600"
+    fontWeight: "700"
     lineHeight: 32px
     letterSpacing: "0"
   title-md:
-    fontFamily: DM Sans
+    fontFamily: JetBrains Mono
     fontSize: 16px
-    fontWeight: "500"
+    fontWeight: "400"
     lineHeight: 24px
     letterSpacing: "0"
   body-base:
-    fontFamily: DM Sans
+    fontFamily: JetBrains Mono
     fontSize: 16px
     fontWeight: "400"
     lineHeight: 28px
     letterSpacing: "0"
   body-sm:
-    fontFamily: DM Sans
+    fontFamily: JetBrains Mono
     fontSize: 14px
     fontWeight: "400"
     lineHeight: 20px
     letterSpacing: "0"
   label-md:
-    fontFamily: DM Sans
+    fontFamily: JetBrains Mono
     fontSize: 14px
-    fontWeight: "500"
+    fontWeight: "400"
     lineHeight: 20px
     letterSpacing: "0"
   label-sm:
-    fontFamily: DM Sans
+    fontFamily: JetBrains Mono
     fontSize: 12px
-    fontWeight: "500"
+    fontWeight: "400"
     lineHeight: 16px
     letterSpacing: "0"
   code:
-    fontFamily: Geist Mono
+    fontFamily: JetBrains Mono
     fontSize: 14px
     fontWeight: "400"
     lineHeight: 24px
     letterSpacing: "0"
 rounded:
-  sm: 9.6px
-  md: 12.8px
-  DEFAULT: 12.8px
-  lg: 16px
-  xl: 22.4px
+  sm: 0px
+  md: 0px
+  DEFAULT: 0px
+  lg: 0px
+  xl: 0px
   full: 9999px
 spacing:
   unit: 4px
@@ -92,105 +92,117 @@ spacing:
   margin-desktop: 24px
   content-max: 672px
   admin-max: 896px
+  auth-max: 384px
 ---
 
 # Design System: Aamon
 
 ## 1. Visual Theme & Atmosphere
 
-Aamon 是安靜的線上筆記本：純白畫布、墨黑文字、單欄 672px 窄版面，注意力只留給文字。介面幾乎無色彩，所有中性色為零彩度灰階（OKLCH chroma 0），不偏暖不偏冷。唯一允許的色相是破壞性操作的警示紅，讓「刪除」在視覺上無法被忽略。
+Aamon 是黑底磷光綠的終端機風個人筆記本：純黑畫布、單一綠色色相、等寬字體、零圓角，單欄 672px 窄版面。全介面僅一個色相（OKLCH hue 138.74 的綠），以明度與彩度拉出階層——最亮綠為文字與主要操作，深綠為邊框與次要表面，近黑綠為 hover 底色。唯一例外是破壞性操作的警示紅，讓「刪除」在綠色世界裡無法被忽略。
 
-氛圍是**極簡、編輯式、可讀性優先**。留白慷慨（頁面上下 48px、元素間距 24px），元件數量極少；卡片以 1px 半透明細框和極淡陰影浮在白底，邊角圓潤（16–22px）。動態克制：換頁 250ms 淡入，行動版附 2rem 方向性滑移，文章標題在列表與內文間以 view transition 變形，瀏覽像翻頁而非跳轉。介面支援淺色／深色／跟隨系統，預設跟隨系統（`colorScheme: light dark`，themeColor 淺色 `#ffffff`、深色 `#171717`）；深色 token 以 `@variant dark` 套用，依 `<html>` 的 `.light` / `.dark` class 或 `prefers-color-scheme` 切換。
+氛圍：**復古 CRT、極簡、可讀性優先**。留白慷慨（頁面上下 48px、元素間距 24px），元件極少；卡片為近黑底（`#050505`）加 1px 半透明綠框，外圍極淡綠色光暈（`0 0 8px 1px hsl(105 53% 47% / .1)`），像螢幕上發光的視窗。所有元件（按鈕、輸入框、卡片、Badge）一律直角（`--radius: 0`），僅頭像圓形。動態克制：換頁 250ms 淡入，行動版附 2rem 方向性滑移，文章標題在列表與內文間以 view transition 變形，瀏覽像翻頁而非跳轉。
+
+介面**只有深色主題**，沒有淺色模式也沒有切換選單：`:root` 固定 `color-scheme: dark`，`dark:` 變體恆啟用（`@custom-variant dark (&)`），themeColor 為 `#000000`。
 
 ## 2. Color Palette & Roles
 
 ### Primary Foundation
 
-- **Paper White** (`#ffffff`) — 頁面背景、popover、輸入框底色。
-- **Card Whisper** (`#fdfdfd`) — 卡片表面，只比背景深一級，靠細框與陰影區分而非色差。
-- **Mist Gray** (`#eeeeee`) — muted / accent 表面與 hairline 邊框；hover 背景、分隔線、表格線皆用此色。
+- **Void Black** (`#000000`) — 頁面背景、popover。
+- **Terminal Card** (`#050505`) — 卡片表面，只比背景亮一級，靠綠色細框與光暈區分而非色差。
+- **Dim Moss** (`#081804`) — muted 表面；卡片 hover 背景（60% 不透明度）、ghost 按鈕 hover、提示區塊底色。
 
 ### Accent & Interactive
 
-- **Ink Black** (`#171717`) — 主要 CTA 按鈕、預設 Badge（「已發佈」）、連結文字；hover 時降為 80% 不透明度。
-- **Snow Text** (`#fafafa`) — Ink Black 上的文字。
-- **Pewter** (`#d4d4d4`) — secondary 按鈕與次要 Badge（「草稿」）的底色。
-- **Focus Silver** (`#a1a1a1`) — focus ring，以 50% 不透明度、3px 寬呈現。
-- **Input Graphite** (`#868686`) — 輸入框邊框，刻意比 hairline 深，讓表單欄位在白底上清楚可辨。
+- **Phosphor Green** (`#5cb83c`) — 全站最亮的色彩，同時是主要文字、標題、連結、主要 CTA 按鈕底色、預設 Badge（「已發佈」）、focus ring（50% 不透明度、3px 寬）、accent。hover 時按鈕降為 80% 不透明度。
+- **Void Text** (`#000000`) — Phosphor Green 實心底上的文字。
+- **Deep Fern** (`#1b3712`) — 邊框、輸入框邊框、secondary 按鈕與次要 Badge（分類、「草稿」）的底色，是介面的「線條色」。
 
 ### Typography & Text Hierarchy
 
-- **Midnight Ink** (`#0a0a0a`) — 主要文字、標題。
-- **Ash Gray** (`#737373`) — 次要文字：日期、作者、摘要、返回連結、空狀態訊息。
+- **Phosphor Green** (`#5cb83c`) — 主要文字與標題。
+- **Faded Green** (`#51933b`) — 次要文字：日期、作者、摘要、返回連結、空狀態訊息、placeholder。
 
 ### Functional States
 
-- **Signal Red** (`#c9000c`) — 唯一的有彩色。用於刪除按鈕（10% 紅底 + 紅字，hover 20%）、表單錯誤訊息（`text-destructive text-sm`）與 `aria-invalid` 外框。
-- 無 success / warning / info 專屬色；成功狀態以 Ink Black Badge 表示。
-- `chart-1…5` 藍色系 token 存在於 globals.css 但未被使用，不屬於品牌色。
+- **Signal Red** (`#ff0000`) — 唯一非綠的色彩。用於刪除按鈕（10% 紅底 + 紅字，hover 20%）、表單錯誤訊息（`text-destructive text-sm`）與 `aria-invalid` 外框。
+- 無 success / warning / info 專屬色；成功狀態以 Phosphor Green Badge 表示。
+- OG 分享圖沿用同一組色：`#000000` 底、`#5cb83c` 標題、`#4e9a35` 副標。
+- `chart-1…5` token 存在於 globals.css 但未被使用，不屬於品牌色。
 
 ## 3. Typography Rules
 
-**字體家族：** DM Sans——低對比幾何無襯線體，小字級仍清晰。中文依序 fallback 至 PingFang TC、Noto Sans TC、Microsoft JhengHei。程式碼使用 Geist Mono（延遲載入）。標題與內文共用同一字族（`--font-heading: var(--font-sans)`），階層完全靠字級與字重建立。
+**字體家族：** JetBrains Mono——等寬字，賦予終端機質感，同時 `ui-monospace, monospace` 為最終 fallback。中文 fallback 至 Noto Sans TC（僅載入 400／700，中文延遲載入）。標題與內文共用同一字族（`--font-heading: var(--font-sans)`），階層完全靠字級與粗細（400 / 700）建立；因為只載入兩種字重，原本的 500／600 會落到最接近的 400／700。
 
 ### Hierarchy & Weights
 
-| 角色        | 尺寸                  | 字重         | 用途                                    |
-| :---------- | :-------------------- | :----------- | :-------------------------------------- |
-| Display     | 30px / 36px           | Semibold 600 | 首頁站名「Aamon」、文章標題 H1          |
-| Headline    | 24px / 32px           | Semibold 600 | 後台頁面標題                            |
-| Title       | 16px / 24px           | Medium 500   | 卡片標題（文章列表）                    |
-| Body        | 16px，prose 行高 1.75 | Regular 400  | 文章內文（Tailwind Typography `prose`） |
-| Body Small  | 14px / 20px           | Regular 400  | 卡片描述、作者與日期、按鈕文字          |
-| Label Small | 12px / 16px           | Medium 500   | Badge                                   |
+| 角色        | 尺寸                  | 字重        | 用途                                    |
+| :---------- | :-------------------- | :---------- | :-------------------------------------- |
+| Display     | 30px / 36px           | Bold 700    | 文章標題 H1、收藏頁標題                 |
+| Headline    | 24px / 32px           | Bold 700    | 後台頁面標題、登入頁標題                |
+| Title       | 18px                  | Regular 400 | 卡片標題（文章列表，`text-lg`）         |
+| Body        | 16px，prose 行高 1.75 | Regular 400 | 文章內文（Tailwind Typography `prose`） |
+| Body Small  | 14px / 20px           | Regular 400 | 卡片描述、作者與日期、按鈕文字          |
+| Label Small | 12px / 16px           | Regular 400 | Badge、卡片日期                         |
 
 ### Spacing Principles
 
-- 字距全站為 0（`--tracking-normal: 0em`），不靠字距營造風格。
-- 標題區塊內部間距緊湊（8px），區塊之間寬鬆（24px），形成清楚的群組感。
+- 字距全站為 0（`--tracking-normal: 0em`）；等寬字本身已有節奏，不再調整字距。
+- 全站行高 1.75；標題區塊內部間距緊湊（8px），區塊之間寬鬆（24px），形成清楚的群組感。
 - 全站 `antialiased`；行動裝置輸入框維持 16px 防止 iOS 自動縮放。
 
 ## 4. Component Stylings
 
 ### Buttons
 
-- **形狀：** 圓角 12.8px（`rounded-md`），高 36px（sm 32px、lg 40px），水平 padding 10px。
-- **Variants：** Default（Ink Black 實心）、Outline（白底 + Mist Gray 細框 + 極淡陰影，後台「檢視／編輯」主要用此）、Secondary（Pewter 實心）、Ghost（無底，hover 出現 Mist Gray）、Destructive（淡紅底紅字）、Link（底線 hover）。
-- **狀態：** hover 調整底色深淺；按下時 `translate-y-px` 下沉 1px 的觸感回饋；focus 顯示 3px Focus Silver 半透明光環；disabled 50% 不透明度。
-- **觸控：** sm 尺寸在粗指標裝置上以偽元素擴大點擊區。
+- **形狀：** 直角（`rounded-md` 在 `--radius: 0` 下為 0），高 36px（sm 32px、lg 40px），水平 padding 10px。
+- **Variants：** Default（Phosphor Green 實心）、Outline（黑底 + Deep Fern 細框 + 綠光暈，登入頁的 Google／GitHub 按鈕用此）、Secondary（Deep Fern 實心）、Ghost（無底，hover 出現 Dim Moss）、Destructive（淡紅底紅字）、Link（底線 hover）。
+- **狀態：** hover 調整底色深淺；按下時 `translate-y-px` 下沉 1px 的觸感回饋；focus 顯示 3px 綠色半透明光環；disabled 50% 不透明度。
+- **Icon 按鈕：** `icon`（36px）用於收藏、分享；`icon-lg`（40px，20px icon）用於頂部列選單。
+- **觸控：** sm 與 icon 尺寸在粗指標裝置上以偽元素擴大點擊區。
 
 ### Cards & Post List
 
-- **形狀：** 圓角 22.4px（`rounded-xl`），比按鈕明顯更圓，形成「容器柔、操作方」的層次。
-- **邊框與陰影：** 1px ring（前景色 10% 不透明度）+ `shadow-xs`（`0 1px 3px rgb(0 0 0 / .05)`）——平面、幾乎無高度感。
+- **形狀：** 直角；背景 Terminal Card，1px ring（前景綠 10% 不透明度）+ `shadow-xs`（綠色光暈）。
+- **互動：** 文章卡為 `interactive`——hover 底色轉 Dim Moss 60%、按下轉 100%，150ms 過渡。
 - **內距：** 24px（sm 尺寸 16px）；標題與描述間距 4px。
-- **文章卡：** 整張卡片為連結，含 `text-lg` 標題（Title）、最多三行 Ash Gray 摘要（超出以 `…` 截斷）；底列左為 secondary Badge（有分類時）、右為 `text-xs` Ash Gray 日期；無圖片、無縮圖。
+- **文章卡：** 整張卡片為連結（以 `after:absolute after:inset-0` 擴張），含 `text-lg` 標題、最多三行 Faded Green 摘要（超出以 `…` 截斷）；底列左為 secondary Badge（有分類時）、右為 `text-xs` Faded Green 日期，後接收藏按鈕（層級高於整卡連結，可獨立點擊）；無圖片、無縮圖。
+- **收藏按鈕：** ghost icon 按鈕，Bookmark 圖示；已收藏時圖示實心填滿（`aria-pressed`），採樂觀更新；未登入點擊導向登入頁並帶 `callbackURL`。
 - **載入：** 各路由有 `loading.tsx` 骨架（`components/page-skeletons.tsx`），結構與實際頁面一致、`animate-pulse`，點擊即換頁。
 
 ### Navigation
 
-- **前台：** 頂部 header：左側 36px logo + `text-lg` 站名連結，右側分類（有已發佈分類時才顯示）、語言、外觀三個 `icon-lg` ghost icon 選單（20px icon；≥ 768px 為 DropdownMenu，手機為底部 Drawer；分類選單含「全部」，選取即導向對應頁）。首頁不顯示可見標題與描述，僅留 `sr-only` H1；文章頁左上角為 Ash Gray 小字「← 返回」。
-- **後台：** 頂部水平列，「管理後台」（semibold）+「查看網站」（Ash Gray 小字），右側同一組語言／外觀選單，下方 Mist Gray hairline 分隔。
+- **前台：** 頂部 header：左側 36px logo + `text-lg` 站名連結，右側依序為分類、語言、使用者三個 `icon-lg` ghost icon 選單（20px icon）。
+  - 分類選單僅在有已發佈分類時顯示，含「全部」，選取即導向對應頁。
+  - 語言選單只在 ≥ 768px 顯示；手機版語言切換收進使用者選單。
+  - 使用者選單：未登入為 User icon，選項「登入」；登入後為 Avatar（圓形，無頭像時顯示名稱首字大寫），選項「收藏」「登出」。≥ 768px 為 DropdownMenu，手機為底部 Drawer（Drawer 內含語言切換、收藏、登出）。
+  - 無外觀／主題選單。
+- **文章頁：** 左上角為 Faded Green 小字「← 返回」；首頁不顯示可見標題與描述，僅留 `sr-only` H1。
+- **後台：** 頂部水平列，「管理後台」（粗體）+「查看網站」（Faded Green 小字），右側語言選單，下方 Deep Fern hairline 分隔。
 - **觸控：** 所有文字連結在粗指標裝置上最小高度 44px。
 - **換頁：** 前進／返回以 `nav-forward` / `nav-back` view transition 淡入（250ms、`cubic-bezier(0.23, 1, 0.32, 1)`）；寬度 < 768px 時加上 ±2rem 水平滑入。尊重 `prefers-reduced-motion`。
 
 ### Inputs & Forms
 
-- 高 36px、圓角 12.8px（與按鈕一致）、1px Input Graphite 邊框、透明底、`shadow-xs`。
-- focus：邊框轉 Focus Silver + 3px 半透明光環；錯誤：紅框 + 紅色光環。
+- 高 36px、直角、1px Deep Fern 邊框、透明底（深色下 `bg-input/30`）、`shadow-xs`。
+- focus：邊框轉 Phosphor Green + 3px 半透明光環；錯誤：紅框 + 紅色光環。
 - Label 與欄位垂直堆疊（gap 8px），欄位群組間 16px。Textarea 同樣式。
+- **登入頁：** `max-w-sm`（384px）單欄，H1（24px Bold）+ Faded Green 說明，下方 lg 尺寸 Outline 按鈕（Google、GitHub）與 Email magic link 表單（Input + Default lg 按鈕）；狀態訊息為 14px，成功 Faded Green（`role="status"`）、失敗 Signal Red（`role="alert"`）。
 
 ### Article Body & Admin Table
 
-- **文章內文：** Tailwind Typography `prose`，`max-w-none` 填滿 672px 欄寬，`break-words` 防止長網址溢出。編輯器預覽區同樣使用 prose，外加圓角 16px 細框與 16px 內距。
-- **Badge：** 全圓角膠囊（pill），高 20px、12px Medium；「已發佈」Ink Black、「草稿」Pewter。
+- **文章內文：** Tailwind Typography `prose`，`max-w-none` 填滿 672px 欄寬，`break-words` 防止長網址溢出。prose 色彩全部映射到 token：標題與連結為 Phosphor Green，內文為 foreground，項目符號、引用與表格線為 Deep Fern／Faded Green，`pre` 底為 Terminal Card。編輯器預覽區同樣使用 prose，外加 1px 細框與 16px 內距。
+- **文章 meta 列：** 左為 Faded Green「作者 · 日期（· 更新日期）」，右為收藏與分享 icon 按鈕；分類以 secondary Badge 連結置於標題上方。
+- **語言備援提示：** 內容未翻譯時，標題上方顯示 Dim Moss 底、Faded Green 14px 的提示區塊。
+- **Badge：** 高 20px、12px 的標籤；「已發佈」Phosphor Green、「草稿」與分類 Deep Fern。圓角 token 為 `rounded-4xl`，在 `--radius: 0` 下實際為直角。
 - **後台列表：** 桌面（≥ 768px）為表格；行動版改為卡片列表，View／Edit／Delete 按鈕直接顯示在卡片底部。刪除需二次確認：桌面用 AlertDialog，行動版用底部 Drawer。
 
 ## 5. Layout Principles
 
 ### Grid & Structure
 
-- 單欄、置中。前台 `max-width: 672px`（`max-w-2xl`），後台 `max-width: 896px`（`max-w-4xl`）。
+- 單欄、置中。前台 `max-width: 672px`（`max-w-2xl`），後台 `max-width: 896px`（`max-w-4xl`），登入頁 `max-width: 384px`（`max-w-sm`）。
 - 無多欄格線；內容以 flex column 垂直堆疊。
 
 ### Whitespace Strategy
@@ -201,12 +213,12 @@ Aamon 是安靜的線上筆記本：純白畫布、墨黑文字、單欄 672px �
 ### Alignment & Visual Balance
 
 - 全站文字靠左對齊，包含標題；無置中 hero。
-- 視覺重量集中於 30px 標題與內文；其餘中繼資料一律降為 14px Ash Gray，退居背景。
+- 視覺重量集中於 30px 標題與內文；其餘中繼資料一律降為 14px Faded Green，退居背景。
 - 無裝飾性圖像，`scrollbar-gutter: stable` 避免換頁時版面跳動。
 
 ### Responsive Behavior & Touch
 
-- 行動優先；唯一斷點為 `md`（768px）：後台表格 ↔ 卡片切換、選單 DropdownMenu ↔ Drawer、換頁滑移動畫開關。
+- 行動優先；唯一斷點為 `md`（768px）：後台表格 ↔ 卡片切換、選單 DropdownMenu ↔ Drawer、語言選單顯示／收進使用者選單、換頁滑移動畫開關。
 - 兩側固定 24px 邊界，在任何寬度都不變。
 - 觸控目標最小 44px（`pointer-coarse:min-h-11`）；關閉 tap highlight，`touch-action: manipulation` 消除點擊延遲。
 
@@ -214,21 +226,23 @@ Aamon 是安靜的線上筆記本：純白畫布、墨黑文字、單欄 672px �
 
 ### Language to Use
 
-「極簡單色的個人部落格」「純白紙張上的墨黑文字」「窄單欄、大量留白、編輯式排版」「柔和圓角的細框卡片，幾乎沒有陰影」「零彩度灰階，唯一色彩是刪除用的警示紅」。
+「黑底磷光綠的終端機風個人部落格」「等寬字體、全直角、零圓角」「窄單欄、大量留白、編輯式排版」「近黑卡片、深綠細框、外圈淡淡的綠色光暈」「單一綠色色相，唯一的非綠色是刪除用的警示紅」。
 
 ### Color References
 
-Paper White `#ffffff`、Card Whisper `#fdfdfd`、Mist Gray `#eeeeee`、Pewter `#d4d4d4`、Ash Gray `#737373`、Ink Black `#171717`、Midnight Ink `#0a0a0a`、Signal Red `#c9000c`。
+Void Black `#000000`、Terminal Card `#050505`、Dim Moss `#081804`、Deep Fern `#1b3712`、Faded Green `#51933b`、Phosphor Green `#5cb83c`、Signal Red `#ff0000`。
 
 ### Component Prompts
 
-1. _Blog home:_ "A minimal single-column blog homepage on a pure white background, 672px wide, left-aligned. A slim header with a logo and site name link on the left and three ghost icon buttons (category, language, theme) on the right, followed by a vertical stack of post cards spaced 24px apart. Each card has 22px rounded corners, a hairline 10%-black ring, a barely visible shadow, 24px padding, an 18px medium title in near-black, up to three lines of 14px gray excerpt, and a bottom row with a small badge on the left and a 12px gray date on the right. No images, no color."
-2. _Article page:_ "A reading page in the same style: small gray '← 返回' link at top left, a 30px semibold title, a row with gray 'author · date' on the left and a small outline share button on the right, then long-form prose body text at 16px with generous 1.75 line height."
-3. _Admin list:_ "A compact admin dashboard, 896px wide, with a top text nav separated by a light gray hairline. A table of posts with a pill badge (black 'Published' / light gray 'Draft'), and small outline buttons with 12px rounded corners for view and edit, plus a soft red-tinted delete button."
+1. _Blog home:_ "A minimal single-column blog homepage on a pure black background, 672px wide, left-aligned, set entirely in JetBrains Mono with phosphor green (#5cb83c) text. A slim header with a logo and site name on the left and three ghost icon buttons (category, language, user) on the right, followed by a vertical stack of post cards spaced 24px apart. Each card has sharp square corners, a #050505 fill, a hairline dark-green ring, a faint green glow around it, 24px padding, an 18px green title, up to three lines of 14px muted green (#51933b) excerpt, and a bottom row with a small dark-green badge on the left and a 12px muted date plus a bookmark icon button on the right. No images, no rounded corners, no other colors."
+2. _Article page:_ "A reading page in the same terminal style: small muted-green '← 返回' link at top left, a dark-green category badge, a 30px bold green title, a row with muted 'author · date' on the left and bookmark + share icon buttons on the right, then long-form prose at 16px with 1.75 line height, green headings and links, and code blocks on a #050505 background."
+3. _Login:_ "A 384px-wide centered-column login page on pure black: a 24px bold green heading, a muted description, two full-width outlined square buttons labelled Google and GitHub with a dark-green border, then an email input with a dark-green border and a solid green submit button with black text."
+4. _Admin list:_ "A compact admin dashboard, 896px wide, with a top text nav separated by a dark-green hairline. A table of posts with a square badge (solid green 'Published' / dark-green 'Draft'), small outlined square buttons for view and edit, plus a soft red-tinted delete button."
 
 ### Incremental Iteration
 
-- 先鎖定灰階與 DM Sans，再調整版面；任何新增色彩都應被質疑——此系統的辨識度來自「沒有顏色」。
-- 卡片圓角（22px）必須大於按鈕／輸入框圓角（13px），維持「容器柔、操作方」的層次。
-- 陰影保持在 `shadow-xs` 等級；若畫面顯得浮誇，先移除陰影而非加深邊框。
+- 先鎖定黑底、綠色色相與 JetBrains Mono，再調整版面；任何新增色相都應被質疑——此系統的辨識度來自「只有一種綠」。
+- 圓角維持 0；若需要區分容器與操作，改用邊框深淺與光暈，而非圓角。
+- 陰影只用綠色光暈（`shadow-xs` 等級）；若畫面顯得浮誇，先移除光暈而非加深邊框，也不要加入黑色投影（黑底上看不見）。
+- 不重新引入淺色主題或外觀切換；所有 token 以單一深色為準。
 - 新增頁面沿用 `max-w-2xl px-6 py-12 gap-6` 的頁面骨架。
