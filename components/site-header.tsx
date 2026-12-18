@@ -32,9 +32,9 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
       <Link
         href={localizedPath(locale)}
         transitionTypes={["nav-back"]}
-        className="inline-flex min-h-6 items-center gap-2.5 text-lg font-semibold pointer-coarse:min-h-11"
+        className="inline-flex min-h-6 items-center gap-3 text-xl font-semibold pointer-coarse:min-h-11"
       >
-        <Image src={logo} alt="" width={36} height={36} priority unoptimized />
+        <Image src={logo} alt="" width={44} height={44} priority unoptimized />
         {SITE_NAME}
       </Link>
       <div className="flex items-center gap-1">

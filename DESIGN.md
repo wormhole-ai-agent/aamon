@@ -137,14 +137,14 @@ Aamon 是黑底磷光綠的終端機風個人筆記本：純黑畫布、單一�
 
 ### Hierarchy & Weights
 
-| 角色        | 尺寸                  | 字重        | 用途                                    |
-| :---------- | :-------------------- | :---------- | :-------------------------------------- |
-| Display     | 30px / 36px           | Bold 700    | 文章標題 H1、收藏頁標題                 |
-| Headline    | 24px / 32px           | Bold 700    | 後台頁面標題、登入頁標題                |
-| Title       | 18px                  | Regular 400 | 卡片標題（文章列表，`text-lg`）         |
-| Body        | 16px，prose 行高 1.75 | Regular 400 | 文章內文（Tailwind Typography `prose`） |
-| Body Small  | 14px / 20px           | Regular 400 | 卡片描述、作者與日期、按鈕文字          |
-| Label Small | 12px / 16px           | Regular 400 | Badge、卡片日期                         |
+| 角色        | 尺寸                  | 字重        | 用途                                         |
+| :---------- | :-------------------- | :---------- | :------------------------------------------- |
+| Display     | 30px / 36px           | Bold 700    | 文章標題 H1、收藏頁標題                      |
+| Headline    | 24px / 32px           | Bold 700    | 後台頁面標題、登入頁標題                     |
+| Title       | 16px（≥768px 18px）   | Regular 400 | 卡片標題（文章列表，`text-base md:text-lg`） |
+| Body        | 16px，prose 行高 1.75 | Regular 400 | 文章內文（Tailwind Typography `prose`）      |
+| Body Small  | 14px / 20px           | Regular 400 | 卡片描述（手機 12px）、作者與日期、按鈕文字  |
+| Label Small | 12px / 16px           | Regular 400 | Badge、卡片日期                              |
 
 ### Spacing Principles
 
@@ -159,24 +159,24 @@ Aamon 是黑底磷光綠的終端機風個人筆記本：純黑畫布、單一�
 - **形狀：** 直角（`rounded-md` 在 `--radius: 0` 下為 0），高 36px（sm 32px、lg 40px），水平 padding 10px。
 - **Variants：** Default（Phosphor Green 實心）、Outline（黑底 + Deep Fern 細框 + 綠光暈，登入頁的 Google／GitHub 按鈕用此）、Secondary（Deep Fern 實心）、Ghost（無底，hover 出現 Dim Moss）、Destructive（淡紅底紅字）、Link（底線 hover）。
 - **狀態：** hover 調整底色深淺；按下時 `translate-y-px` 下沉 1px 的觸感回饋；focus 顯示 3px 綠色半透明光環；disabled 50% 不透明度。
-- **Icon 按鈕：** `icon`（36px）用於收藏、分享；`icon-lg`（40px，20px icon）用於頂部列選單。
+- **Icon 按鈕：** `icon`（36px）用於收藏、分享；`icon-lg`（40px，24px icon）用於頂部列選單。
 - **觸控：** sm 與 icon 尺寸在粗指標裝置上以偽元素擴大點擊區。
 
 ### Cards & Post List
 
 - **形狀：** 直角；背景 Terminal Card，1px ring（前景綠 10% 不透明度）+ `shadow-xs`（綠色光暈）。
 - **互動：** 文章卡為 `interactive`——hover 底色轉 Dim Moss 60%、按下轉 100%，150ms 過渡。
-- **內距：** 24px（sm 尺寸 16px）；標題與描述間距 4px。
-- **文章卡：** 整張卡片為連結（以 `after:absolute after:inset-0` 擴張），含 `text-lg` 標題、最多三行 Faded Green 摘要（超出以 `…` 截斷）；底列左為 secondary Badge（有分類時）、右為 `text-xs` Faded Green 日期，後接收藏按鈕（層級高於整卡連結，可獨立點擊）；無圖片、無縮圖。
+- **內距：** 手機 16px、≥768px 24px；標題與描述間距 4px。
+- **文章卡：** 整張卡片為連結（以 `after:absolute after:inset-0` 擴張），含標題（手機 `text-base`、≥768px `text-lg`，最多兩行）、Faded Green 摘要（手機 `text-xs` 兩行、≥768px `text-sm` 三行），超出皆以 `…` 截斷；底列左為 secondary Badge（有分類時）、右為 `text-xs` Faded Green 日期（`YYYY-MM-DD`，Asia/Taipei，與語言無關），後接收藏按鈕（層級高於整卡連結，可獨立點擊）；無圖片、無縮圖。
 - **收藏按鈕：** ghost icon 按鈕，Bookmark 圖示；已收藏時圖示實心填滿（`aria-pressed`），採樂觀更新；未登入點擊導向登入頁並帶 `callbackURL`。
 - **載入：** 各路由有 `loading.tsx` 骨架（`components/page-skeletons.tsx`），結構與實際頁面一致、`animate-pulse`，點擊即換頁。
 
 ### Navigation
 
-- **前台：** 頂部 header：左側 36px logo + `text-lg` 站名連結，右側依序為分類、語言、使用者三個 `icon-lg` ghost icon 選單（20px icon）。
+- **前台：** 頂部 header：左側 44px logo + `text-xl` 站名連結，右側依序為分類、語言、使用者三個 `icon-lg` ghost 選單（24px icon；分類選單為 `text-base` 文字加 20px 箭頭）。
   - 分類選單僅在有已發佈分類時顯示，含「全部」，選取即導向對應頁。
   - 語言選單只在 ≥ 768px 顯示；手機版語言切換收進使用者選單。
-  - 使用者選單：未登入為 User icon，選項「登入」；登入後為 Avatar（圓形，無頭像時顯示名稱首字大寫），選項「收藏」「登出」。≥ 768px 為 DropdownMenu，手機為底部 Drawer（Drawer 內含語言切換、收藏、登出）。
+  - 使用者選單：未登入為 User icon，選項「登入」；登入後為 Avatar（圓形，無頭像時顯示名稱首字大寫），選項「收藏」「登出」。≥ 768px 為 DropdownMenu，手機為底部 Drawer（Drawer 內含語言切換、收藏、登出；語言 Tabs 平均撐滿全寬）。
   - 無外觀／主題選單。
 - **文章頁：** 左上角為 Faded Green 小字「← 返回」；首頁不顯示可見標題與描述，僅留 `sr-only` H1。
 - **後台：** 頂部水平列，「管理後台」（粗體）+「查看網站」（Faded Green 小字），右側語言選單，下方 Deep Fern hairline 分隔。

@@ -8,6 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { formatDate } from "@/lib/date";
 import { LOCALE_META } from "@/lib/i18n/config";
 import type { Locale } from "@/lib/i18n/config";
 import { localizedPath } from "@/lib/i18n/routing";
@@ -59,12 +60,7 @@ export function PostCard({
                   dateTime={post.publishedAt.toISOString()}
                   className="text-muted-foreground text-xs"
                 >
-                  {post.publishedAt.toLocaleDateString(
-                    LOCALE_META[locale].intl,
-                    {
-                      timeZone: "Asia/Taipei",
-                    },
-                  )}
+                  {formatDate(post.publishedAt)}
                 </time>
               )}
               <span className="relative z-10">
