@@ -15,7 +15,7 @@ function Card({
       data-slot="card"
       data-size={size}
       className={cn(
-        "group/card bg-card text-card-foreground ring-foreground/10 flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl py-(--card-spacing) text-sm shadow-xs ring-1 [--card-spacing:--spacing(6)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+        "group/card bg-card text-card-foreground ring-foreground/10 flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl py-(--card-spacing) text-sm shadow-xs ring-1 [--card-spacing:--spacing(4)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] md:[--card-spacing:--spacing(6)] *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
         interactive &&
           "hover:bg-muted/60 active:bg-muted transition-colors duration-150",
         className,
@@ -48,7 +48,8 @@ function CardTitle({
       data-slot="card-title"
       className={cn(
         "font-heading text-base leading-normal font-medium group-data-[size=sm]/card:text-sm",
-        large && "text-lg group-data-[size=sm]/card:text-lg",
+        large &&
+          "line-clamp-2 text-base group-data-[size=sm]/card:text-lg md:text-lg",
         className,
       )}
       {...props}
@@ -65,8 +66,8 @@ function CardDescription({
     <div
       data-slot="card-description"
       className={cn(
-        "text-muted-foreground text-sm",
-        clamp && "line-clamp-3",
+        "text-muted-foreground text-xs md:text-sm",
+        clamp && "line-clamp-2 md:line-clamp-3",
         className,
       )}
       {...props}

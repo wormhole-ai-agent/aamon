@@ -40,13 +40,15 @@ const tabsListVariants = cva(
 function TabsList({
   className,
   variant = "default",
+  fill = false,
   ...props
-}: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
+}: TabsPrimitive.List.Props &
+  VariantProps<typeof tabsListVariants> & { fill?: boolean }) {
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
       data-variant={variant}
-      className={cn(tabsListVariants({ variant }), className)}
+      className={cn(tabsListVariants({ variant }), fill && "w-full", className)}
       {...props}
     />
   );

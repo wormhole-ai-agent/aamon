@@ -50,7 +50,7 @@ function useAccountLinks() {
 
 function TriggerContent({ viewer }: UserMenuProps) {
   if (!viewer) {
-    return <UserIcon className="size-5" />;
+    return <UserIcon className="size-6" />;
   }
   return (
     <Avatar>
@@ -127,24 +127,22 @@ function MobileUserMenu({ viewer }: UserMenuProps) {
             <span className="text-muted-foreground text-sm">
               {preferences.language}
             </span>
-            <div className="flex">
-              <Tabs
-                value={locale}
-                onValueChange={(next) => {
-                  if (isLocale(next)) {
-                    switchLocale(next);
-                  }
-                }}
-              >
-                <TabsList>
-                  {LOCALE_OPTIONS.map((option) => (
-                    <TabsTrigger key={option.value} value={option.value}>
-                      {option.label}
-                    </TabsTrigger>
-                  ))}
-                </TabsList>
-              </Tabs>
-            </div>
+            <Tabs
+              value={locale}
+              onValueChange={(next) => {
+                if (isLocale(next)) {
+                  switchLocale(next);
+                }
+              }}
+            >
+              <TabsList fill>
+                {LOCALE_OPTIONS.map((option) => (
+                  <TabsTrigger key={option.value} value={option.value}>
+                    {option.label}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </Tabs>
           </div>
           {viewer ? (
             <>

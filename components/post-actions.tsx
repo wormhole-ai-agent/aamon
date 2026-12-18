@@ -7,6 +7,7 @@ import { DeleteButton } from "@/components/delete-button";
 import { useLocale } from "@/components/i18n-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { formatDateTime } from "@/lib/date";
 import { LOCALE_META } from "@/lib/i18n/config";
 import { localizedPath } from "@/lib/i18n/routing";
 import type { PostSummary } from "@/lib/posts";
@@ -35,14 +36,7 @@ export function PostLocales({
 }
 
 export function UpdatedAt({ date }: { date: Date }) {
-  const locale = useLocale();
-  return (
-    <time dateTime={date.toISOString()}>
-      {date.toLocaleString(LOCALE_META[locale].intl, {
-        timeZone: "Asia/Taipei",
-      })}
-    </time>
-  );
+  return <time dateTime={date.toISOString()}>{formatDateTime(date)}</time>;
 }
 
 export function PostActions({ post }: { post: PostSummary }) {

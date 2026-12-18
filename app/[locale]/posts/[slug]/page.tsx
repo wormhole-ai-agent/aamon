@@ -13,6 +13,7 @@ import { ShareButton } from "@/components/share-button";
 import { Badge } from "@/components/ui/badge";
 import { getDb } from "@/db";
 import { getPublishedBySlug } from "@/lib/posts";
+import { formatDate } from "@/lib/date";
 import { LOCALE_META } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { resolveLocaleParam } from "@/lib/i18n/request";
@@ -75,10 +76,6 @@ export default async function PostPage({ params }: Props) {
   }
   const favorites = await getFavoriteState();
   const contentLang = LOCALE_META[post.contentLocale].htmlLang;
-  const formatDate = (date: Date) =>
-    date.toLocaleDateString(LOCALE_META[locale].intl, {
-      timeZone: "Asia/Taipei",
-    });
   const showUpdated =
     post.publishedAt !== null &&
     formatDate(post.updatedAt) !== formatDate(post.publishedAt);

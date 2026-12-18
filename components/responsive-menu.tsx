@@ -46,12 +46,14 @@ function TriggerContent<T extends string>({
   value,
 }: Pick<ResponsiveMenuProps<T>, "icon" | "options" | "value">) {
   if (icon) {
-    return <span className="contents [&_svg]:size-5!">{icon}</span>;
+    return <span className="contents [&_svg]:size-6!">{icon}</span>;
   }
   return (
     <>
-      {options.find((option) => option.value === value)?.label}
-      <ChevronDownIcon />
+      <span className="text-base">
+        {options.find((option) => option.value === value)?.label}
+      </span>
+      <ChevronDownIcon className="size-5" />
     </>
   );
 }

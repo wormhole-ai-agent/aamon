@@ -41,7 +41,7 @@ function PostCardSkeleton() {
       <CardHeader>
         <Bar className="h-6 w-4/5" />
         <div className="pt-1">
-          <Lines count={3} />
+          <Lines count={2} />
         </div>
         <div className="flex items-center justify-between pt-2">
           <Bar className="h-5 w-20" />
