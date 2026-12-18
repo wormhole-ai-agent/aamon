@@ -7,7 +7,7 @@ export const ogSize = { width: 1200, height: 630 };
 
 const SITE_HOST = new URL(SITE_URL).host;
 
-const FONT_FAMILIES = ["Courier Prime", "LXGW WenKai Mono TC"];
+const FONT_FAMILIES = ["JetBrains Mono", "Noto Sans TC"];
 
 async function loadFont(
   family: string,
@@ -48,7 +48,7 @@ export async function renderOgImage(title: string): Promise<ImageResponse> {
         justifyContent: "space-between",
         padding: 80,
         background: "#000000",
-        color: "#ffffff",
+        color: "#5cb83c",
         fontFamily: FONT_FAMILIES.map((name) => `"${name}"`).join(", "),
       }}
     >
@@ -68,7 +68,7 @@ export async function renderOgImage(title: string): Promise<ImageResponse> {
           display: "flex",
           justifyContent: "space-between",
           fontSize: 32,
-          color: "#a6a6a6",
+          color: "#4e9a35",
         }}
       >
         <div>{SITE_NAME}</div>

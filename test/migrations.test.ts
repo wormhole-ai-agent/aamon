@@ -36,9 +36,19 @@ test("0001 將既有文章複製為 zh-TW 翻譯並保留舊欄位", async () =>
 });
 
 test("0002 保留既有文章為未分類並 seed cybersecurity 分類", async () => {
-  await env.DB.exec("DROP TABLE IF EXISTS post_translations");
-  await env.DB.exec("DROP TABLE IF EXISTS posts");
-  await env.DB.exec("DROP TABLE IF EXISTS categories");
+  for (const table of [
+    "favorites",
+    "rate_limit",
+    "verification",
+    "account",
+    "session",
+    "user",
+    "post_translations",
+    "posts",
+    "categories",
+  ]) {
+    await env.DB.exec(`DROP TABLE IF EXISTS ${table}`);
+  }
   await env.DB.exec("DROP TABLE IF EXISTS d1_migrations");
   const upToOne = env.TEST_MIGRATIONS.slice(0, 2);
   const rest = env.TEST_MIGRATIONS.slice(2);

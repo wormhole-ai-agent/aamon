@@ -22,11 +22,21 @@ export default defineConfig(({ mode }) => {
           "e429d72b1fb7d6505ea04e4a50bfa7119f7a488aaede92fc89c7a9f98ff394f2",
         ),
         MEDIA_BASE_URL: bindings.text("https://media.aamon.cc"),
+        AUTH_ORIGIN: bindings.text("https://www.aamon.cc"),
+        MAIL_FROM: bindings.text("Aamon <login@aamon.cc>"),
+        BETTER_AUTH_SECRET: bindings.secret(),
+        GOOGLE_CLIENT_ID: bindings.secret(),
+        GOOGLE_CLIENT_SECRET: bindings.secret(),
+        GITHUB_CLIENT_ID: bindings.secret(),
+        GITHUB_CLIENT_SECRET: bindings.secret(),
         ...(isTest
           ? null
           : {
               ASSETS: bindings.assets(),
               IMAGES: bindings.images(),
+              EMAIL: bindings.sendEmail({
+                allowedSenderAddresses: ["login@aamon.cc"],
+              }),
               AI: bindings.ai({ dev: { remote: true } }),
             }),
         DB: bindings.d1({

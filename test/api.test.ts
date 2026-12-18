@@ -1,0 +1,91 @@
+import { env } from "cloudflare:workers";
+import { expect } from "vitest";
+import { createPost, getById } from "../lib/posts";
+import { createAdminApi } from "../server/admin-api";
+import { createApi } from "../server/api";
+import { test } from "./fixtures";
+
+const reader = (user: { id: string } | null) =>
+  createApi({
+    getUser: () => Promise.resolve(user),
+    handleAuth: () => Promise.resolve(new Response("auth")),
+  });
+
+async function seed(db: Parameters<typeof createPost>[0]) {
+  await env.DB.prepare("INSERT INTO user (id, name, email) VALUES (?, ?, ?)")
+    .bind("u1", "u1", "u1@example.com")
+    .run();
+  const created = await createPost(db, {
+    slug: "live",
+    status: "published",
+    sourceLocale: "en",
+    categoryId: null,
+    translations: { en: { title: "L", excerpt: "", content: "" } },
+  });
+  if (!created.ok) {
+    throw new Error("create failed");
+  }
+  return created.post.id;
+}
+
+test("未登入存取收藏回 401", async () => {
+  const app = reader(null);
+  expect((await app.request("/api/favorites")).status).toBe(401);
+  expect(
+    (await app.request("/api/favorites/1", { method: "PUT" })).status,
+  ).toBe(401);
+});
+
+test("收藏 PUT / DELETE 回 204，參數錯誤回 400，文章不存在回 404", async ({
+  db,
+}) => {
+  const id = await seed(db);
+  const app = reader({ id: "u1" });
+
+  expect(
+    (await app.request("/api/favorites/abc", { method: "PUT" })).status,
+  ).toBe(400);
+  expect(
+    (await app.request("/api/favorites/999", { method: "PUT" })).status,
+  ).toBe(404);
+  expect(
+    (await app.request(`/api/favorites/${id}`, { method: "PUT" })).status,
+  ).toBe(204);
+  expect(await (await app.request("/api/favorites")).json()).toEqual({
+    postIds: [id],
+  });
+  expect(
+    (await app.request(`/api/favorites/${id}`, { method: "DELETE" })).status,
+  ).toBe(204);
+  expect(await (await app.request("/api/favorites")).json()).toEqual({
+    postIds: [],
+  });
+});
+
+test("OpenAPI 文件可取得", async () => {
+  const response = await reader(null).request("/api/openapi.json");
+  expect(response.status).toBe(200);
+  expect(await response.json()).toMatchObject({ openapi: "3.1.0" });
+});
+
+test("admin API 未授權回 401，授權後可建立草稿", async ({ db }) => {
+  const denied = createAdminApi({ isAdmin: () => Promise.resolve(false) });
+  expect(
+    (await denied.request("/admin/api/drafts", { method: "POST" })).status,
+  ).toBe(401);
+
+  const allowed = createAdminApi({ isAdmin: () => Promise.resolve(true) });
+  const response = await allowed.request("/admin/api/drafts", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      slug: "from-api",
+      sourceLocale: "en",
+      translations: { en: { title: "T", excerpt: "", content: "" } },
+    }),
+  });
+  expect(response.status).toBe(201);
+  const body: { id: number; slug: string } = await response.json();
+  expect(body.slug).toBe("from-api");
+  expect((await getById(db, body.id))?.status).toBe("draft");
+});

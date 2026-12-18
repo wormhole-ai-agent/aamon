@@ -1,9 +1,7 @@
 import { env } from "cloudflare:workers";
 import { drizzle } from "drizzle-orm/d1";
 import type { DrizzleD1Database } from "drizzle-orm/d1";
-import { posts } from "./schema";
-
-const schema = { posts };
+import { tables as schema } from "./schema";
 
 export type Db = DrizzleD1Database<typeof schema>;
 

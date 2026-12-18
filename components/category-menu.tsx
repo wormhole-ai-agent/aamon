@@ -1,6 +1,5 @@
 "use client";
 
-import { FolderIcon } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { ResponsiveMenu } from "@/components/responsive-menu";
 
@@ -21,7 +20,6 @@ export function CategoryMenu({
   const active = CATEGORY_PATH.exec(pathname)?.[1] ?? ALL;
   return (
     <ResponsiveMenu
-      icon={<FolderIcon />}
       label={label}
       value={options.some((o) => o.value === active) ? active : ALL}
       options={options}

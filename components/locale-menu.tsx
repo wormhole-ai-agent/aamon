@@ -5,34 +5,39 @@ import { usePathname, useRouter } from "next/navigation";
 import { useDictionary, useLocale } from "@/components/i18n-provider";
 import { ResponsiveMenu } from "@/components/responsive-menu";
 import { LOCALE_COOKIE, LOCALE_META, LOCALES } from "@/lib/i18n/config";
+import type { Locale } from "@/lib/i18n/config";
 import { isAdminPath, swapLocale } from "@/lib/i18n/routing";
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
-const options = LOCALES.map((value) => ({
+export const LOCALE_OPTIONS = LOCALES.map((value) => ({
   value,
   label: LOCALE_META[value].label,
 }));
 
+export function useLocaleSwitch() {
+  const pathname = usePathname();
+  const router = useRouter();
+  return (next: Locale) => {
+    document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=${ONE_YEAR}; samesite=lax`;
+    if (isAdminPath(pathname)) {
+      router.refresh();
+    } else {
+      router.push(swapLocale(pathname, next));
+    }
+  };
+}
+
 export function LocaleMenu() {
   const locale = useLocale();
   const dictionary = useDictionary();
-  const pathname = usePathname();
-  const router = useRouter();
   return (
     <ResponsiveMenu
       icon={<LanguagesIcon />}
       label={dictionary.preferences.language}
       value={locale}
-      options={options}
-      onValueChange={(next) => {
-        document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=${ONE_YEAR}; samesite=lax`;
-        if (isAdminPath(pathname)) {
-          router.refresh();
-        } else {
-          router.push(swapLocale(pathname, next));
-        }
-      }}
+      options={LOCALE_OPTIONS}
+      onValueChange={useLocaleSwitch()}
     />
   );
 }

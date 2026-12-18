@@ -7,7 +7,7 @@ import type { Dictionary } from "@/lib/i18n/dictionaries";
 
 export type ClientMessages = Pick<
   Dictionary,
-  "share" | "preferences" | "notFound" | "error"
+  "share" | "preferences" | "notFound" | "error" | "auth" | "favorite"
 >;
 
 const LocaleContext = createContext<Locale>(FALLBACK_LOCALE);

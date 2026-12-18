@@ -27,7 +27,7 @@ async function uploadImage(file: File): Promise<UploadOutcome> {
   const body = new FormData();
   body.set("file", file);
   try {
-    const response = await fetch("/admin/upload", { method: "POST", body });
+    const response = await fetch("/admin/api/upload", { method: "POST", body });
     const result: { url?: string; error?: ErrorCode } = await response.json();
     return response.ok && result.url
       ? { url: result.url }
@@ -150,7 +150,7 @@ export function PostTranslationFields({
             </p>
           )}
           <article
-            className="prose dark:prose-invert max-w-none rounded-lg border p-4 break-words"
+            className="prose max-w-none rounded-lg border p-4 break-words"
             dangerouslySetInnerHTML={{ __html: previewHtml }}
           />
         </TabsContent>

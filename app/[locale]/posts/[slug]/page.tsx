@@ -8,6 +8,7 @@ import {
 } from "@/components/directional-transition";
 import { JsonLd } from "@/components/json-ld";
 import { MarkdownContent } from "@/components/markdown-content";
+import { FavoriteButton } from "@/components/favorite-button";
 import { ShareButton } from "@/components/share-button";
 import { Badge } from "@/components/ui/badge";
 import { getDb } from "@/db";
@@ -18,6 +19,7 @@ import { resolveLocaleParam } from "@/lib/i18n/request";
 import { localizedPath } from "@/lib/i18n/routing";
 import type { Locale } from "@/lib/i18n/config";
 import { categoryPath, postAlternates, postPath } from "@/lib/i18n/seo";
+import { getFavoriteState } from "@/lib/session";
 import { AUTHOR_NAME, openGraphBase, SITE_URL } from "@/lib/site";
 import { blogPostingGraph } from "@/lib/structured-data";
 
@@ -71,6 +73,7 @@ export default async function PostPage({ params }: Props) {
   if (!post) {
     notFound();
   }
+  const favorites = await getFavoriteState();
   const contentLang = LOCALE_META[post.contentLocale].htmlLang;
   const formatDate = (date: Date) =>
     date.toLocaleDateString(LOCALE_META[locale].intl, {
@@ -139,10 +142,17 @@ export default async function PostPage({ params }: Props) {
                 </>
               )}
             </p>
-            <ShareButton
-              url={`${SITE_URL}${localizedPath(locale, postPath(post.slug))}`}
-              title={post.title}
-            />
+            <div className="flex items-center gap-1">
+              <FavoriteButton
+                postId={post.id}
+                initial={favorites.ids.has(post.id)}
+                signedIn={favorites.signedIn}
+              />
+              <ShareButton
+                url={`${SITE_URL}${localizedPath(locale, postPath(post.slug))}`}
+                title={post.title}
+              />
+            </div>
           </div>
         </header>
         <MarkdownContent source={post.content} lang={contentLang} />

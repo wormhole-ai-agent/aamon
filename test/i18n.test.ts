@@ -74,3 +74,13 @@ test("切換語言保留路徑", () => {
   expect(swapLocale("/zh-TW", "zh")).toBe("/zh");
   expect(swapLocale("/posts/a", "en")).toBe("/en/posts/a");
 });
+
+test("/api 路徑直接放行，不加語言前綴", () => {
+  expect(
+    decideProxy({
+      pathname: "/api/auth/get-session",
+      cookieLocale: undefined,
+      acceptLanguage: null,
+    }),
+  ).toEqual({ kind: "pass" });
+});

@@ -10,7 +10,7 @@
 | 多語介面      | 繁中、簡中、英文，網址帶語言前綴，預設跟隨瀏覽器並可切換     |
 | 文章多語版本  | 每篇文章可有多個語言版本，缺翻譯時顯示原文並提示             |
 | AI 翻譯草稿   | 後台一鍵以 Workers AI 產生其他語言草稿，校對後再儲存         |
-| 深淺色主題    | 淺色、深色或跟隨系統，切換不閃爍                             |
+| 深色主題      | 全站單一深色主題                                             |
 | 文章分類      | 每篇文章一個分類，前台有分類頁與頂部分類選單，後台可管理分類 |
 | Admin 後台    | `/admin` 管理草稿與發佈，由 Cloudflare Access 保護           |
 | 圖片上傳      | 圖片存 R2，Markdown 內直接插入連結                           |
@@ -41,6 +41,7 @@ aamon/
 ├── lib/
 ├── lint/                  # 自訂 oxlint 規則
 ├── migrations/
+├── server/                # Admin API
 ├── test/
 ├── up-design/             # 設計稽核紀錄
 ├── .gitignore
@@ -53,6 +54,7 @@ aamon/
 ├── cloudflare.config.ts
 ├── components.json
 ├── drizzle.config.ts
+├── logo.png
 ├── next.config.ts
 ├── oxlint.config.ts
 ├── package.json
@@ -97,10 +99,10 @@ aamon/
 
 ## 🪝 Hooks
 
-| 腳本                         | 事件        | 用途                                |
-| ---------------------------- | ----------- | ----------------------------------- |
-| `.claude/hooks/post-edit.sh` | PostToolUse | 對變更檔跑 oxlint 與 vitest related |
-| `.claude/hooks/stop.sh`      | Stop        | 結束前跑型別檢查與受影響測試        |
+| 腳本                         | 事件        | 用途                                          |
+| ---------------------------- | ----------- | --------------------------------------------- |
+| `.claude/hooks/post-edit.sh` | PostToolUse | 對變更檔跑 prettier、oxlint 與 vitest related |
+| `.claude/hooks/stop.sh`      | Stop        | 結束前跑型別檢查與受影響測試                  |
 
 ## 🔌 Plugins
 
