@@ -22,6 +22,13 @@
       "when": 1797474799420,
       "tag": "0002_categories",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797559196428,
+      "tag": "0003_noisy_moonstone",
+      "breakpoints": true
     }
   ]
 }

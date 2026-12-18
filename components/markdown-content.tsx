@@ -11,7 +11,7 @@ export async function MarkdownContent({
   return (
     <article
       lang={lang}
-      className="prose dark:prose-invert max-w-none break-words"
+      className="prose max-w-none break-words"
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

@@ -3,9 +3,11 @@ import Link from "next/link";
 import logo from "@/components/logo.png";
 import { CategoryMenu } from "@/components/category-menu";
 import { PreferenceMenus } from "@/components/preference-menus";
+import { UserMenu } from "@/components/user-menu";
 import type { Locale } from "@/lib/i18n/config";
 import { getDb } from "@/db";
 import { categoryName, listPublishedCategories } from "@/lib/categories";
+import { getViewer } from "@/lib/session";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizedPath } from "@/lib/i18n/routing";
 import { categoryPath } from "@/lib/i18n/seo";
@@ -13,7 +15,10 @@ import { SITE_NAME } from "@/lib/site";
 
 export async function SiteHeader({ locale }: { locale: Locale }) {
   const { home } = getDictionary(locale);
-  const categories = await listPublishedCategories(getDb());
+  const [categories, viewer] = await Promise.all([
+    listPublishedCategories(getDb()),
+    getViewer(),
+  ]);
   const entries = [
     { value: "all", label: home.all, href: localizedPath(locale) },
     ...categories.map((category) => ({
@@ -29,15 +34,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
         transitionTypes={["nav-back"]}
         className="inline-flex min-h-6 items-center gap-2.5 text-lg font-semibold pointer-coarse:min-h-11"
       >
-        <Image
-          src={logo}
-          alt=""
-          width={36}
-          height={36}
-          className="rounded-full"
-          priority
-          unoptimized
-        />
+        <Image src={logo} alt="" width={36} height={36} priority unoptimized />
         {SITE_NAME}
       </Link>
       <div className="flex items-center gap-1">
@@ -49,6 +46,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
           />
         )}
         <PreferenceMenus />
+        <UserMenu viewer={viewer} />
       </div>
     </header>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckIcon } from "lucide-react";
+import { CheckIcon, ChevronDownIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Drawer,
@@ -25,19 +25,35 @@ export type MenuOption<T extends string> = {
 };
 
 type ResponsiveMenuProps<T extends string> = {
-  icon: React.ReactNode;
+  icon?: React.ReactNode;
   label: string;
   options: ReadonlyArray<MenuOption<T>>;
   value: T;
   onValueChange: (value: T) => void;
 };
 
-function triggerButton(label: string) {
-  return <Button variant="ghost" size="icon-lg" aria-label={label} />;
+function triggerButton(label: string, icon: React.ReactNode) {
+  return icon ? (
+    <Button variant="ghost" size="icon-lg" aria-label={label} />
+  ) : (
+    <Button variant="ghost" size="lg" aria-label={label} />
+  );
 }
 
-function TriggerIcon({ children }: { children: React.ReactNode }) {
-  return <span className="contents [&_svg]:size-5!">{children}</span>;
+function TriggerContent<T extends string>({
+  icon,
+  options,
+  value,
+}: Pick<ResponsiveMenuProps<T>, "icon" | "options" | "value">) {
+  if (icon) {
+    return <span className="contents [&_svg]:size-5!">{icon}</span>;
+  }
+  return (
+    <>
+      {options.find((option) => option.value === value)?.label}
+      <ChevronDownIcon />
+    </>
+  );
 }
 
 function DesktopMenu<T extends string>({
@@ -49,8 +65,8 @@ function DesktopMenu<T extends string>({
 }: ResponsiveMenuProps<T>) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={triggerButton(label)}>
-        <TriggerIcon>{icon}</TriggerIcon>
+      <DropdownMenuTrigger render={triggerButton(label, icon)}>
+        <TriggerContent icon={icon} options={options} value={value} />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuRadioGroup
@@ -82,8 +98,8 @@ function MobileMenu<T extends string>({
 }: ResponsiveMenuProps<T>) {
   return (
     <Drawer>
-      <DrawerTrigger render={triggerButton(label)}>
-        <TriggerIcon>{icon}</TriggerIcon>
+      <DrawerTrigger render={triggerButton(label, icon)}>
+        <TriggerContent icon={icon} options={options} value={value} />
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>

@@ -9,6 +9,7 @@ import type { LocaleParams } from "@/lib/i18n/request";
 import { localizedPath } from "@/lib/i18n/routing";
 import { homeAlternates } from "@/lib/i18n/seo";
 import { listPublished } from "@/lib/posts";
+import { getFavoriteState } from "@/lib/session";
 import { openGraphBase, SITE_NAME, siteTitle } from "@/lib/site";
 import { websiteGraph } from "@/lib/structured-data";
 
@@ -31,7 +32,10 @@ export async function generateMetadata({
 export default async function Home({ params }: LocaleParams) {
   const locale = await resolveLocaleParam(params);
   const dictionary = getDictionary(locale);
-  const posts = await listPublished(getDb(), locale);
+  const [posts, favorites] = await Promise.all([
+    listPublished(getDb(), locale),
+    getFavoriteState(),
+  ]);
 
   return (
     <DirectionalTransition>
@@ -41,7 +45,12 @@ export default async function Home({ params }: LocaleParams) {
           <p className="text-muted-foreground">{dictionary.home.empty}</p>
         )}
         {posts.map((post) => (
-          <PostCard key={post.id} post={post} locale={locale} />
+          <PostCard
+            key={post.id}
+            post={post}
+            locale={locale}
+            favorites={favorites}
+          />
         ))}
         <JsonLd data={websiteGraph(locale)} />
       </main>

@@ -1,13 +1,9 @@
 import { LocaleMenu } from "@/components/locale-menu";
-import { ThemeMenu } from "@/components/theme-menu";
-import { getRequestTheme } from "@/lib/request-theme";
 
-export async function PreferenceMenus() {
-  const theme = await getRequestTheme();
+export function PreferenceMenus() {
   return (
-    <div className="flex items-center gap-1">
+    <span className="hidden md:contents">
       <LocaleMenu />
-      <ThemeMenu initialTheme={theme} />
-    </div>
+    </span>
   );
 }

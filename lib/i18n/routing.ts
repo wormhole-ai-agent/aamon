@@ -12,6 +12,10 @@ type ProxyRequest = {
   acceptLanguage: string | null;
 };
 
+export function isApiPath(pathname: string): boolean {
+  return pathname === "/api" || pathname.startsWith("/api/");
+}
+
 export function isAdminPath(pathname: string): boolean {
   return pathname === "/admin" || pathname.startsWith("/admin/");
 }
@@ -39,6 +43,9 @@ export function decideProxy({
 }: ProxyRequest): ProxyDecision {
   if (isAdminPath(pathname)) {
     return { kind: "admin" };
+  }
+  if (isApiPath(pathname)) {
+    return { kind: "pass" };
   }
   const { segment, rest } = splitLocale(pathname);
   if (isLocale(segment)) {

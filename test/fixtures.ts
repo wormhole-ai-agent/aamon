@@ -9,6 +9,7 @@ export const test = base.extend<{ db: Db }>({
   db: async ({}, provide) => {
     await applyD1Migrations(env.DB, env.TEST_MIGRATIONS);
     await env.DB.exec("DELETE FROM posts");
+    await env.DB.exec("DELETE FROM user");
     await env.DB.exec("DELETE FROM categories");
     await provide(getDb());
   },
