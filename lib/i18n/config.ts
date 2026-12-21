@@ -59,7 +59,10 @@ export function negotiateLocale(acceptLanguage: string | null): Locale {
         .find((value) => value !== undefined);
       return {
         tag,
-        quality: quality === undefined ? 1 : Number(quality),
+        quality:
+          quality === undefined
+            ? 1
+            : Math.min(1, Math.max(0, Number(quality) || 0)),
         index,
       };
     })

@@ -53,8 +53,10 @@ export function DocumentShell({
       lang={LOCALE_META[locale].htmlLang}
       className={`${fontJetbrains.variable} ${fontNotoTc.variable}`}
     >
-      <body className="antialiased">
+      <head>
         <link rel="describedby" type="text/markdown" href="/llms.txt" />
+      </head>
+      <body className="antialiased">
         <I18nProvider locale={locale} messages={clientMessages(locale)}>
           {children}
         </I18nProvider>

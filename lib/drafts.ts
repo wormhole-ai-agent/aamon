@@ -34,7 +34,7 @@ export type CreateDraftResult =
   | {
       ok: false;
       status: 409 | 500;
-      error: "slug-taken" | "not-found" | "category-not-found";
+      error: "slug-taken" | "slug-locked" | "not-found" | "category-not-found";
     };
 
 export async function createDraft(
@@ -75,7 +75,12 @@ export type UpdateDraftResult =
   | {
       ok: false;
       status: 404 | 409;
-      error: "not-found" | "not-draft" | "slug-taken" | "category-not-found";
+      error:
+        | "not-found"
+        | "not-draft"
+        | "slug-taken"
+        | "slug-locked"
+        | "category-not-found";
     };
 
 export async function updateDraft(

@@ -60,7 +60,11 @@ export function createApi({ getUser, handleAuth }: ApiDeps) {
 
   app.on(["GET", "POST"], "/auth/*", (c) => handleAuth(c.req.raw));
 
+  app.onError((_error, c) => c.json({ error: "internal-error" }, 500));
+
   app.use("/favorites/*", async (c, next) => {
+    c.header("Cache-Control", "private, no-store");
+    c.header("Vary", "Cookie");
     const user = await getUser(c.req.raw);
     if (!user) {
       return c.json({ error: "Unauthorized" }, 401);

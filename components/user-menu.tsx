@@ -1,12 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import { BookmarkIcon, LogInIcon, LogOutIcon, UserIcon } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useDictionary, useLocale } from "@/components/i18n-provider";
 import { LOCALE_OPTIONS, useLocaleSwitch } from "@/components/locale-menu";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { ResponsiveSplit } from "@/components/responsive-split";
 import {
   Drawer,
   DrawerClose,
@@ -47,16 +50,34 @@ function useAccountLinks() {
   };
 }
 
+function ViewerAvatar({
+  viewer,
+}: {
+  viewer: NonNullable<UserMenuProps["viewer"]>;
+}) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <Avatar>
+      <AvatarFallback>{viewer.name.slice(0, 1).toUpperCase()}</AvatarFallback>
+      {viewer.image && !failed && (
+        <Image
+          src={viewer.image}
+          alt=""
+          fill
+          sizes="40px"
+          className="rounded-full object-cover"
+          onError={() => setFailed(true)}
+        />
+      )}
+    </Avatar>
+  );
+}
+
 function TriggerContent({ viewer }: UserMenuProps) {
   if (!viewer) {
     return <UserIcon className="size-6" />;
   }
-  return (
-    <Avatar>
-      {viewer.image && <AvatarImage src={viewer.image} alt="" />}
-      <AvatarFallback>{viewer.name.slice(0, 1).toUpperCase()}</AvatarFallback>
-    </Avatar>
-  );
+  return <ViewerAvatar viewer={viewer} />;
 }
 
 function DesktopUserMenu({ viewer }: UserMenuProps) {
@@ -191,13 +212,9 @@ export function UserMenu() {
   const { data } = authClient.useSession();
   const viewer = data?.user ?? null;
   return (
-    <>
-      <span className="hidden md:contents">
-        <DesktopUserMenu viewer={viewer} />
-      </span>
-      <span className="contents md:hidden">
-        <MobileUserMenu viewer={viewer} />
-      </span>
-    </>
+    <ResponsiveSplit
+      desktop={<DesktopUserMenu viewer={viewer} />}
+      mobile={<MobileUserMenu viewer={viewer} />}
+    />
   );
 }

@@ -15,6 +15,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import { ResponsiveSplit } from "@/components/responsive-split";
 import {
   Drawer,
   DrawerClose,
@@ -83,7 +84,7 @@ function DesktopDelete({ id, title, action, labels }: DeleteButtonProps) {
       <AlertDialogContent initialFocus={cancelRef}>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            {labels.title.replace("{title}", title)}
+            {labels.title.replace("{title}", () => title)}
           </AlertDialogTitle>
           <AlertDialogDescription>{labels.description}</AlertDialogDescription>
         </AlertDialogHeader>
@@ -108,7 +109,9 @@ function MobileDelete({ id, title, action, labels }: DeleteButtonProps) {
       </DrawerTrigger>
       <DrawerContent initialFocus={cancelRef}>
         <DrawerHeader>
-          <DrawerTitle>{labels.title.replace("{title}", title)}</DrawerTitle>
+          <DrawerTitle>
+            {labels.title.replace("{title}", () => title)}
+          </DrawerTitle>
           <DrawerDescription>{labels.description}</DrawerDescription>
         </DrawerHeader>
         <div className="h-4" />
@@ -130,13 +133,9 @@ function MobileDelete({ id, title, action, labels }: DeleteButtonProps) {
 
 export function DeleteButton(props: DeleteButtonProps) {
   return (
-    <>
-      <span className="hidden md:contents">
-        <DesktopDelete {...props} />
-      </span>
-      <span className="contents md:hidden">
-        <MobileDelete {...props} />
-      </span>
-    </>
+    <ResponsiveSplit
+      desktop={<DesktopDelete {...props} />}
+      mobile={<MobileDelete {...props} />}
+    />
   );
 }

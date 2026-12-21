@@ -10,6 +10,15 @@ const bannedMatchers = ["toBeDefined", "toBeTruthy", "toBeFalsy"].flatMap(
 
 export default defineConfig({
   extends: [cloudflare],
+  plugins: [
+    "eslint",
+    "typescript",
+    "unicorn",
+    "oxc",
+    "react",
+    "vitest",
+    "node",
+  ],
   env: cloudflare.env,
   ignorePatterns: [
     ...cloudflare.ignorePatterns,
@@ -36,7 +45,9 @@ export default defineConfig({
       },
     ],
     "aamon/no-comments": "error",
+    "node/no-process-env": "error",
     "aamon/no-img": "error",
+    "aamon/no-dangerous-html": "error",
     "shadcn/no-restyle": "error",
     "shadcn/no-raw-colors": "error",
     "shadcn/no-arbitrary-values": "error",
@@ -69,6 +80,10 @@ export default defineConfig({
           { checksVoidReturn: { attributes: false } },
         ],
       },
+    },
+    {
+      files: ["components/json-ld.tsx"],
+      rules: { "aamon/no-dangerous-html": "off" },
     },
     {
       files: ["lib/og-image.tsx"],

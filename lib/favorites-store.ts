@@ -2,9 +2,13 @@ import { useSyncExternalStore } from "react";
 import { apiClient } from "./api-client";
 import { authClient } from "./auth-client";
 
-type State = { userId: string | null; ids: ReadonlySet<number> };
+type State = {
+  userId: string | null;
+  ids: ReadonlySet<number>;
+  loaded: boolean;
+};
 
-const SIGNED_OUT: State = { userId: null, ids: new Set() };
+const SIGNED_OUT: State = { userId: null, ids: new Set(), loaded: true };
 
 let state = SIGNED_OUT;
 let stopSession: (() => void) | null = null;
@@ -17,14 +21,23 @@ function emit(next: State) {
   }
 }
 
-async function load(userId: string) {
-  const response = await apiClient.api.favorites.$get();
-  if (!response.ok) {
-    return;
+async function fetchFavoriteIds(): Promise<ReadonlySet<number>> {
+  try {
+    const response = await apiClient.api.favorites.$get();
+    if (!response.ok) {
+      return new Set();
+    }
+    const { postIds } = await response.json();
+    return new Set(postIds);
+  } catch {
+    return new Set();
   }
-  const { postIds } = await response.json();
+}
+
+async function load(userId: string) {
+  const ids = await fetchFavoriteIds();
   if (state.userId === userId) {
-    emit({ userId, ids: new Set(postIds) });
+    emit({ userId, ids, loaded: true });
   }
 }
 
@@ -33,7 +46,7 @@ function follow({ data }: { data?: { user: { id: string } } | null }) {
   if (userId === state.userId) {
     return;
   }
-  emit(userId ? { userId, ids: new Set() } : SIGNED_OUT);
+  emit(userId ? { userId, ids: new Set(), loaded: false } : SIGNED_OUT);
   if (userId) {
     void load(userId);
   }
@@ -63,7 +76,7 @@ function setFavorite(postId: number, saved: boolean) {
   } else {
     ids.delete(postId);
   }
-  emit({ userId: state.userId, ids });
+  emit({ userId: state.userId, ids, loaded: state.loaded });
 }
 
 export function useFavorites() {
@@ -74,6 +87,7 @@ export function useFavorites() {
   );
   return {
     signedIn: current.userId !== null,
+    ready: current.loaded,
     has: (postId: number) => current.ids.has(postId),
     set: setFavorite,
   };

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { detectImageFormat } from "./image-format";
 
 export const IMAGE_MODEL = "@cf/black-forest-labs/flux-2-klein-4b";
 
@@ -41,15 +42,26 @@ export function workersAiImageGenerator(ai: Ai): ImageGenerator {
   };
 }
 
+function decodeBase64(value: string): Uint8Array<ArrayBuffer> {
+  try {
+    return Uint8Array.from(atob(value), (char) => char.charCodeAt(0));
+  } catch {
+    throw new Error("invalid-image-data");
+  }
+}
+
 export async function generateImage(
   generate: ImageGenerator,
   prompt: string,
   kind: ImageKind,
 ): Promise<File> {
   const base64 = await generate({ prompt, ...IMAGE_KINDS[kind] });
-  const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
-  const isPng = bytes[0] === 0x89 && bytes[1] === 0x50;
-  return new File([bytes], `${kind}.${isPng ? "png" : "jpg"}`, {
-    type: isPng ? "image/png" : "image/jpeg",
+  const bytes = decodeBase64(base64);
+  const format = detectImageFormat(bytes);
+  if (format === null) {
+    throw new Error("invalid-image-data");
+  }
+  return new File([bytes], `${kind}.${format.extension}`, {
+    type: format.type,
   });
 }

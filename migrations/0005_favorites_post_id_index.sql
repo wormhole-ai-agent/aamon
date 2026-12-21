@@ -1,0 +1,1 @@
+CREATE INDEX `favorites_post_id_idx` ON `favorites` (`post_id`);

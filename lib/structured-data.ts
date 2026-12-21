@@ -6,7 +6,7 @@ import { postPath } from "./i18n/seo";
 import type { LocalizedPost } from "./posts";
 import { AUTHOR_NAME, SITE_NAME, SITE_URL, siteTitle } from "./site";
 
-const websiteId = `${SITE_URL}/#website`;
+const websiteId = (locale: Locale) => `${SITE_URL}/#website-${locale}`;
 const authorId = `${SITE_URL}/#author`;
 
 const author = {
@@ -22,7 +22,7 @@ export function websiteGraph(locale: Locale) {
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": websiteId,
+        "@id": websiteId(locale),
         name: SITE_NAME,
         alternateName: siteTitle(locale),
         url: `${SITE_URL}${localizedPath(locale)}`,
@@ -54,7 +54,7 @@ export function blogPostingGraph(post: LocalizedPost) {
         dateModified: post.updatedAt.toISOString(),
         author: { "@id": authorId },
         publisher: { "@id": authorId },
-        isPartOf: { "@id": websiteId },
+        isPartOf: { "@id": websiteId(post.contentLocale) },
       },
       author,
     ],

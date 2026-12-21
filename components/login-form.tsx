@@ -6,45 +6,63 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth-client";
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "redirecting" | "sent" | "error";
 
 export function LoginForm({ callbackURL }: { callbackURL: string }) {
   const { auth } = useDictionary();
   const locale = useLocale();
   const [status, setStatus] = useState<Status>("idle");
 
-  async function sendLink(formData: FormData) {
+  async function sendLink(event: React.SyntheticEvent<HTMLFormElement>) {
+    event.preventDefault();
     setStatus("sending");
-    const email = String(formData.get("email") ?? "");
-    const { error } = await authClient.signIn.magicLink({
-      email,
-      callbackURL,
-      metadata: { locale },
-    });
-    setStatus(error ? "error" : "sent");
+    const email = String(new FormData(event.currentTarget).get("email") ?? "");
+    try {
+      const { error } = await authClient.signIn.magicLink({
+        email,
+        callbackURL,
+        metadata: { locale },
+      });
+      setStatus(error ? "error" : "sent");
+    } catch {
+      setStatus("error");
+    }
   }
+
+  async function social(provider: "google" | "github") {
+    setStatus("redirecting");
+    try {
+      const { error } = await authClient.signIn.social({
+        provider,
+        callbackURL,
+      });
+      setStatus(error ? "error" : "redirecting");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  const busy = status === "sending" || status === "redirecting";
 
   return (
     <div className="flex flex-col gap-4">
       <Button
         variant="outline"
         size="lg"
-        onClick={() =>
-          authClient.signIn.social({ provider: "google", callbackURL })
-        }
+        disabled={busy}
+        onClick={() => social("google")}
       >
         {auth.google}
       </Button>
       <Button
         variant="outline"
         size="lg"
-        onClick={() =>
-          authClient.signIn.social({ provider: "github", callbackURL })
-        }
+        disabled={busy}
+        onClick={() => social("github")}
       >
         {auth.github}
       </Button>
-      <form action={sendLink} className="flex flex-col gap-2">
+      <form onSubmit={sendLink} className="flex flex-col gap-2">
         <Input
           name="email"
           type="email"
@@ -53,7 +71,7 @@ export function LoginForm({ callbackURL }: { callbackURL: string }) {
           placeholder={auth.email}
           aria-label={auth.email}
         />
-        <Button type="submit" size="lg" disabled={status === "sending"}>
+        <Button type="submit" size="lg" disabled={busy}>
           {status === "sending" ? auth.sending : auth.sendLink}
         </Button>
       </form>

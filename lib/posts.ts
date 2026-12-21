@@ -1,16 +1,13 @@
-import { and, desc, eq, ne, notInArray, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, notInArray, or, sql } from "drizzle-orm";
 import type { Db } from "../db";
-import { categories, postTranslations, posts } from "../db/schema";
+import { categories, favorites, postTranslations, posts } from "../db/schema";
 import type { PostRow } from "../db/schema";
-import { isUniqueViolation } from "./db-errors";
+import { isForeignKeyViolation, isUniqueViolation } from "./db-errors";
 import { LOCALES, SOURCE_LOCALE } from "./i18n/config";
 import type { Locale } from "./i18n/config";
 import type { PostInput, Translation, Translations } from "./post-input";
 
-export type PostMeta = Omit<
-  PostRow,
-  "legacyTitle" | "legacyExcerpt" | "legacyContent"
->;
+export type PostMeta = PostRow;
 
 export type PostCategory = { slug: string; name: string };
 
@@ -28,7 +25,10 @@ export type EditablePost = PostMeta & { translations: Translations };
 
 export type SaveResult =
   | { ok: true; post: PostMeta }
-  | { ok: false; reason: "slug-taken" | "not-found" | "category-not-found" };
+  | {
+      ok: false;
+      reason: "slug-taken" | "slug-locked" | "not-found" | "category-not-found";
+    };
 
 const metaColumns = {
   id: posts.id,
@@ -45,6 +45,7 @@ const summaryColumns = {
   ...metaColumns,
   categorySlug: categories.slug,
   categoryNames: categories.names,
+  localeList: sql<string>`(SELECT group_concat(${postTranslations.locale}) FROM ${postTranslations} WHERE ${postTranslations.postId} = ${posts.id})`,
   locale: postTranslations.locale,
   title: postTranslations.title,
   excerpt: postTranslations.excerpt,
@@ -58,13 +59,16 @@ type TranslationRow<T> = PostMeta & {
   locale: Locale;
   categorySlug: string | null;
   categoryNames: CategoryRef["names"] | null;
+  localeList: string;
 } & T;
 
-type RowKey = keyof PostMeta | "locale" | "categorySlug" | "categoryNames";
+type RowKey =
+  keyof PostMeta | "locale" | "categorySlug" | "categoryNames" | "localeList";
 
 type Grouped<T> = {
   meta: PostMeta;
   category: CategoryRef | null;
+  availableLocales: Array<Locale>;
   translations: Map<Locale, T>;
 };
 
@@ -85,6 +89,7 @@ function groupByPost<T>(
       locale,
       categorySlug,
       categoryNames,
+      localeList,
       ...translation
     } = row;
     const group = groups.get(id) ?? {
@@ -102,6 +107,9 @@ function groupByPost<T>(
         categorySlug && categoryNames
           ? { slug: categorySlug, names: categoryNames }
           : null,
+      availableLocales: LOCALES.filter((value) =>
+        localeList.split(",").includes(value),
+      ),
       translations: new Map(),
     };
     group.translations.set(locale, translation);
@@ -111,7 +119,7 @@ function groupByPost<T>(
 }
 
 function localize<T>(
-  { meta, category, translations }: Grouped<T>,
+  { meta, category, availableLocales, translations }: Grouped<T>,
   locale: Locale | null,
   categoryLocale: Locale,
 ):
@@ -133,7 +141,7 @@ function localize<T>(
       : null,
     contentLocale,
     isFallback: locale !== null && contentLocale !== locale,
-    availableLocales: LOCALES.filter((value) => translations.has(value)),
+    availableLocales,
   };
 }
 
@@ -159,23 +167,34 @@ async function categoryExists(db: Db, id: number | null): Promise<boolean> {
   return row !== undefined;
 }
 
-async function isSlugTaken(
-  db: Db,
-  slug: string,
-  exceptId?: number,
-): Promise<boolean> {
-  const sameSlug = eq(posts.slug, slug);
-  const taken = await db
-    .select({ id: posts.id })
-    .from(posts)
-    .where(
-      exceptId === undefined ? sameSlug : and(sameSlug, ne(posts.id, exceptId)),
-    )
-    .get();
-  return taken !== undefined;
+function inLocale(locale: Locale) {
+  return or(
+    eq(postTranslations.locale, locale),
+    eq(postTranslations.locale, posts.sourceLocale),
+  );
 }
 
-function publishedRows(db: Db, categorySlug?: string) {
+type PublishedFilter = {
+  categorySlug?: string;
+  locale?: Locale;
+  favoriteOf?: string;
+};
+
+function publishedRows(db: Db, filter: PublishedFilter = {}) {
+  const { categorySlug, locale, favoriteOf } = filter;
+  const visible = and(
+    eq(posts.status, "published"),
+    locale === undefined ? undefined : inLocale(locale),
+    favoriteOf === undefined
+      ? undefined
+      : inArray(
+          posts.id,
+          db
+            .select({ id: favorites.postId })
+            .from(favorites)
+            .where(eq(favorites.userId, favoriteOf)),
+        ),
+  );
   return db
     .select(summaryColumns)
     .from(posts)
@@ -183,8 +202,8 @@ function publishedRows(db: Db, categorySlug?: string) {
     .leftJoin(categories, eq(categories.id, posts.categoryId))
     .where(
       categorySlug === undefined
-        ? eq(posts.status, "published")
-        : and(eq(posts.status, "published"), eq(categories.slug, categorySlug)),
+        ? visible
+        : and(visible, eq(categories.slug, categorySlug)),
     )
     .orderBy(desc(posts.publishedAt), desc(posts.id))
     .all();
@@ -194,8 +213,12 @@ export async function listPublished(
   db: Db,
   locale: Locale,
   categorySlug?: string,
+  favoriteOf?: string,
 ): Promise<Array<PostSummary>> {
-  return localizeAll(await publishedRows(db, categorySlug), locale);
+  return localizeAll(
+    await publishedRows(db, { categorySlug, locale, favoriteOf }),
+    locale,
+  );
 }
 
 export async function listPublishedByLocale(
@@ -223,8 +246,12 @@ export async function listAll(
   return localizeAll(rows, null, categoryLocale);
 }
 
-function publishedSlug(slug: string) {
-  return and(eq(posts.slug, slug), eq(posts.status, "published"));
+function publishedSlug(slug: string, locale: Locale) {
+  return and(
+    eq(posts.slug, slug),
+    eq(posts.status, "published"),
+    inLocale(locale),
+  );
 }
 
 export async function getPublishedBySlug(
@@ -237,7 +264,7 @@ export async function getPublishedBySlug(
     .from(posts)
     .innerJoin(postTranslations, eq(postTranslations.postId, posts.id))
     .leftJoin(categories, eq(categories.id, posts.categoryId))
-    .where(publishedSlug(slug))
+    .where(publishedSlug(slug, locale))
     .all();
   return localizeAll(rows, locale)[0] ?? null;
 }
@@ -252,7 +279,7 @@ export async function getPublishedSummaryBySlug(
     .from(posts)
     .innerJoin(postTranslations, eq(postTranslations.postId, posts.id))
     .leftJoin(categories, eq(categories.id, posts.categoryId))
-    .where(publishedSlug(slug))
+    .where(publishedSlug(slug, locale))
     .all();
   return localizeAll(rows, locale)[0] ?? null;
 }
@@ -278,15 +305,6 @@ export async function getById(
   };
 }
 
-function legacyColumns(input: PostInput) {
-  const source = input.translations[input.sourceLocale];
-  return {
-    legacyTitle: source?.title ?? "",
-    legacyExcerpt: source?.excerpt ?? "",
-    legacyContent: source?.content ?? "",
-  };
-}
-
 function translationEntries(input: PostInput) {
   return LOCALES.flatMap((locale) => {
     const translation = input.translations[locale];
@@ -298,9 +316,6 @@ export async function createPost(
   db: Db,
   input: PostInput,
 ): Promise<SaveResult> {
-  if (await isSlugTaken(db, input.slug)) {
-    return { ok: false, reason: "slug-taken" };
-  }
   if (!(await categoryExists(db, input.categoryId))) {
     return { ok: false, reason: "category-not-found" };
   }
@@ -315,7 +330,6 @@ export async function createPost(
           sourceLocale: input.sourceLocale,
           categoryId: input.categoryId,
           status: input.status,
-          ...legacyColumns(input),
           publishedAt: input.status === "published" ? now : null,
           createdAt: now,
           updatedAt: now,
@@ -341,27 +355,26 @@ export async function updatePost(
   id: number,
   input: PostInput,
 ): Promise<SaveResult> {
-  const [current, slugTaken, hasCategory] = await Promise.all([
+  const [current, hasCategory] = await Promise.all([
     db
-      .select({ publishedAt: posts.publishedAt })
+      .select({ slug: posts.slug, publishedAt: posts.publishedAt })
       .from(posts)
       .where(eq(posts.id, id))
       .get(),
-    isSlugTaken(db, input.slug, id),
     categoryExists(db, input.categoryId),
   ]);
   if (!current) {
     return { ok: false, reason: "not-found" };
   }
-  if (slugTaken) {
-    return { ok: false, reason: "slug-taken" };
+  if (current.publishedAt !== null && input.slug !== current.slug) {
+    return { ok: false, reason: "slug-locked" };
   }
   if (!hasCategory) {
     return { ok: false, reason: "category-not-found" };
   }
   const now = new Date();
   const publishedAt =
-    input.status === "published" ? (current.publishedAt ?? now) : null;
+    current.publishedAt ?? (input.status === "published" ? now : null);
   const entries = translationEntries(input);
   try {
     const [[post]] = await db.batch([
@@ -372,7 +385,6 @@ export async function updatePost(
           sourceLocale: input.sourceLocale,
           categoryId: input.categoryId,
           status: input.status,
-          ...legacyColumns(input),
           publishedAt,
           updatedAt: now,
         })
@@ -406,6 +418,9 @@ export async function updatePost(
   } catch (error) {
     if (isUniqueViolation(error)) {
       return { ok: false, reason: "slug-taken" };
+    }
+    if (isForeignKeyViolation(error)) {
+      return { ok: false, reason: "not-found" };
     }
     throw error;
   }

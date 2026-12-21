@@ -31,8 +31,7 @@ D1 id 寫在 `cloudflare.config.ts`。本機開發略過 Access 驗證；AI 翻�
 
 ```text
 aamon/
-├── .agents/               # skills 來源
-├── .claude/               # hooks、rules、skills
+├── .claude/               # hooks、skills
 ├── .github/               # CI
 ├── app/
 ├── article/               # 文章草稿
@@ -73,18 +72,12 @@ aamon/
 | ------------------- | -------------------------------- |
 | `npm run dev`       | 本機開發                         |
 | `npm run build`     | 建置 Worker 輸出                 |
-| `npm run start`     | 預覽建置結果                     |
 | `npm run lint`      | 產生 cf 型別並跑 oxlint          |
 | `npm run format`    | 檢查 prettier 格式               |
 | `npm run typecheck` | 產生 cf 型別並跑 `tsc --noEmit`  |
 | `npm run test`      | 跑 vitest（不進 watch）          |
+| `npm run start`     | 預覽建置結果                     |
 | `npm run deploy`    | 部署 Worker（CI 於 main 自動跑） |
-
-## 📏 規則
-
-| 名稱    | 用途                             |
-| ------- | -------------------------------- |
-| `db.md` | 改 schema 後產生並提交 migration |
 
 ## 🧩 Skills
 
@@ -100,10 +93,11 @@ aamon/
 
 ## 🪝 Hooks
 
-| 腳本                         | 事件        | 用途                                          |
-| ---------------------------- | ----------- | --------------------------------------------- |
-| `.claude/hooks/post-edit.sh` | PostToolUse | 對變更檔跑 prettier、oxlint 與 vitest related |
-| `.claude/hooks/stop.sh`      | Stop        | 結束前跑型別檢查與受影響測試                  |
+| 腳本                         | 事件        | 用途                                               |
+| ---------------------------- | ----------- | -------------------------------------------------- |
+| `.claude/hooks/post-edit.sh` | PostToolUse | 對變更檔跑 prettier、oxlint 與 vitest related      |
+| `.claude/hooks/stop.sh`      | Stop        | 結束前跑型別檢查、受影響測試與 migrations 漂移檢查 |
+| `.claude/hooks/pre-bash.sh`  | PreToolUse  | 擋下 wrangler 指令，Cloudflare 一律用 cf           |
 
 ## 🔌 Plugins
 

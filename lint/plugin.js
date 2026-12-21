@@ -21,6 +21,23 @@ export default {
         };
       },
     },
+    "no-dangerous-html": {
+      create(context) {
+        return {
+          JSXAttribute(node) {
+            if (
+              node.name.type === "JSXIdentifier" &&
+              node.name.name === "dangerouslySetInnerHTML"
+            ) {
+              context.report({
+                node,
+                message: "禁用 dangerouslySetInnerHTML：改以 React 元素輸出。",
+              });
+            }
+          },
+        };
+      },
+    },
     "no-img": {
       create(context) {
         return {

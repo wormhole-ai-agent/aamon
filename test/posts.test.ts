@@ -99,16 +99,9 @@ test("更新會新增、修改並移除翻譯，舊欄位同步原文", async ({
   const updated = await getById(db, id);
   expect(updated?.translations).toEqual({ en });
   expect(updated?.sourceLocale).toBe("en");
-
-  const legacy = await env.DB.prepare(
-    "SELECT title, content FROM posts WHERE id = ?",
-  )
-    .bind(id)
-    .first();
-  expect(legacy).toEqual({ title: "Title", content: "Body" });
 });
 
-test("發佈時間：首次發佈設定、重新儲存保留、改回草稿清除", async ({ db }) => {
+test("發佈時間：首次發佈設定、重新儲存與改回草稿都保留", async ({ db }) => {
   const created = await createPost(db, input({ slug: "a" }));
   expect(created).toMatchObject({ ok: true, post: { publishedAt: null } });
   if (!created.ok) {
@@ -133,7 +126,30 @@ test("發佈時間：首次發佈設定、重新儲存保留、改回草稿清�
   );
 
   const back = await updatePost(db, id, input({ slug: "a" }));
-  expect(back).toMatchObject({ ok: true, post: { publishedAt: null } });
+  expect(back.ok && back.post.publishedAt).toEqual(
+    published.ok && published.post.publishedAt,
+  );
+  expect(back).toMatchObject({ ok: true, post: { status: "draft" } });
+});
+
+test("曾發佈的文章不可修改 slug，草稿可以", async ({ db }) => {
+  const draft = await createPost(db, input({ slug: "d" }));
+  if (!draft.ok) {
+    throw new Error("create failed");
+  }
+  expect(
+    await updatePost(db, draft.post.id, input({ slug: "d2" })),
+  ).toMatchObject({ ok: true, post: { slug: "d2" } });
+
+  await updatePost(
+    db,
+    draft.post.id,
+    input({ slug: "d2", status: "published" }),
+  );
+  expect(await updatePost(db, draft.post.id, input({ slug: "d3" }))).toEqual({
+    ok: false,
+    reason: "slug-locked",
+  });
 });
 
 test("slug 重複回傳 slug-taken，自己更新自己不算重複", async ({ db }) => {

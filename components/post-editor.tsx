@@ -97,6 +97,7 @@ export function PostEditor({
             id="slug"
             name="slug"
             defaultValue={state?.values.slug ?? post?.slug}
+            readOnly={Boolean(post?.publishedAt)}
             placeholder="my-post"
             aria-invalid={state?.field === "slug"}
           />
@@ -154,7 +155,7 @@ export function PostEditor({
               }
             }}
           >
-            <SelectTrigger>
+            <SelectTrigger aria-label={editor.sourceLocale}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent align="end" alignItemWithTrigger={false}>

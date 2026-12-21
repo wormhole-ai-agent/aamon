@@ -60,12 +60,11 @@ export default async function CategoryPage({ params }: Props) {
     params,
   ]);
   const dictionary = getDictionary(locale);
-  const category = await getCategory(slug);
-  if (!category) {
-    notFound();
-  }
-  const posts = await listPublished(getDb(), locale, slug);
-  if (posts.length === 0) {
+  const [category, posts] = await Promise.all([
+    getCategory(slug),
+    listPublished(getDb(), locale, slug),
+  ]);
+  if (!category || posts.length === 0) {
     notFound();
   }
 

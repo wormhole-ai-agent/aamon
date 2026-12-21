@@ -2,6 +2,7 @@
 
 import { CheckIcon, ChevronDownIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ResponsiveSplit } from "@/components/responsive-split";
 import {
   Drawer,
   DrawerClose,
@@ -141,13 +142,9 @@ export function ResponsiveMenu<T extends string>(
   props: ResponsiveMenuProps<T>,
 ) {
   return (
-    <>
-      <span className="hidden md:contents">
-        <DesktopMenu {...props} />
-      </span>
-      <span className="contents md:hidden">
-        <MobileMenu {...props} />
-      </span>
-    </>
+    <ResponsiveSplit
+      desktop={<DesktopMenu {...props} />}
+      mobile={<MobileMenu {...props} />}
+    />
   );
 }

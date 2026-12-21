@@ -6,10 +6,11 @@ import {
   documentMetadata,
   documentViewport,
 } from "@/components/document-shell";
-import { PreferenceMenus } from "@/components/preference-menus";
+import { LocaleMenu } from "@/components/locale-menu";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getRequestLocale } from "@/lib/i18n/request";
 import { localizedPath } from "@/lib/i18n/routing";
+import { requireAdmin } from "@/lib/require-admin";
 
 export const viewport = documentViewport;
 
@@ -27,12 +28,16 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
+  await requireAdmin();
   const locale = await getRequestLocale();
   const { admin } = getDictionary(locale);
   return (
     <DocumentShell locale={locale}>
       <div className="mx-auto flex max-w-4xl flex-col gap-6 px-6 py-8">
-        <nav className="flex items-center gap-4 border-b pb-4">
+        <nav
+          aria-label={admin.title}
+          className="flex items-center gap-4 border-b pb-4"
+        >
           <Link
             href="/admin"
             className="inline-flex min-h-6 items-center font-semibold pointer-coarse:min-h-11"
@@ -52,11 +57,11 @@ export default async function AdminLayout({
             {admin.viewSite}
           </Link>
           <div className="ml-auto">
-            <PreferenceMenus />
+            <LocaleMenu />
           </div>
         </nav>
         <AdminMessagesProvider messages={{ admin }}>
-          {children}
+          <main className="contents">{children}</main>
         </AdminMessagesProvider>
       </div>
     </DocumentShell>

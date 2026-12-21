@@ -5,6 +5,7 @@ import type { Translation } from "./post-input";
 export const TRANSLATION_MODEL = "@cf/qwen/qwen3.8-27b";
 
 export const MAX_CHUNK_LENGTH = 4000;
+export const MAX_CONCURRENCY = 4;
 
 export type TextGenerator = (request: {
   system: string;
@@ -13,7 +14,15 @@ export type TextGenerator = (request: {
 
 type Block = { text: string; translate: boolean };
 
-const FENCE = /^(```|~~~)/;
+const FENCE_OPEN = /^(`{3,}|~{3,})/;
+
+function closesFence(line: string, opener: string): boolean {
+  const marker = line.trim();
+  return (
+    marker.length >= opener.length &&
+    marker === (opener[0] ?? "").repeat(marker.length)
+  );
+}
 
 const LANGUAGE_NAMES: Record<Locale, string> = {
   "zh-TW": "Traditional Chinese (Taiwan)",
@@ -34,6 +43,7 @@ export function splitMarkdown(markdown: string): Array<Block> {
   const blocks: Array<Block> = [];
   let paragraph: Array<string> = [];
   let fence: Array<string> | null = null;
+  let opener = "";
   const flush = () => {
     if (paragraph.length > 0) {
       blocks.push({ text: paragraph.join("\n"), translate: true });
@@ -43,12 +53,13 @@ export function splitMarkdown(markdown: string): Array<Block> {
   for (const line of markdown.split("\n")) {
     if (fence) {
       fence.push(line);
-      if (FENCE.test(line.trim())) {
+      if (closesFence(line, opener)) {
         blocks.push({ text: fence.join("\n"), translate: false });
         fence = null;
       }
-    } else if (FENCE.test(line.trim())) {
+    } else if (FENCE_OPEN.test(line.trim())) {
       flush();
+      opener = FENCE_OPEN.exec(line.trim())?.[1] ?? "";
       fence = [line];
     } else if (line.trim() === "") {
       flush();
@@ -63,12 +74,52 @@ export function splitMarkdown(markdown: string): Array<Block> {
   return blocks;
 }
 
+function splitOversize(block: Block, maxLength: number): Array<Block> {
+  if (!block.translate || block.text.length <= maxLength) {
+    return [block];
+  }
+  const parts: Array<string> = [];
+  let current = "";
+  for (const line of block.text.split("\n")) {
+    if (current !== "" && current.length + line.length + 1 > maxLength) {
+      parts.push(current);
+      current = line;
+    } else {
+      current = current === "" ? line : `${current}\n${line}`;
+    }
+  }
+  parts.push(current);
+  return parts.map((text) => ({ text, translate: true }));
+}
+
+async function mapLimit<T, R>(
+  items: ReadonlyArray<T>,
+  limit: number,
+  run: (item: T) => Promise<R>,
+): Promise<Array<R>> {
+  const results = new Array<R>(items.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const index = next;
+      next += 1;
+      results[index] = await run(items[index]);
+    }
+  };
+  await Promise.all(
+    Array.from({ length: Math.min(limit, items.length) }, worker),
+  );
+  return results;
+}
+
 export function chunkBlocks(
   blocks: Array<Block>,
   maxLength = MAX_CHUNK_LENGTH,
 ): Array<Block> {
   const chunks: Array<Block> = [];
-  for (const block of blocks) {
+  for (const block of blocks.flatMap((item) =>
+    splitOversize(item, maxLength),
+  )) {
     const last = chunks.at(-1);
     if (
       last?.translate &&
@@ -133,15 +184,21 @@ export async function translatePost(
     return output;
   };
   const chunks = chunkBlocks(splitMarkdown(source.content));
-  const [title, excerpt, ...contentChunks] = await Promise.all([
-    translateText(source.title, "text"),
-    translateText(source.excerpt, "text"),
-    ...chunks.map((chunk) =>
-      chunk.translate
-        ? translateText(chunk.text, "markdown")
-        : Promise.resolve(chunk.text),
+  const jobs: Array<() => Promise<string>> = [
+    () => translateText(source.title, "text"),
+    () => translateText(source.excerpt, "text"),
+    ...chunks.map(
+      (chunk) => () =>
+        chunk.translate
+          ? translateText(chunk.text, "markdown")
+          : Promise.resolve(chunk.text),
     ),
-  ]);
+  ];
+  const [title, excerpt, ...contentChunks] = await mapLimit(
+    jobs,
+    MAX_CONCURRENCY,
+    (job) => job(),
+  );
   return {
     title: title ?? "",
     excerpt: excerpt ?? "",

@@ -2,7 +2,7 @@ import { applyD1Migrations } from "cloudflare:test";
 import { env } from "cloudflare:workers";
 import { expect, test } from "vitest";
 
-test("0001 將既有文章複製為 zh-TW 翻譯並保留舊欄位", async () => {
+test("0001 將既有文章複製為 zh-TW 翻譯，0004 移除 posts 舊欄位", async () => {
   const [init, ...rest] = env.TEST_MIGRATIONS;
   if (!init) {
     throw new Error("missing migrations");
@@ -30,9 +30,14 @@ test("0001 將既有文章複製為 zh-TW 翻譯並保留舊欄位", async () =>
       },
     ],
   });
-  expect(
-    await env.DB.prepare("SELECT title, source_locale FROM posts").first(),
-  ).toEqual({ title: "舊標題", source_locale: "zh-TW" });
+  const columns = await env.DB.prepare("PRAGMA table_info(posts)").all<{
+    name: string;
+  }>();
+  const names = columns.results.map((column) => column.name);
+  expect(names).toContain("source_locale");
+  expect(names).not.toContain("title");
+  expect(names).not.toContain("excerpt");
+  expect(names).not.toContain("content");
 });
 
 test("0002 保留既有文章為未分類並 seed cybersecurity 分類", async () => {

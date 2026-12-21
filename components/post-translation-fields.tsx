@@ -2,6 +2,7 @@
 
 import { useAdminDictionary } from "@/components/admin-dictionary";
 import { useRef, useState, useTransition } from "react";
+import type { ReactNode } from "react";
 import { previewMarkdown } from "@/app/admin/actions";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -45,7 +46,7 @@ export function PostTranslationFields({
   actions,
 }: PostTranslationFieldsProps) {
   const { editor, errors } = useAdminDictionary().admin;
-  const [previewHtml, setPreviewHtml] = useState("");
+  const [preview, setPreview] = useState<ReactNode>(null);
   const [uploadError, setUploadError] = useState<ErrorCode | null>(null);
   const [busy, startTransition] = useTransition();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -53,9 +54,13 @@ export function PostTranslationFields({
 
   function onTabChange(tab: string | number | null) {
     if (tab === "preview") {
-      startTransition(async () =>
-        setPreviewHtml(await previewMarkdown(value.content)),
-      );
+      startTransition(async () => {
+        try {
+          setPreview(await previewMarkdown(value.content));
+        } catch {
+          setPreview(null);
+        }
+      });
     }
   }
 
@@ -67,7 +72,9 @@ export function PostTranslationFields({
     }
     const at = textareaRef.current?.selectionStart ?? value.content.length;
     startTransition(async () => {
-      const result = await uploadImage(file);
+      const result = await uploadImage(file).catch(
+        () => ({ error: "upload-retry" }) as const,
+      );
       input.value = "";
       if ("error" in result) {
         setUploadError(result.error);
@@ -149,10 +156,7 @@ export function PostTranslationFields({
               {editor.loading}
             </p>
           )}
-          <article
-            className="prose max-w-none rounded-lg border p-4 break-words"
-            dangerouslySetInnerHTML={{ __html: previewHtml }}
-          />
+          {preview}
         </TabsContent>
       </Tabs>
 

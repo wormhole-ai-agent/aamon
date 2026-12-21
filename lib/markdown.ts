@@ -1,60 +1,73 @@
+import type { Element, Root, RootContent } from "hast";
 import rehypeSanitize from "rehype-sanitize";
-import rehypeStringify from "rehype-stringify";
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 
-type HastNode = {
-  type: string;
-  tagName?: string;
-  properties?: { loading?: string; decoding?: string };
-  children?: Array<HastNode>;
-};
+function isImage(node: RootContent): boolean {
+  return node.type === "element" && node.tagName === "img";
+}
 
-function rehypeLazyImages() {
-  return (tree: HastNode) => {
-    let seen = 0;
-    const walk = (node: HastNode) => {
-      if (node.type === "element" && node.tagName === "img") {
-        seen += 1;
-        if (seen > 1) {
-          node.properties = {
-            ...node.properties,
-            loading: "lazy",
-            decoding: "async",
-          };
-        }
+function isBlank(node: RootContent): boolean {
+  return node.type === "text" && node.value.trim() === "";
+}
+
+function pruneImages(parent: Root | Element, prefix: string): void {
+  for (let index = parent.children.length - 1; index >= 0; index -= 1) {
+    const node = parent.children[index];
+    if (node?.type !== "element") {
+      continue;
+    }
+    if (node.tagName === "img") {
+      const { src } = node.properties;
+      if (typeof src !== "string" || !src.startsWith(prefix)) {
+        parent.children.splice(index, 1);
       }
-      node.children?.forEach(walk);
-    };
-    walk(tree);
+      continue;
+    }
+    const hadImage = node.children.some(isImage);
+    pruneImages(node, prefix);
+    if (hadImage && node.tagName === "p" && node.children.every(isBlank)) {
+      parent.children.splice(index, 1);
+    }
+  }
+}
+
+function findFirstImage(children: Array<RootContent>): Element | null {
+  for (const node of children) {
+    if (node.type === "element") {
+      if (node.tagName === "img") {
+        return node;
+      }
+      const nested = findFirstImage(node.children);
+      if (nested) {
+        return nested;
+      }
+    }
+  }
+  return null;
+}
+
+function rehypeRestrictImages({ mediaBaseUrl }: { mediaBaseUrl: string }) {
+  return (tree: Root) => {
+    pruneImages(tree, `${mediaBaseUrl}/`);
+    const first = findFirstImage(tree.children);
+    if (first) {
+      first.properties = { ...first.properties, dataFirst: "true" };
+    }
   };
 }
 
-const processor = unified()
-  .use(remarkParse)
-  .use(remarkGfm)
-  .use(remarkRehype)
-  .use(rehypeSanitize)
-  .use(rehypeLazyImages)
-  .use(rehypeStringify);
-
-const CACHE_LIMIT = 50;
-const cache = new Map<string, string>();
-
-export async function renderMarkdown(source: string): Promise<string> {
-  const hit = cache.get(source);
-  if (hit !== undefined) {
-    cache.delete(source);
-    cache.set(source, hit);
-    return hit;
-  }
-  const html = String(await processor.process(source));
-  cache.set(source, html);
-  const oldest = cache.keys().next();
-  if (cache.size > CACHE_LIMIT && !oldest.done) {
-    cache.delete(oldest.value);
-  }
-  return html;
+export async function markdownToHast(
+  source: string,
+  mediaBaseUrl: string,
+): Promise<Root> {
+  const processor = unified()
+    .use(remarkParse)
+    .use(remarkGfm)
+    .use(remarkRehype)
+    .use(rehypeSanitize)
+    .use(rehypeRestrictImages, { mediaBaseUrl });
+  return processor.run(processor.parse(source));
 }

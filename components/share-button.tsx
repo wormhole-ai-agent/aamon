@@ -3,6 +3,7 @@
 import { Share2Icon } from "lucide-react";
 import { useDictionary } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
+import { ResponsiveSplit } from "@/components/responsive-split";
 import {
   Drawer,
   DrawerClose,
@@ -42,7 +43,7 @@ function shareTargets(url: string, title: string) {
 function useShareActions({ url, title }: ShareButtonProps) {
   return {
     targets: shareTargets(url, title),
-    copyLink: () => navigator.clipboard.writeText(url),
+    copyLink: () => navigator.clipboard.writeText(url).catch(() => undefined),
     nativeShare: async () => {
       if (typeof navigator.share === "function") {
         await navigator.share({ url, title }).catch(() => undefined);
@@ -132,13 +133,9 @@ function MobileShare(props: ShareButtonProps) {
 
 export function ShareButton(props: ShareButtonProps) {
   return (
-    <>
-      <span className="hidden md:contents">
-        <DesktopShare {...props} />
-      </span>
-      <span className="contents md:hidden">
-        <MobileShare {...props} />
-      </span>
-    </>
+    <ResponsiveSplit
+      desktop={<DesktopShare {...props} />}
+      mobile={<MobileShare {...props} />}
+    />
   );
 }

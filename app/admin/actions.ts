@@ -2,6 +2,8 @@
 
 import { env } from "cloudflare:workers";
 import { revalidatePath } from "next/cache";
+import { createElement } from "react";
+import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { getDb } from "@/db";
 import {
@@ -11,10 +13,10 @@ import {
 } from "@/lib/categories";
 import { parseCategoryForm } from "@/lib/category-input";
 import type { CategoryFormError } from "@/lib/category-input";
-import { renderMarkdown } from "@/lib/markdown";
+import { MarkdownContent } from "@/components/markdown-content";
 import { toXArticle } from "@/lib/x-article";
 import type { XArticle } from "@/lib/x-article";
-import { isLocale } from "@/lib/i18n/config";
+import { isLocale, LOCALES } from "@/lib/i18n/config";
 import type { Locale } from "@/lib/i18n/config";
 import type { ErrorCode } from "@/lib/i18n/dictionaries";
 import { parseId, parsePostForm, translationSchema } from "@/lib/post-input";
@@ -76,9 +78,11 @@ export async function savePost(
 }
 
 function saveFailure(
-  reason: "slug-taken" | "not-found" | "category-not-found",
+  reason: "slug-taken" | "slug-locked" | "not-found" | "category-not-found",
 ): PostFormError {
   switch (reason) {
+    case "slug-locked":
+      return { error: "slug-locked", field: "slug" };
     case "slug-taken":
       return { error: "slug-taken", field: "slug" };
     case "category-not-found":
@@ -98,9 +102,12 @@ export async function removePost(formData: FormData) {
   redirect("/admin");
 }
 
-export async function previewMarkdown(source: string): Promise<string> {
+export async function previewMarkdown(source: string): Promise<ReactNode> {
   await requireAdmin();
-  return renderMarkdown(source);
+  return createElement(MarkdownContent, {
+    source,
+    className: "prose max-w-none rounded-lg border p-4 break-words",
+  });
 }
 
 export async function exportXArticle(source: string): Promise<XArticle> {
@@ -141,8 +148,27 @@ export async function translateDraft(
   }
 }
 
+type CategoryValues = {
+  slug: string;
+  names: Partial<Record<Locale, string>>;
+  sortOrder: string;
+};
+
 export type SaveCategoryState =
-  (CategoryFormError & { values: { slug: string } }) | null;
+  (CategoryFormError & { values: CategoryValues }) | null;
+
+function submittedCategoryValues(formData: FormData): CategoryValues {
+  return {
+    slug: String(formData.get("slug") ?? ""),
+    names: Object.fromEntries(
+      LOCALES.map((locale) => [
+        locale,
+        String(formData.get(`name.${locale}`) ?? ""),
+      ]),
+    ),
+    sortOrder: String(formData.get("sortOrder") ?? ""),
+  };
+}
 
 export async function saveCategory(
   _prev: SaveCategoryState,
@@ -151,7 +177,7 @@ export async function saveCategory(
   await requireAdmin();
   const rawId = formData.get("id");
   const id = parseId(rawId);
-  const values = { slug: String(formData.get("slug") ?? "") };
+  const values = submittedCategoryValues(formData);
   const parsed = parseCategoryForm(formData);
   if (!parsed.ok) {
     return { error: parsed.error, field: parsed.field, values };

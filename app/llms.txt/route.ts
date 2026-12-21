@@ -14,6 +14,14 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
 
+function inlineText(value: string): string {
+  return value.replaceAll(/\s+/g, " ").trim();
+}
+
+function linkText(value: string): string {
+  return inlineText(value).replaceAll(/[[\]()]/g, (char) => `\\${char}`);
+}
+
 export async function GET() {
   const [postsByLocale, categories] = await Promise.all([
     listPublishedByLocale(getDb()),
@@ -21,15 +29,16 @@ export async function GET() {
   ]);
   const categoryLines = categories.map((category) => {
     const url = `${SITE_URL}${localizedPath(FALLBACK_LOCALE, categoryPath(category.slug))}`;
-    return `- [${categoryName(category, FALLBACK_LOCALE)}](${url})`;
+    return `- [${linkText(categoryName(category, FALLBACK_LOCALE))}](${url})`;
   });
   const sections = LOCALES.map((locale) => {
     const lines = postsByLocale[locale]
       .filter((post) => !post.isFallback)
       .map((post) => {
         const url = `${SITE_URL}${localizedPath(locale, postPath(post.slug))}`;
-        const link = `- [${post.title}](${url})`;
-        return post.excerpt ? `${link}: ${post.excerpt}` : link;
+        const link = `- [${linkText(post.title)}](${url})`;
+        const excerpt = inlineText(post.excerpt);
+        return excerpt ? `${link}: ${excerpt}` : link;
       });
     return lines.length > 0
       ? [`## ${LOCALE_META[locale].label}`, "", ...lines, ""]

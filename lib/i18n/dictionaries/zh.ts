@@ -149,6 +149,7 @@ export const zh = {
       invalid: "输入有误",
       "not-found": "找不到文章",
       "slug-taken": "此网址已被使用",
+      "slug-locked": "已发布文章的网址不可修改",
       "category-invalid": "分类不存在",
       "category-names-required": "请填写三种语言的名称",
       "no-file": "请选择文件",
