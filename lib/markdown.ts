@@ -5,11 +5,39 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 
+type HastNode = {
+  type: string;
+  tagName?: string;
+  properties?: { loading?: string; decoding?: string };
+  children?: Array<HastNode>;
+};
+
+function rehypeLazyImages() {
+  return (tree: HastNode) => {
+    let seen = 0;
+    const walk = (node: HastNode) => {
+      if (node.type === "element" && node.tagName === "img") {
+        seen += 1;
+        if (seen > 1) {
+          node.properties = {
+            ...node.properties,
+            loading: "lazy",
+            decoding: "async",
+          };
+        }
+      }
+      node.children?.forEach(walk);
+    };
+    walk(tree);
+  };
+}
+
 const processor = unified()
   .use(remarkParse)
   .use(remarkGfm)
   .use(remarkRehype)
   .use(rehypeSanitize)
+  .use(rehypeLazyImages)
   .use(rehypeStringify);
 
 const CACHE_LIMIT = 50;

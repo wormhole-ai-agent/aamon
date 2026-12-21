@@ -1,7 +1,9 @@
+import { createWorkersCacheConfig } from "@vinext/cloudflare/cache/config";
 import { bindings, defineConfig, defineWorker } from "cf/config";
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(async ({ mode }) => {
   const isTest = mode === "test";
+  const cache = isTest ? null : await createWorkersCacheConfig();
 
   return {
     accountId: "24522e2a40fde8551cc3b57e2aa8b30d",
@@ -10,13 +12,17 @@ export default defineConfig(({ mode }) => {
       entrypoint: isTest ? "./test/worker.ts" : "vinext/server/fetch-handler",
       compatibilityDate: "2026-12-15",
       compatibilityFlags: ["nodejs_compat"],
+      observability: { enabled: true },
+      ...cache,
       assets: {
         htmlHandling: "none",
         notFoundHandling: "none",
         runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*"],
       },
       domains: ["www.aamon.cc"],
+      exports: { ...cache?.exports },
       env: {
+        ...cache?.env,
         ACCESS_TEAM_DOMAIN: bindings.text("wormhole777.cloudflareaccess.com"),
         ACCESS_AUD: bindings.text(
           "e429d72b1fb7d6505ea04e4a50bfa7119f7a488aaede92fc89c7a9f98ff394f2",
@@ -44,6 +50,7 @@ export default defineConfig(({ mode }) => {
           name: "aamon-db",
         }),
         MEDIA: bindings.r2({ name: "aamon-media" }),
+        ...(isTest ? null : { VINEXT_KV_CACHE: bindings.kv() }),
       },
     }),
   };

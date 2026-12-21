@@ -1,28 +1,28 @@
 ---
 name: Aamon
 colors:
-  background: "#000000"
-  on-background: "#5cb83c"
-  surface: "#000000"
-  surface-container-lowest: "#000000"
-  surface-container-low: "#050505"
-  surface-container: "#050505"
-  surface-container-high: "#081804"
-  surface-variant: "#081804"
-  on-surface: "#5cb83c"
-  on-surface-variant: "#51933b"
-  outline: "#1b3712"
-  outline-variant: "#1b3712"
-  primary: "#5cb83c"
+  background: "#080b08"
+  on-background: "#cae8c3"
+  surface: "#080b08"
+  surface-container-lowest: "#080b08"
+  surface-container-low: "#0f130e"
+  surface-container: "#0f130e"
+  surface-container-high: "#101f0d"
+  surface-variant: "#101f0d"
+  on-surface: "#cae8c3"
+  on-surface-variant: "#93c089"
+  outline: "#284621"
+  outline-variant: "#284621"
+  primary: "#6fdb55"
   on-primary: "#000000"
-  secondary: "#1b3712"
-  on-secondary: "#5cb83c"
-  accent: "#5cb83c"
+  secondary: "#284621"
+  on-secondary: "#cae8c3"
+  accent: "#6fdb55"
   on-accent: "#000000"
-  focus-ring: "#5cb83c"
+  focus-ring: "#6fdb55"
   error: "#ff0000"
   on-error: "#ffffff"
-  inverse-surface: "#5cb83c"
+  inverse-surface: "#6fdb55"
   inverse-on-surface: "#000000"
 typography:
   display-lg:
@@ -99,36 +99,37 @@ spacing:
 
 ## 1. Visual Theme & Atmosphere
 
-Aamon 是黑底磷光綠的終端機風個人筆記本：純黑畫布、單一綠色色相、等寬字體、零圓角，單欄 672px 窄版面。全介面僅一個色相（OKLCH hue 138.74 的綠），以明度與彩度拉出階層——最亮綠為文字與主要操作，深綠為邊框與次要表面，近黑綠為 hover 底色。唯一例外是破壞性操作的警示紅，讓「刪除」在綠色世界裡無法被忽略。
+Aamon 是近黑底磷光綠的終端機風個人筆記本：近黑綠畫布、單一綠色色相、等寬字體、零圓角，單欄 672px 窄版面。全介面僅一個色相（OKLCH hue 140 的綠），以明度與彩度拉出階層——內文為低彩度淡綠白（長文閱讀不刺眼），標題、連結與主要操作為高彩度亮綠，深綠為邊框與次要表面，暗綠為 hover 底色。唯一例外是破壞性操作的警示紅，讓「刪除」在綠色世界裡無法被忽略。
 
-氛圍：**復古 CRT、極簡、可讀性優先**。留白慷慨（頁面上下 48px、元素間距 24px），元件極少；卡片為近黑底（`#050505`）加 1px 半透明綠框，外圍極淡綠色光暈（`0 0 8px 1px hsl(105 53% 47% / .1)`），像螢幕上發光的視窗。所有元件（按鈕、輸入框、卡片、Badge）一律直角（`--radius: 0`），僅頭像圓形。動態克制：換頁 250ms 淡入，行動版附 2rem 方向性滑移，文章標題在列表與內文間以 view transition 變形，瀏覽像翻頁而非跳轉。
+氛圍：**復古 CRT、極簡、可讀性優先**。留白慷慨（頁面上下 48px、元素間距 24px），元件極少；卡片為近黑綠底（`#0f130e`）加 1px 半透明綠框，外圍極淡綠色光暈（`0 0 8px 1px oklch(0.8 0.2 140 / .1)`），像螢幕上發光的視窗。所有元件（按鈕、輸入框、卡片、Badge）一律直角（`--radius: 0`），僅頭像圓形。動態克制：換頁 250ms 淡入，行動版附 2rem 方向性滑移，文章標題在列表與內文間以 view transition 變形，瀏覽像翻頁而非跳轉。
 
-介面**只有深色主題**，沒有淺色模式也沒有切換選單：`:root` 固定 `color-scheme: dark`，`dark:` 變體恆啟用（`@custom-variant dark (&)`），themeColor 為 `#000000`。
+介面**只有深色主題**，沒有淺色模式也沒有切換選單：`:root` 固定 `color-scheme: dark`，`dark:` 變體恆啟用（`@custom-variant dark (&)`），themeColor 為 `#080b08`。
 
 ## 2. Color Palette & Roles
 
 ### Primary Foundation
 
-- **Void Black** (`#000000`) — 頁面背景、popover。
-- **Terminal Card** (`#050505`) — 卡片表面，只比背景亮一級，靠綠色細框與光暈區分而非色差。
-- **Dim Moss** (`#081804`) — muted 表面；卡片 hover 背景（60% 不透明度）、ghost 按鈕 hover、提示區塊底色。
+- **Void Black** (`#080b08`) — 頁面背景、popover；刻意不用純黑，降低高彩度字的光暈。
+- **Terminal Card** (`#0f130e`) — 卡片表面，比背景亮一級，再加綠色細框與光暈區分。
+- **Dim Moss** (`#101f0d`) — muted 表面；卡片 hover 背景（60% 不透明度）、ghost 按鈕 hover、提示區塊底色。
 
 ### Accent & Interactive
 
-- **Phosphor Green** (`#5cb83c`) — 全站最亮的色彩，同時是主要文字、標題、連結、主要 CTA 按鈕底色、預設 Badge（「已發佈」）、focus ring（50% 不透明度、3px 寬）、accent。hover 時按鈕降為 80% 不透明度。
+- **Phosphor Green** (`#6fdb55`，對比 11.3:1) — 全站最飽和的色彩：標題、連結、主要 CTA 按鈕底色、預設 Badge（「已發佈」）、focus ring（50% 不透明度、3px 寬）、accent。hover 時按鈕降為 80% 不透明度。
 - **Void Text** (`#000000`) — Phosphor Green 實心底上的文字。
-- **Deep Fern** (`#1b3712`) — 邊框、輸入框邊框、secondary 按鈕與次要 Badge（分類、「草稿」）的底色，是介面的「線條色」。
+- **Deep Fern** (`#284621`) — 邊框、secondary 按鈕與次要 Badge（分類、「草稿」）的底色，是介面的「線條色」。
 
 ### Typography & Text Hierarchy
 
-- **Phosphor Green** (`#5cb83c`) — 主要文字與標題。
-- **Faded Green** (`#51933b`) — 次要文字：日期、作者、摘要、返回連結、空狀態訊息、placeholder。
+- **Pale Phosphor** (`#cae8c3`，對比 14.9:1) — 內文與主要文字。
+- **Phosphor Green** (`#6fdb55`) — 標題、連結（見上）。
+- **Faded Green** (`#93c089`，對比 9.5:1) — 次要文字：日期、作者、摘要、返回連結、空狀態訊息、placeholder。
 
 ### Functional States
 
 - **Signal Red** (`#ff0000`) — 唯一非綠的色彩。用於刪除按鈕（10% 紅底 + 紅字，hover 20%）、表單錯誤訊息（`text-destructive text-sm`）與 `aria-invalid` 外框。
 - 無 success / warning / info 專屬色；成功狀態以 Phosphor Green Badge 表示。
-- OG 分享圖沿用同一組色：`#000000` 底、`#5cb83c` 標題、`#4e9a35` 副標。
+- OG 分享圖沿用同一組色：`#080b08` 底、`#6fdb55` 標題、`#93c089` 副標。
 - `chart-1…5` token 存在於 globals.css 但未被使用，不屬於品牌色。
 
 ## 3. Typography Rules
@@ -160,7 +161,7 @@ Aamon 是黑底磷光綠的終端機風個人筆記本：純黑畫布、單一�
 - **Variants：** Default（Phosphor Green 實心）、Outline（黑底 + Deep Fern 細框 + 綠光暈，登入頁的 Google／GitHub 按鈕用此）、Secondary（Deep Fern 實心）、Ghost（無底，hover 出現 Dim Moss）、Destructive（淡紅底紅字）、Link（底線 hover）。
 - **狀態：** hover 調整底色深淺；按下時 `translate-y-px` 下沉 1px 的觸感回饋；focus 顯示 3px 綠色半透明光環；disabled 50% 不透明度。
 - **Icon 按鈕：** `icon`（36px）用於收藏、分享；`icon-lg`（40px，24px icon）用於頂部列選單。
-- **觸控：** sm 與 icon 尺寸在粗指標裝置上以偽元素擴大點擊區。
+- **觸控：** sm 與 icon 尺寸在粗指標裝置上以偽元素擴大點擊區；lg（40px）與 icon-lg 在粗指標裝置升為 44px。
 
 ### Cards & Post List
 
@@ -169,7 +170,7 @@ Aamon 是黑底磷光綠的終端機風個人筆記本：純黑畫布、單一�
 - **內距：** 手機 16px、≥768px 24px；標題與描述間距 4px。
 - **文章卡：** 整張卡片為連結（以 `after:absolute after:inset-0` 擴張），含標題（手機 `text-base`、≥768px `text-lg`，最多兩行）、Faded Green 摘要（手機 `text-xs` 兩行、≥768px `text-sm` 三行），超出皆以 `…` 截斷；底列左為 secondary Badge（有分類時）、右為 `text-xs` Faded Green 日期（`YYYY-MM-DD`，Asia/Taipei，與語言無關），後接收藏按鈕（層級高於整卡連結，可獨立點擊）；無圖片、無縮圖。
 - **收藏按鈕：** ghost icon 按鈕，Bookmark 圖示；已收藏時圖示實心填滿（`aria-pressed`），採樂觀更新；未登入點擊導向登入頁並帶 `callbackURL`。
-- **載入：** 各路由有 `loading.tsx` 骨架（`components/page-skeletons.tsx`），結構與實際頁面一致、`animate-pulse`，點擊即換頁。
+- **載入：** 登入、收藏、About 與後台路由有 `loading.tsx` 骨架（`components/page-skeletons.tsx`），結構與實際頁面一致、`animate-pulse`。首頁、分類頁、文章頁為 ISR，不設 `loading.tsx`——因為它讓 shell 先送出，`notFound()` 無法回 404 狀態碼。頂部 header 以 Suspense 包住，載入中顯示 `SiteHeaderSkeleton`。
 
 ### Navigation
 
@@ -185,7 +186,7 @@ Aamon 是黑底磷光綠的終端機風個人筆記本：純黑畫布、單一�
 
 ### Inputs & Forms
 
-- 高 36px、直角、1px Deep Fern 邊框、透明底（深色下 `bg-input/30`）、`shadow-xs`。
+- 高 36px（粗指標裝置 44px）、直角、1px 邊框（`--input`，`oklch(0.5 0.1 140)`，對比 ≥ 3:1，比 Deep Fern 亮）、透明底（深色下 `bg-input/30`）、`shadow-xs`。
 - focus：邊框轉 Phosphor Green + 3px 半透明光環；錯誤：紅框 + 紅色光環。
 - Label 與欄位垂直堆疊（gap 8px），欄位群組間 16px。Textarea 同樣式。
 - **登入頁：** `max-w-sm`（384px）單欄，H1（24px Bold）+ Faded Green 說明，下方 lg 尺寸 Outline 按鈕（Google、GitHub）與 Email magic link 表單（Input + Default lg 按鈕）；狀態訊息為 14px，成功 Faded Green（`role="status"`）、失敗 Signal Red（`role="alert"`）。
@@ -230,12 +231,12 @@ Aamon 是黑底磷光綠的終端機風個人筆記本：純黑畫布、單一�
 
 ### Color References
 
-Void Black `#000000`、Terminal Card `#050505`、Dim Moss `#081804`、Deep Fern `#1b3712`、Faded Green `#51933b`、Phosphor Green `#5cb83c`、Signal Red `#ff0000`。
+Void Black `#080b08`、Terminal Card `#0f130e`、Dim Moss `#101f0d`、Deep Fern `#284621`、Faded Green `#93c089`、Pale Phosphor `#cae8c3`、Phosphor Green `#6fdb55`、Signal Red `#ff0000`。
 
 ### Component Prompts
 
-1. _Blog home:_ "A minimal single-column blog homepage on a pure black background, 672px wide, left-aligned, set entirely in JetBrains Mono with phosphor green (#5cb83c) text. A slim header with a logo and site name on the left and three ghost icon buttons (category, language, user) on the right, followed by a vertical stack of post cards spaced 24px apart. Each card has sharp square corners, a #050505 fill, a hairline dark-green ring, a faint green glow around it, 24px padding, an 18px green title, up to three lines of 14px muted green (#51933b) excerpt, and a bottom row with a small dark-green badge on the left and a 12px muted date plus a bookmark icon button on the right. No images, no rounded corners, no other colors."
-2. _Article page:_ "A reading page in the same terminal style: small muted-green '← 返回' link at top left, a dark-green category badge, a 30px bold green title, a row with muted 'author · date' on the left and bookmark + share icon buttons on the right, then long-form prose at 16px with 1.75 line height, green headings and links, and code blocks on a #050505 background."
+1. _Blog home:_ "A minimal single-column blog homepage on a near-black green background (#080b08), 672px wide, left-aligned, set entirely in JetBrains Mono with pale phosphor (#cae8c3) body text and bright phosphor green (#6fdb55) titles. A slim header with a logo and site name on the left and three ghost icon buttons (category, language, user) on the right, followed by a vertical stack of post cards spaced 24px apart. Each card has sharp square corners, a #0f130e fill, a hairline dark-green ring, a faint green glow around it, 24px padding, an 18px green title, up to three lines of 14px muted green (#93c089) excerpt, and a bottom row with a small dark-green badge on the left and a 12px muted date plus a bookmark icon button on the right. No images, no rounded corners, no other colors."
+2. _Article page:_ "A reading page in the same terminal style: small muted-green '← 返回' link at top left, a dark-green category badge, a 30px bold green title, a row with muted 'author · date' on the left and bookmark + share icon buttons on the right, then long-form prose at 16px with 1.75 line height, green headings and links, and code blocks on a #0f130e background."
 3. _Login:_ "A 384px-wide centered-column login page on pure black: a 24px bold green heading, a muted description, two full-width outlined square buttons labelled Google and GitHub with a dark-green border, then an email input with a dark-green border and a solid green submit button with black text."
 4. _Admin list:_ "A compact admin dashboard, 896px wide, with a top text nav separated by a dark-green hairline. A table of posts with a square badge (solid green 'Published' / dark-green 'Draft'), small outlined square buttons for view and edit, plus a soft red-tinted delete button."
 

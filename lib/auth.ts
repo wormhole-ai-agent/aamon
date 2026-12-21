@@ -40,7 +40,12 @@ function createAuth() {
       }),
     ],
     session: { cookieCache: { enabled: true, maxAge: 5 * 60 } },
-    rateLimit: { enabled: true, storage: "database", modelName: "rateLimit" },
+    rateLimit: {
+      enabled: true,
+      storage: "database",
+      modelName: "rateLimit",
+      customRules: { "/get-session": false },
+    },
   });
 }
 

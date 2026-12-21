@@ -1,15 +1,28 @@
 import { getDb } from "@/db";
-import { LOCALE_META, LOCALES, SOURCE_LOCALE } from "@/lib/i18n/config";
+import { categoryName, listPublishedCategories } from "@/lib/categories";
+import {
+  FALLBACK_LOCALE,
+  LOCALE_META,
+  LOCALES,
+  SOURCE_LOCALE,
+} from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizedPath } from "@/lib/i18n/routing";
-import { postPath } from "@/lib/i18n/seo";
+import { ABOUT_PATH, categoryPath, postPath } from "@/lib/i18n/seo";
 import { listPublishedByLocale } from "@/lib/posts";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export async function GET() {
-  const postsByLocale = await listPublishedByLocale(getDb());
+  const [postsByLocale, categories] = await Promise.all([
+    listPublishedByLocale(getDb()),
+    listPublishedCategories(getDb()),
+  ]);
+  const categoryLines = categories.map((category) => {
+    const url = `${SITE_URL}${localizedPath(FALLBACK_LOCALE, categoryPath(category.slug))}`;
+    return `- [${categoryName(category, FALLBACK_LOCALE)}](${url})`;
+  });
   const sections = LOCALES.map((locale) => {
     const lines = postsByLocale[locale]
       .filter((post) => !post.isFallback)
@@ -34,9 +47,19 @@ export async function GET() {
         `- [${LOCALE_META[locale].label}](${SITE_URL}${localizedPath(locale)}): ${getDictionary(locale).site.tagline}`,
     ),
     "",
+    ...(categoryLines.length > 0
+      ? ["## Categories", "", ...categoryLines, ""]
+      : []),
+    "## About",
+    "",
+    `- [${getDictionary(FALLBACK_LOCALE).about.title}](${SITE_URL}${localizedPath(FALLBACK_LOCALE, ABOUT_PATH)})`,
+    "",
     ...sections.flat(),
   ].join("\n");
   return new Response(body, {
-    headers: { "content-type": "text/markdown; charset=utf-8" },
+    headers: {
+      "content-type": "text/markdown; charset=utf-8",
+      "cache-control": "public, max-age=300, s-maxage=3600",
+    },
   });
 }

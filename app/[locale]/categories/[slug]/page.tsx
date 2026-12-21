@@ -4,15 +4,19 @@ import { cache } from "react";
 import { DirectionalTransition } from "@/components/directional-transition";
 import { PostCard } from "@/components/post-card";
 import { getDb } from "@/db";
-import { getFavoriteState } from "@/lib/session";
 import { categoryName, getCategoryBySlug } from "@/lib/categories";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { resolveLocaleParam } from "@/lib/i18n/request";
+import { localizedPath } from "@/lib/i18n/routing";
 import { categoryAlternates } from "@/lib/i18n/seo";
 import { listPublished } from "@/lib/posts";
 import { openGraphBase, siteTitle } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return [];
+}
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -40,8 +44,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: alternates.canonical,
       title: `${name} | ${siteTitle(locale)}`,
       description,
+      images: [`${localizedPath(locale)}/opengraph-image`],
     },
-    twitter: { card: "summary_large_image", title: name, description },
+    twitter: {
+      card: "summary_large_image",
+      title: `${name} | ${siteTitle(locale)}`,
+      description,
+    },
   };
 }
 
@@ -55,10 +64,7 @@ export default async function CategoryPage({ params }: Props) {
   if (!category) {
     notFound();
   }
-  const [posts, favorites] = await Promise.all([
-    listPublished(getDb(), locale, slug),
-    getFavoriteState(),
-  ]);
+  const posts = await listPublished(getDb(), locale, slug);
   if (posts.length === 0) {
     notFound();
   }
@@ -75,12 +81,7 @@ export default async function CategoryPage({ params }: Props) {
           </p>
         </header>
         {posts.map((post) => (
-          <PostCard
-            key={post.id}
-            post={post}
-            locale={locale}
-            favorites={favorites}
-          />
+          <PostCard key={post.id} post={post} locale={locale} />
         ))}
       </main>
     </DirectionalTransition>

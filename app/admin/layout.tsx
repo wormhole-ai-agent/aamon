@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AdminMessagesProvider } from "@/components/admin-dictionary";
 import {
   DocumentShell,
   documentMetadata,
@@ -54,7 +55,9 @@ export default async function AdminLayout({
             <PreferenceMenus />
           </div>
         </nav>
-        {children}
+        <AdminMessagesProvider messages={{ admin }}>
+          {children}
+        </AdminMessagesProvider>
       </div>
     </DocumentShell>
   );

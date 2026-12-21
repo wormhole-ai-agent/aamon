@@ -14,16 +14,13 @@ import type { Locale } from "@/lib/i18n/config";
 import { localizedPath } from "@/lib/i18n/routing";
 import { postPath } from "@/lib/i18n/seo";
 import type { PostSummary } from "@/lib/posts";
-import type { FavoriteState } from "@/lib/session";
 
 export function PostCard({
   post,
   locale,
-  favorites,
 }: {
   post: PostSummary;
   locale: Locale;
-  favorites: FavoriteState;
 }) {
   return (
     <div className="relative">
@@ -39,7 +36,7 @@ export function PostCard({
                     : undefined
                 }
                 transitionTypes={["nav-forward"]}
-                className="after:absolute after:inset-0"
+                className="text-primary after:absolute after:inset-0"
               >
                 {post.title}
               </Link>
@@ -64,11 +61,7 @@ export function PostCard({
                 </time>
               )}
               <span className="relative z-10">
-                <FavoriteButton
-                  postId={post.id}
-                  initial={favorites.ids.has(post.id)}
-                  signedIn={favorites.signedIn}
-                />
+                <FavoriteButton postId={post.id} />
               </span>
             </div>
           </div>

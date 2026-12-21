@@ -27,7 +27,7 @@ import {
 } from "@/components/ui/drawer";
 
 type DeleteLabels = {
-  title: (name: string) => string;
+  title: string;
   description: string;
   confirm: string;
 };
@@ -82,7 +82,9 @@ function DesktopDelete({ id, title, action, labels }: DeleteButtonProps) {
       </AlertDialogTrigger>
       <AlertDialogContent initialFocus={cancelRef}>
         <AlertDialogHeader>
-          <AlertDialogTitle>{labels.title(title)}</AlertDialogTitle>
+          <AlertDialogTitle>
+            {labels.title.replace("{title}", title)}
+          </AlertDialogTitle>
           <AlertDialogDescription>{labels.description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -106,7 +108,7 @@ function MobileDelete({ id, title, action, labels }: DeleteButtonProps) {
       </DrawerTrigger>
       <DrawerContent initialFocus={cancelRef}>
         <DrawerHeader>
-          <DrawerTitle>{labels.title(title)}</DrawerTitle>
+          <DrawerTitle>{labels.title.replace("{title}", title)}</DrawerTitle>
           <DrawerDescription>{labels.description}</DrawerDescription>
         </DrawerHeader>
         <div className="h-4" />

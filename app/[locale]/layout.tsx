@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import {
   DocumentShell,
   documentMetadata,
   documentViewport,
 } from "@/components/document-shell";
+import { SiteHeaderSkeleton } from "@/components/page-skeletons";
 import { SiteHeader } from "@/components/site-header";
 import { resolveLocaleParam } from "@/lib/i18n/request";
 import type { LocaleParams } from "@/lib/i18n/request";
@@ -23,7 +25,9 @@ export default async function LocaleLayout({
   const locale = await resolveLocaleParam(params);
   return (
     <DocumentShell locale={locale}>
-      <SiteHeader locale={locale} />
+      <Suspense fallback={<SiteHeaderSkeleton />}>
+        <SiteHeader locale={locale} />
+      </Suspense>
       {children}
     </DocumentShell>
   );

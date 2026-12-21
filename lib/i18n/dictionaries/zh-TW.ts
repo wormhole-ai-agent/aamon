@@ -95,7 +95,7 @@ export const zhTW = {
     edit: "編輯",
     delete: {
       trigger: "刪除",
-      title: (title: string) => `刪除「${title}」？`,
+      title: "刪除「{title}」？",
       description: "此操作無法復原。",
       confirm: "刪除文章",
       cancel: "取消",
@@ -113,7 +113,7 @@ export const zhTW = {
       },
       form: { slug: "網址", name: "名稱", order: "排序", save: "儲存" },
       delete: {
-        title: (name: string) => `刪除分類「${name}」？`,
+        title: "刪除分類「{title}」？",
         description: "此分類的文章會變成未分類。",
         confirm: "刪除分類",
       },

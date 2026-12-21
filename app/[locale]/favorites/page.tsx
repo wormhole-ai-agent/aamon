@@ -32,10 +32,6 @@ export default async function FavoritesPage({ params }: LocaleParams) {
   }
   const { favorite } = getDictionary(locale);
   const posts = await listFavoritePosts(getDb(), viewer.id, locale);
-  const favorites = {
-    signedIn: true,
-    ids: new Set(posts.map((post) => post.id)),
-  };
   return (
     <DirectionalTransition>
       <main className="mx-auto flex max-w-2xl flex-col gap-6 px-6 py-12">
@@ -44,12 +40,7 @@ export default async function FavoritesPage({ params }: LocaleParams) {
           <p className="text-muted-foreground">{favorite.empty}</p>
         )}
         {posts.map((post) => (
-          <PostCard
-            key={post.id}
-            post={post}
-            locale={locale}
-            favorites={favorites}
-          />
+          <PostCard key={post.id} post={post} locale={locale} />
         ))}
       </main>
     </DirectionalTransition>

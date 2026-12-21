@@ -97,7 +97,7 @@ export const zh = {
     edit: "编辑",
     delete: {
       trigger: "删除",
-      title: (title: string) => `删除「${title}」？`,
+      title: "删除「{title}」？",
       description: "此操作无法撤销。",
       confirm: "删除文章",
       cancel: "取消",
@@ -115,7 +115,7 @@ export const zh = {
       },
       form: { slug: "网址", name: "名称", order: "排序", save: "保存" },
       delete: {
-        title: (name: string) => `删除分类「${name}」？`,
+        title: "删除分类「{title}」？",
         description: "此分类下的文章会变成未分类。",
         confirm: "删除分类",
       },

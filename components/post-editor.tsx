@@ -19,7 +19,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { LOCALE_META, LOCALES, SOURCE_LOCALE } from "@/lib/i18n/config";
 import type { Locale } from "@/lib/i18n/config";
-import { TRANSLATION_FIELDS, translationFieldName } from "@/lib/post-input";
+import { TRANSLATION_FIELDS, translationFieldName } from "@/lib/post-fields";
 import type { Translation } from "@/lib/post-input";
 import type { CategoryOption } from "@/lib/categories";
 import type { EditablePost } from "@/lib/posts";
@@ -122,7 +122,10 @@ export function PostEditor({
               }
             }}
           >
-            <SelectTrigger aria-invalid={state?.field === "category"}>
+            <SelectTrigger
+              aria-label={editor.category}
+              aria-invalid={state?.field === "category"}
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent align="end" alignItemWithTrigger={false}>

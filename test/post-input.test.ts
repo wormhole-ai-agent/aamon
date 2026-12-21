@@ -1,10 +1,6 @@
 import { expect, test } from "vitest";
-import {
-  parseId,
-  parsePostForm,
-  parsePostInput,
-  slugify,
-} from "../lib/post-input";
+import { slugify } from "../lib/post-fields";
+import { parseId, parsePostForm, parsePostInput } from "../lib/post-input";
 
 function form(fields: Record<string, string>) {
   const data = new FormData();
