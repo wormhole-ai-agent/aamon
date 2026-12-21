@@ -5,26 +5,32 @@ Note: research date 2026-12-21. Several 2026 figures come from aggregator-style 
 ## 2017 boom and 2018 crash
 
 ### Takeaway
+
 Bitcoin forked into BCH on 1 Aug 2017, peaked near $19.8k on 17 Dec 2017, then fell to roughly $3.3k by Dec 2018.
 
 ### Cited Findings
+
 - 1 Aug 2017: a hard fork created Bitcoin Cash (BCH, 8 MB blocks), while BTC kept the 1 MB base block size limit — [Wikipedia History of bitcoin](https://en.wikipedia.org/wiki/History_of_bitcoin)
 - Aug 2017: Segregated Witness activated via soft fork "during the same month" (the page gives no exact day) — [Wikipedia](https://en.wikipedia.org/wiki/History_of_bitcoin)
 - 17 Dec 2017: all-time high of $19,783.06; 22 Dec 2017: lost one third in 24h, below $14,000 — [Wikipedia](https://en.wikipedia.org/wiki/History_of_bitcoin)
 - 5 Feb 2018: price fell 50% in 16 days to below $7,000; 7 Dec 2018: briefly below $3,300 (15-month low) — [Wikipedia](https://en.wikipedia.org/wiki/History_of_bitcoin)
 
 ### Inferences
+
 - Peak-to-trough 2017 to 2018 was roughly 83% (19.8k to about 3.3k), derived from the figures above.
 
 ### Gaps
+
 - Exact SegWit activation date (commonly cited as 24 Aug 2017 locking-in/activation) not confirmed by a fetched source. The 2018 exact bottom (commonly cited ~$3,122 on 15 Dec 2018) not verified.
 
 ## 2020 to 2022 cycle
 
 ### Takeaway
+
 Institutions (MicroStrategy, Tesla) and El Salvador drove the 2021 cycle to ~$64.8k (Apr) and a higher Nov peak; 2022 brought Luna, Celsius, 3AC, FTX collapses and a $16.2k low.
 
 ### Cited Findings
+
 - 25 Jan 2021: MicroStrategy reported 70,784 BTC worth $2.38bn — [Wikipedia](https://en.wikipedia.org/wiki/History_of_bitcoin)
 - 8 Feb 2021: Tesla announced $1.5bn bitcoin purchase; price rose to about $44,200. 12 May 2021: Tesla stopped accepting bitcoin (price fell ~12% on 13 May) — [Wikipedia](https://en.wikipedia.org/wiki/History_of_bitcoin)
 - 14 Apr 2021: ATH $64,800; 19 May 2021: fell to $30,000 amid Tesla news and Chinese crackdown rules; 20 Oct 2021: new ATH above $66,000 — [Wikipedia](https://en.wikipedia.org/wiki/History_of_bitcoin)
@@ -34,30 +40,37 @@ Institutions (MicroStrategy, Tesla) and El Salvador drove the 2021 cycle to ~$64
 - 2023: Ordinals / NFTs on Bitcoin went live — [Wikipedia](https://en.wikipedia.org/wiki/History_of_bitcoin)
 
 ### Inferences
+
 - The Wikipedia table lists ATH $66,975 on 20 Oct 2021; the widely cited ~$69k Nov 2021 peak was not in the fetched text and is unverified here.
 
 ### Gaps
+
 - Square/Block purchase (Oct 2020, $50m), China mining ban dates (May/Sept 2021) and hash rate drop, Ordinals launch date (Jan 2023, Casey Rodarmor), $69k peak date (10 Nov 2021): no fetched source; the China crackdown only appears as "new Chinese crackdown rules" on 19 May 2021. Cite from background knowledge only after verification.
 
 ## 2024: ETFs, halving, $100k
 
 ### Takeaway
+
 SEC approved spot ETFs on 10 Jan 2024; halving in April 2024 cut the reward to 3.125 BTC; BTC first crossed $100k on 5 Dec 2024.
 
 ### Cited Findings
+
 - 10 Jan 2024: SEC approved applications from 11 issuers (after an SEC X account hack gave a false announcement the day before); trading began 11 Jan; first-day volume of the spot funds about $1.0 to $1.6bn depending on measurement — [Fortune](https://fortune.com/crypto/2024/01/10/sec-bitcoin-etfs-gary-gensler-blackrock-fidelity-hacking/), [Cointelegraph](https://cointelegraph.com/news/spot-bitcoin-etfs-record-notable-volume-on-day-1-btc-price-nearly-hits-49k), [Markets Media](https://www.marketsmedia.com/spot-bitcoin-etf-trading-volume-exceeds-1bn-in-minutes/)
 - 13 Mar 2024: record $73,664 on ETF inflows; Apr 2024: 4th halving, reward 6.25 to 3.125 BTC (exact date 19/20 Apr not given on the page) — [Wikipedia](https://en.wikipedia.org/wiki/History_of_bitcoin)
 - 5 Dec 2024: BTC topped $100,000 for the first time, on bets on friendlier US policy under Trump (and Paul Atkins nomination to lead the SEC); traded near $102,000 later that day — [Reuters via Kitco](https://www.kitco.com/news/off-the-wire/2024-12-05/bitcoin-storms-above-100000-trump-20-fuels-crypto-euphoria)
 
 ### Gaps
+
 - Exact halving block/date (block 840,000, ~20 Apr 2024 UTC) not confirmed by a source this session.
 
 ## 2025: reserve order, record high, record liquidation
 
 ### Takeaway
+
 EO 14233 created the Strategic Bitcoin Reserve (6 Mar 2025); BTC hit a record of about $126.1k to $126.2k on 6 Oct 2025, then suffered a ~$19bn liquidation on 10 to 11 Oct.
 
 ### Cited Findings
+
 - Executive Order 14233 signed 6 Mar 2025 (published Federal Register 11 Mar): Treasury to run a Strategic Bitcoin Reserve capitalized with forfeited BTC; reserve BTC not to be sold; a separate Digital Asset Stockpile for other assets; further acquisitions must be budget-neutral and need no new cost, "without further executive or legislative action" beyond forfeiture/penalty sources — [Federal Register](https://www.federalregister.gov/documents/2025/03/11/2025-03992/establishment-of-the-strategic-bitcoin-reserve-and-united-states-digital-asset-stockpile), [White House fact sheet](https://www.whitehouse.gov/fact-sheets/2025/03/fact-sheet-president-donald-j.-trump-establishes-the-strategic-bitcoin-reserve-and-u-s-digital-asset-stockpile/)
 - 6 Oct 2025: all-time high, quoted $126,080 to $126,210 depending on source (Fortune uses $126,198.07; FXStreet $126,199) — [Original Pricing citing Fortune](https://originalpricing.com/bitcoin-price/), [Wikipedia](https://en.wikipedia.org/wiki/History_of_bitcoin), [FXStreet via search](https://www.fxstreet.com/cryptocurrencies/news/bitcoin-lost-over-65-from-its-record-high-what-went-wrong-and-what-comes-next-202612181322)
 - 10 to 11 Oct 2025: over $19bn of leveraged positions liquidated (described as the largest liquidation event in crypto history), triggered by announced 100% tariffs on Chinese imports; BTC dropped to about $104,782 — [CoinGecko](https://www.coingecko.com/learn/october-10-crypto-crash-explained), [Bitcoin.com](https://news.bitcoin.com/bitcoin-price-one-year-after-19-billion-liquidation-crash)
@@ -65,14 +78,17 @@ EO 14233 created the Strategic Bitcoin Reserve (6 Mar 2025); BTC hit a record of
 - 2025 end: BTC reportedly up ~80% YTD at some point of the year with a 30% pullback from $126k (title only; a Yahoo/AOL recap, date unclear) — [AOL](https://www.aol.com/articles/bitcoin-2025-recap-btc-80-162909465.html)
 
 ### Gaps
+
 - Full-year 2025 close price and 2025 ETF flow total not confirmed from a primary source (Farside/Glassnode). GENIUS Act, Strategy 2025 holdings: not researched.
 
 ## 2026: drawdown, reserve status, state in December
 
 ### Takeaway
+
 2026 has been a deep bear year: BTC peaked at ~$97.9k on 14 Jan, hit ~$60k on 5 Feb, fell below $41k on 4 to 5 Dec (lowest since Jan 2024), and was about $47k on 14 Dec 2026, about 63% under the Oct 2025 record.
 
 ### Cited Findings
+
 - 2026 high: about $97,860 on 14 Jan 2026 (CoinGlass, StatMuse); Blockchain Reporter claims ~$109k and is inconsistent with others — [CoinGlass](https://coinglass.com/currencies/BTC/historical-data/2026)
 - 5 Feb 2026 crash to about $60,000; 14 Apr 2026 BTC reached its highest level since that crash — [CoinDesk 2026-04-14](https://www.coindesk.com/markets/2026/04/14/bitcoin-climbs-to-highest-level-since-feb-5-crash-that-sent-price-plunging-to-usd60-000)
 - Late Feb 2026: low about $63k with US-Israel strikes on Iran (war began 28 Feb); Q1 2026 was the worst quarter since 2018; range roughly $60k to $75k through early April; 4 Jun low $61,322 — [Cointelegraph](https://cointelegraph.com/markets/bitcoin-price-drops-63k-us-israel-bomb-iran), [Decrypt](https://decrypt.co/363259/where-next-for-bitcoin-after-worst-quarter-since-2018), [Fortune 2026-03-02](https://fortune.com/2026/03/02/a-brief-collapse-in-bitcoin-price-echoes-earlier-geopolitical-conflicts/)
@@ -87,9 +103,11 @@ EO 14233 created the Strategic Bitcoin Reserve (6 Mar 2025); BTC hit a record of
 - US reserve status: no confirmed open-market purchases; BITCOIN Act (S.954, up to 1M BTC) pending; American Reserve Modernization Act (ARMA) introduced May 2026; Bessent said on 3 Jun 2026 Treasury is pushing to set up the reserve; government holdings estimates range 198k to 328k BTC and are unverified — [GovInfo ARMA](https://www.govinfo.gov/content/pkg/BILLS-119hr8957ih/html/BILLS-119hr8957ih.htm), [Cointelegraph](https://cointelegraph.com/news/us-treasury-secretary-clarity-act-bitcoin-reserve), [Bybit](https://www.bybit.com/en/wiki/article/us-government-bitcoin-reserve-198-000-btc-guide/)
 
 ### Inferences
+
 - Market cap on 14 Dec: with ~20.0m coins in circulation (not sourced), about $47k implies roughly $0.94tn, consistent with the "below $1 trillion" report; treat as estimate.
 - December 2026 state: price $41k to $51k range, hash rate ~970 to 980 EH/s, about 15% under ATH.
 - Spot ETF assets dropped from $165bn to about $69bn (mid-Dec) mostly on price, with net 2026 outflows only about $7bn.
 
 ### Gaps
+
 - No verified price quote for 21 Dec 2026 itself; sources only through ~18 Dec. 2026 monthly highs/lows after January and the exact peak-to-date drawdown low (reported "more than 67.5%" early 5 Dec) need a primary price feed. The Bybit page and FXStreet article could not be fetched directly (timeout, 403); their content comes from search summaries. Some claims (July low $57,748 per Capital.com vs. 21 Nov low $55,106) conflict. No data on SegWit-style protocol developments in 2025 to 2026 (OP_RETURN limit change, BIP-360 quantum work) were found. Taproot adoption, Ordinals volume, spot ETF AUM/IBIT share not researched. El Salvador's Feb 2025 reversal of legal tender status is single-source and unverified.
