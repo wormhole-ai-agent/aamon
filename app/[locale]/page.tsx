@@ -9,11 +9,14 @@ import type { LocaleParams } from "@/lib/i18n/request";
 import { localizedPath } from "@/lib/i18n/routing";
 import { homeAlternates } from "@/lib/i18n/seo";
 import { listPublished } from "@/lib/posts";
-import { getFavoriteState } from "@/lib/session";
-import { openGraphBase, SITE_NAME, siteTitle } from "@/lib/site";
+import { openGraphBase, siteTitle } from "@/lib/site";
 import { websiteGraph } from "@/lib/structured-data";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata({
   params,
@@ -32,25 +35,17 @@ export async function generateMetadata({
 export default async function Home({ params }: LocaleParams) {
   const locale = await resolveLocaleParam(params);
   const dictionary = getDictionary(locale);
-  const [posts, favorites] = await Promise.all([
-    listPublished(getDb(), locale),
-    getFavoriteState(),
-  ]);
+  const posts = await listPublished(getDb(), locale);
 
   return (
     <DirectionalTransition>
       <main className="mx-auto flex max-w-2xl flex-col gap-6 px-6 py-12">
-        <h1 className="sr-only">{SITE_NAME}</h1>
+        <h1 className="sr-only">{siteTitle(locale)}</h1>
         {posts.length === 0 && (
           <p className="text-muted-foreground">{dictionary.home.empty}</p>
         )}
         {posts.map((post) => (
-          <PostCard
-            key={post.id}
-            post={post}
-            locale={locale}
-            favorites={favorites}
-          />
+          <PostCard key={post.id} post={post} locale={locale} />
         ))}
         <JsonLd data={websiteGraph(locale)} />
       </main>

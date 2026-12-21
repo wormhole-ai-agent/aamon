@@ -22,14 +22,16 @@ export async function listFavoritePosts(
   userId: string,
   locale: Locale,
 ): Promise<Array<PostSummary>> {
-  const rows = await db
-    .select({ postId: favorites.postId })
-    .from(favorites)
-    .where(eq(favorites.userId, userId))
-    .orderBy(desc(favorites.createdAt))
-    .all();
+  const [rows, published] = await Promise.all([
+    db
+      .select({ postId: favorites.postId })
+      .from(favorites)
+      .where(eq(favorites.userId, userId))
+      .orderBy(desc(favorites.createdAt))
+      .all(),
+    listPublished(db, locale),
+  ]);
   const order = new Map(rows.map((row, index) => [row.postId, index]));
-  const published = await listPublished(db, locale);
   return published
     .filter((post) => order.has(post.id))
     .toSorted((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));

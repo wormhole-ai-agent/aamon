@@ -47,8 +47,8 @@ export async function renderOgImage(title: string): Promise<ImageResponse> {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 80,
-        background: "#000000",
-        color: "#5cb83c",
+        background: "#080b08",
+        color: "#6fdb55",
         fontFamily: FONT_FAMILIES.map((name) => `"${name}"`).join(", "),
       }}
     >
@@ -68,7 +68,7 @@ export async function renderOgImage(title: string): Promise<ImageResponse> {
           display: "flex",
           justifyContent: "space-between",
           fontSize: 32,
-          color: "#4e9a35",
+          color: "#93c089",
         }}
       >
         <div>{SITE_NAME}</div>
@@ -77,7 +77,12 @@ export async function renderOgImage(title: string): Promise<ImageResponse> {
     </div>,
     {
       ...ogSize,
-      headers: { "cache-control": "public, max-age=86400" },
+      headers: {
+        "cache-control":
+          fonts.length === FONT_FAMILIES.length
+            ? "public, max-age=86400"
+            : "no-store",
+      },
       fonts,
     },
   );
@@ -101,6 +106,8 @@ export async function cachedOgImage(
     return hit;
   }
   const response = await render();
-  waitUntil(caches.default.put(cacheKey, response.clone()));
+  if (response.headers.get("cache-control") !== "no-store") {
+    waitUntil(caches.default.put(cacheKey, response.clone()));
+  }
   return response;
 }

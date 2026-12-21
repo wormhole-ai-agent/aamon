@@ -1,4 +1,4 @@
-import { LOCALE_META, LOCALES, SOURCE_LOCALE } from "./config";
+import { FALLBACK_LOCALE, LOCALE_META, LOCALES } from "./config";
 import type { Locale } from "./config";
 import { localizedPath } from "./routing";
 
@@ -14,6 +14,8 @@ export function languageAlternates(
   );
 }
 
+export const ABOUT_PATH = "/about";
+
 function feedTypes(locale: Locale) {
   return {
     "application/rss+xml": `${localizedPath(locale)}/feed.xml`,
@@ -24,7 +26,20 @@ export function homeAlternates(locale: Locale) {
   return {
     canonical: localizedPath(locale),
     types: feedTypes(locale),
-    languages: { ...languageAlternates("/", LOCALES), "x-default": "/" },
+    languages: {
+      ...languageAlternates("/", LOCALES),
+      "x-default": localizedPath(FALLBACK_LOCALE),
+    },
+  };
+}
+
+export function aboutAlternates(locale: Locale) {
+  return {
+    canonical: localizedPath(locale, ABOUT_PATH),
+    languages: {
+      ...languageAlternates(ABOUT_PATH, LOCALES),
+      "x-default": localizedPath(FALLBACK_LOCALE, ABOUT_PATH),
+    },
   };
 }
 
@@ -39,7 +54,7 @@ export function categoryAlternates(locale: Locale, slug: string) {
     types: feedTypes(locale),
     languages: {
       ...languageAlternates(path, LOCALES),
-      "x-default": localizedPath(SOURCE_LOCALE, path),
+      "x-default": localizedPath(FALLBACK_LOCALE, path),
     },
   };
 }

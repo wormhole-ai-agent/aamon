@@ -7,7 +7,6 @@ import { UserMenu } from "@/components/user-menu";
 import type { Locale } from "@/lib/i18n/config";
 import { getDb } from "@/db";
 import { categoryName, listPublishedCategories } from "@/lib/categories";
-import { getViewer } from "@/lib/session";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizedPath } from "@/lib/i18n/routing";
 import { categoryPath } from "@/lib/i18n/seo";
@@ -15,10 +14,7 @@ import { SITE_NAME } from "@/lib/site";
 
 export async function SiteHeader({ locale }: { locale: Locale }) {
   const { home } = getDictionary(locale);
-  const [categories, viewer] = await Promise.all([
-    listPublishedCategories(getDb()),
-    getViewer(),
-  ]);
+  const categories = await listPublishedCategories(getDb());
   const entries = [
     { value: "all", label: home.all, href: localizedPath(locale) },
     ...categories.map((category) => ({
@@ -31,8 +27,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
     <header className="mx-auto flex max-w-2xl items-center justify-between px-6 pt-6">
       <Link
         href={localizedPath(locale)}
-        transitionTypes={["nav-back"]}
-        className="inline-flex min-h-6 items-center gap-3 text-xl font-semibold pointer-coarse:min-h-11"
+        className="text-primary inline-flex min-h-6 items-center gap-3 text-xl font-semibold pointer-coarse:min-h-11"
       >
         <Image src={logo} alt="" width={44} height={44} priority unoptimized />
         {SITE_NAME}
@@ -46,7 +41,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
           />
         )}
         <PreferenceMenus />
-        <UserMenu viewer={viewer} />
+        <UserMenu />
       </div>
     </header>
   );

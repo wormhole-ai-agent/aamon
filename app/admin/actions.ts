@@ -1,6 +1,7 @@
 "use server";
 
 import { env } from "cloudflare:workers";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getDb } from "@/db";
 import {
@@ -22,6 +23,10 @@ import type { PostFormError } from "@/lib/post-input";
 import { requireAdmin } from "@/lib/require-admin";
 import { createPost, deletePost, getById, updatePost } from "@/lib/posts";
 import { translatePost, workersAiGenerator } from "@/lib/translate";
+
+function revalidateSite() {
+  revalidatePath("/", "layout");
+}
 
 export type SavePostState =
   (PostFormError & { values: { slug: string } }) | null;
@@ -66,6 +71,7 @@ export async function savePost(
       values: submittedValues(formData),
     };
   }
+  revalidateSite();
   redirect("/admin");
 }
 
@@ -87,6 +93,7 @@ export async function removePost(formData: FormData) {
   const id = parseId(formData.get("id"));
   if (id !== null) {
     await deletePost(getDb(), id);
+    revalidateSite();
   }
   redirect("/admin");
 }
@@ -161,6 +168,7 @@ export async function saveCategory(
       ? { error: "slug-taken", field: "slug", values }
       : { error: "category-invalid", field: "form", values };
   }
+  revalidateSite();
   redirect("/admin/categories");
 }
 
@@ -169,6 +177,7 @@ export async function removeCategory(formData: FormData) {
   const id = parseId(formData.get("id"));
   if (id !== null) {
     await deleteCategory(getDb(), id);
+    revalidateSite();
   }
   redirect("/admin/categories");
 }

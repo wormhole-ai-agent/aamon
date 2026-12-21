@@ -35,6 +35,15 @@ function Heading({ description = false }: { description?: boolean }) {
   );
 }
 
+export function SiteHeaderSkeleton() {
+  return (
+    <header className="mx-auto box-content flex h-11 max-w-2xl items-center justify-between px-6 pt-6">
+      <Bar className="h-11 w-36" />
+      <Bar className="h-10 w-32" />
+    </header>
+  );
+}
+
 function PostCardSkeleton() {
   return (
     <Card>

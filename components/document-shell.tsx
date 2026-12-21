@@ -21,7 +21,7 @@ const fontNotoTc = Noto_Sans_TC({
 });
 
 export const documentViewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#080b08",
   colorScheme: "dark",
 };
 

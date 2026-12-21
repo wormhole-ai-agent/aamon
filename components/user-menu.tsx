@@ -28,10 +28,9 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { authClient } from "@/lib/auth-client";
 import { isLocale } from "@/lib/i18n/config";
 import { localizedPath } from "@/lib/i18n/routing";
-import type { Viewer } from "@/lib/session";
 
 type UserMenuProps = {
-  viewer: Pick<Viewer, "name" | "email" | "image"> | null;
+  viewer: { name: string; email: string; image?: string | null } | null;
 };
 
 function useAccountLinks() {
@@ -188,14 +187,16 @@ function MobileUserMenu({ viewer }: UserMenuProps) {
   );
 }
 
-export function UserMenu(props: UserMenuProps) {
+export function UserMenu() {
+  const { data } = authClient.useSession();
+  const viewer = data?.user ?? null;
   return (
     <>
       <span className="hidden md:contents">
-        <DesktopUserMenu {...props} />
+        <DesktopUserMenu viewer={viewer} />
       </span>
       <span className="contents md:hidden">
-        <MobileUserMenu {...props} />
+        <MobileUserMenu viewer={viewer} />
       </span>
     </>
   );

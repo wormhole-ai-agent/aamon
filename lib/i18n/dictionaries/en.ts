@@ -98,7 +98,7 @@ export const en = {
     edit: "Edit",
     delete: {
       trigger: "Delete",
-      title: (title: string) => `Delete “${title}”?`,
+      title: "Delete “{title}”?",
       description: "This action cannot be undone.",
       confirm: "Delete post",
       cancel: "Cancel",
@@ -116,7 +116,7 @@ export const en = {
       },
       form: { slug: "Slug", name: "Name", order: "Order", save: "Save" },
       delete: {
-        title: (name: string) => `Delete category “${name}”?`,
+        title: "Delete category “{title}”?",
         description: "Posts in this category become uncategorized.",
         confirm: "Delete category",
       },

@@ -8,7 +8,7 @@ import { postPath } from "@/lib/i18n/seo";
 import { listPublished } from "@/lib/posts";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const XML_ESCAPES: Record<string, string> = {
   "&": "&amp;",

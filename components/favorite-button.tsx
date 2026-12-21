@@ -2,39 +2,26 @@
 
 import { BookmarkIcon } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
-import { useOptimistic, useState, useTransition } from "react";
+import { useOptimistic, useTransition } from "react";
 import { useDictionary, useLocale } from "@/components/i18n-provider";
+import { useFavorites } from "@/lib/favorites-store";
 import { Button } from "@/components/ui/button";
 import { apiClient } from "@/lib/api-client";
 import { localizedPath } from "@/lib/i18n/routing";
 
-type FavoriteButtonProps = {
-  postId: number;
-  initial: boolean;
-  signedIn: boolean;
-};
-
-export function FavoriteButton({
-  postId,
-  initial,
-  signedIn,
-}: FavoriteButtonProps) {
+export function FavoriteButton({ postId }: { postId: number }) {
   const { favorite } = useDictionary();
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
-  const [saved, setSaved] = useState(initial);
-  const [seen, setSeen] = useState(initial);
-  if (seen !== initial) {
-    setSeen(initial);
-    setSaved(initial);
-  }
+  const favorites = useFavorites();
+  const saved = favorites.has(postId);
   const [optimistic, setOptimistic] = useOptimistic(saved);
   const [, startTransition] = useTransition();
   const label = optimistic ? favorite.remove : favorite.add;
 
   function toggle() {
-    if (!signedIn) {
+    if (!favorites.signedIn) {
       router.push(
         `${localizedPath(locale, "/login")}?callbackURL=${encodeURIComponent(pathname)}`,
       );
@@ -48,7 +35,7 @@ export function FavoriteButton({
         ? await apiClient.api.favorites[":postId"].$put({ param })
         : await apiClient.api.favorites[":postId"].$delete({ param });
       if (response.ok) {
-        setSaved(next);
+        favorites.set(postId, next);
       }
     });
   }

@@ -20,11 +20,14 @@ import { resolveLocaleParam } from "@/lib/i18n/request";
 import { localizedPath } from "@/lib/i18n/routing";
 import type { Locale } from "@/lib/i18n/config";
 import { categoryPath, postAlternates, postPath } from "@/lib/i18n/seo";
-import { getFavoriteState } from "@/lib/session";
 import { AUTHOR_NAME, openGraphBase, SITE_URL } from "@/lib/site";
 import { blogPostingGraph } from "@/lib/structured-data";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return [];
+}
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -74,7 +77,6 @@ export default async function PostPage({ params }: Props) {
   if (!post) {
     notFound();
   }
-  const favorites = await getFavoriteState();
   const contentLang = LOCALE_META[post.contentLocale].htmlLang;
   const showUpdated =
     post.publishedAt !== null &&
@@ -114,7 +116,10 @@ export default async function PostPage({ params }: Props) {
             </Badge>
           )}
           <PostTitleTransition slug={post.slug}>
-            <h1 lang={contentLang} className="text-3xl font-semibold">
+            <h1
+              lang={contentLang}
+              className="text-primary text-3xl font-semibold"
+            >
               {post.title}
             </h1>
           </PostTitleTransition>
@@ -140,11 +145,7 @@ export default async function PostPage({ params }: Props) {
               )}
             </p>
             <div className="flex items-center gap-1">
-              <FavoriteButton
-                postId={post.id}
-                initial={favorites.ids.has(post.id)}
-                signedIn={favorites.signedIn}
-              />
+              <FavoriteButton postId={post.id} />
               <ShareButton
                 url={`${SITE_URL}${localizedPath(locale, postPath(post.slug))}`}
                 title={post.title}

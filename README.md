@@ -41,6 +41,7 @@ aamon/
 ├── lib/
 ├── lint/                  # 自訂 oxlint 規則
 ├── migrations/
+├── research_notes/        # 研究筆記
 ├── server/                # Admin API
 ├── test/
 ├── up-design/             # 設計稽核紀錄
@@ -63,7 +64,8 @@ aamon/
 ├── skills-lock.json
 ├── tsconfig.json
 ├── vite.config.ts
-└── vitest.config.ts
+├── vitest.config.ts
+└── 比特幣歷史與深入介紹.md  # 文章草稿
 ```
 
 ## 📜 指令

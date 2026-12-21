@@ -2,29 +2,13 @@ import { z } from "zod";
 import { isLocale, LOCALES } from "./i18n/config";
 import type { Locale } from "./i18n/config";
 import type { ErrorCode } from "./i18n/dictionaries";
+import {
+  slugify,
+  TRANSLATION_FIELDS,
+  translationFieldName,
+} from "./post-fields";
 
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-
-export const TRANSLATION_FIELDS = ["title", "excerpt", "content"] as const;
-
-export type TranslationField = (typeof TRANSLATION_FIELDS)[number];
-
-export function translationFieldName(
-  field: TranslationField,
-  locale: Locale,
-): string {
-  return `${field}.${locale}`;
-}
-
-export function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .normalize("NFKD")
-    .replaceAll(/\p{M}+/gu, "")
-    .replaceAll(/[^a-z0-9]+/g, "-")
-    .slice(0, 80)
-    .replaceAll(/^-+|-+$/g, "");
-}
 
 export const translationSchema = z.object({
   title: z.string().trim().max(200),

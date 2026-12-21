@@ -1,14 +1,14 @@
 import type { MetadataRoute } from "next";
 import { getDb } from "@/db";
-import { LOCALE_META, LOCALES, SOURCE_LOCALE } from "@/lib/i18n/config";
+import { FALLBACK_LOCALE, LOCALE_META, LOCALES } from "@/lib/i18n/config";
 import type { Locale } from "@/lib/i18n/config";
 import { localizedPath } from "@/lib/i18n/routing";
-import { categoryPath, postPath } from "@/lib/i18n/seo";
+import { ABOUT_PATH, categoryPath, postPath } from "@/lib/i18n/seo";
 import { listPublishedCategories } from "@/lib/categories";
 import { listPublished } from "@/lib/posts";
 import { SITE_URL } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 function localizedUrls(path: string, locales: ReadonlyArray<Locale>) {
   return locales.map((locale) => ({
@@ -45,16 +45,26 @@ function latestUpdate(posts: ReadonlyArray<{ updatedAt: Date }>) {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, categories] = await Promise.all([
-    listPublished(getDb(), SOURCE_LOCALE),
+    listPublished(getDb(), FALLBACK_LOCALE),
     listPublishedCategories(getDb()),
   ]);
   return [
-    ...entries("/", LOCALES, SITE_URL, latestUpdate(posts)),
+    ...entries(
+      "/",
+      LOCALES,
+      `${SITE_URL}${localizedPath(FALLBACK_LOCALE)}`,
+      latestUpdate(posts),
+    ),
+    ...entries(
+      ABOUT_PATH,
+      LOCALES,
+      `${SITE_URL}${localizedPath(FALLBACK_LOCALE, ABOUT_PATH)}`,
+    ),
     ...categories.flatMap((category) =>
       entries(
         categoryPath(category.slug),
         LOCALES,
-        `${SITE_URL}${localizedPath(SOURCE_LOCALE, categoryPath(category.slug))}`,
+        `${SITE_URL}${localizedPath(FALLBACK_LOCALE, categoryPath(category.slug))}`,
         latestUpdate(
           posts.filter((post) => post.category?.slug === category.slug),
         ),
