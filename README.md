@@ -64,8 +64,7 @@ aamon/
 ├── skills-lock.json
 ├── tsconfig.json
 ├── vite.config.ts
-├── vitest.config.ts
-└── 比特幣歷史與深入介紹.md  # 文章草稿
+└── vitest.config.ts
 ```
 
 ## 📜 指令
