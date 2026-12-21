@@ -152,6 +152,7 @@ export const en = {
       invalid: "Invalid input",
       "not-found": "Post not found",
       "slug-taken": "This slug is already in use",
+      "slug-locked": "A published post's slug cannot be changed",
       "category-invalid": "Category not found",
       "category-names-required": "Enter a name in all three languages",
       "no-file": "Choose a file",

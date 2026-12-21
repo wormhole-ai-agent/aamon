@@ -4,7 +4,10 @@
 
 - `/admin` 路徑、Server Action 或 route handler 缺 `isAdminAuthorized` / Access JWT 驗證。
 - Markdown 未經 rehype-sanitize（`lib/markdown.ts`、`lib/x-article.ts`）即輸出為 HTML。
-- 改 `db/schema.ts` 無對應 `migrations/` 檔。
+- admin API 寫入路徑放寬 Origin 或 content-type 檢查。
+- Markdown 圖片放寬為非自家 R2 來源，或改回原生 `<img>`。
+- `safeRedirect` 放寬為可接受控制字元、反斜線或非站內路徑。
+- 允許已發佈文章修改 slug。
 - 手寫 UI 元件取代 shadcn（base）。
 - R2 用非 Standard 儲存類別（IA）。
 - D1 / R2 測試以手寫假資料表取代實際 migrations。

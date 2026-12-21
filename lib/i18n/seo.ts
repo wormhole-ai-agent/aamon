@@ -28,7 +28,7 @@ export function homeAlternates(locale: Locale) {
     types: feedTypes(locale),
     languages: {
       ...languageAlternates("/", LOCALES),
-      "x-default": localizedPath(FALLBACK_LOCALE),
+      "x-default": "/",
     },
   };
 }

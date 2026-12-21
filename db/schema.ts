@@ -28,9 +28,6 @@ export const posts = sqliteTable(
     sourceLocale: text("source_locale", { enum: LOCALES })
       .notNull()
       .default(SOURCE_LOCALE),
-    legacyTitle: text("title").notNull(),
-    legacyExcerpt: text("excerpt").notNull().default(""),
-    legacyContent: text("content").notNull().default(""),
     categoryId: integer("category_id").references(() => categories.id, {
       onDelete: "set null",
     }),
@@ -175,6 +172,7 @@ export const favorites = sqliteTable(
   (table) => [
     primaryKey({ columns: [table.userId, table.postId] }),
     index("favorites_user_created_idx").on(table.userId, table.createdAt),
+    index("favorites_post_id_idx").on(table.postId),
   ],
 );
 

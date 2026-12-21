@@ -3,9 +3,13 @@ import { expect, test } from "vitest";
 import { MAX_IMAGE_BYTES, uploadImage } from "../lib/media";
 
 test("合法圖片存入 R2 並帶 content-type", async () => {
-  const file = new File([new Uint8Array([1, 2, 3])], "a.png", {
-    type: "image/png",
-  });
+  const file = new File(
+    [new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1])],
+    "a.png",
+    {
+      type: "image/png",
+    },
+  );
   const result = await uploadImage(env.MEDIA, file);
   expect(result.ok).toBe(true);
   if (!result.ok) {
@@ -19,6 +23,11 @@ test("合法圖片存入 R2 並帶 content-type", async () => {
 test("拒絕非圖片類型與過大的檔案", async () => {
   const html = new File(["<b>x</b>"], "x.html", { type: "text/html" });
   expect(await uploadImage(env.MEDIA, html)).toEqual({
+    ok: false,
+    error: "unsupported-type",
+  });
+  const disguised = new File(["<b>x</b>"], "x.png", { type: "image/png" });
+  expect(await uploadImage(env.MEDIA, disguised)).toEqual({
     ok: false,
     error: "unsupported-type",
   });

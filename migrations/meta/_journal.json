@@ -29,6 +29,20 @@
       "when": 1797559196428,
       "tag": "0003_noisy_moonstone",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1797833153781,
+      "tag": "0004_drop_posts_legacy_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1797833162172,
+      "tag": "0005_favorites_post_id_index",
+      "breakpoints": true
     }
   ]
 }

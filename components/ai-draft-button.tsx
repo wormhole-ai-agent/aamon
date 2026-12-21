@@ -28,12 +28,16 @@ export function AiDraftButton({
 
   function onClick() {
     startTransition(async () => {
-      const result = await translateDraft(source, from, to);
-      if (result.ok) {
-        setError(null);
-        onDraft(result.translation);
-      } else {
-        setError(result.error);
+      try {
+        const result = await translateDraft(source, from, to);
+        if (result.ok) {
+          setError(null);
+          onDraft(result.translation);
+        } else {
+          setError(result.error);
+        }
+      } catch {
+        setError("translate-failed");
       }
     });
   }

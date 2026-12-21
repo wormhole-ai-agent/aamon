@@ -18,19 +18,11 @@ const XML_ESCAPES: Record<string, string> = {
   "'": "&apos;",
 };
 
-function isXmlSafe(char: string): boolean {
-  const code = char.codePointAt(0) ?? 0;
-  return code >= 0x20 || code === 0x09 || code === 0x0a || code === 0x0d;
-}
+const XML_FORBIDDEN =
+  /[^\t\n\r\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu;
 
 function stripForbidden(value: string): string {
-  let result = "";
-  for (const char of value) {
-    if (isXmlSafe(char)) {
-      result += char;
-    }
-  }
-  return result;
+  return value.replaceAll(XML_FORBIDDEN, "");
 }
 
 function escapeXml(value: string): string {
@@ -38,6 +30,11 @@ function escapeXml(value: string): string {
     /[&<>"']/g,
     (char) => XML_ESCAPES[char] ?? char,
   );
+}
+
+function lastBuild(posts: ReadonlyArray<{ updatedAt: Date }>): Date {
+  const latest = Math.max(...posts.map((post) => post.updatedAt.getTime()));
+  return Number.isFinite(latest) ? new Date(latest) : new Date();
 }
 
 export async function GET(_request: Request, { params }: LocaleParams) {
@@ -72,7 +69,7 @@ export async function GET(_request: Request, { params }: LocaleParams) {
     `<link>${escapeXml(home)}</link>`,
     `<description>${escapeXml(getDictionary(locale).site.description)}</description>`,
     `<language>${LOCALE_META[locale].htmlLang}</language>`,
-    `<lastBuildDate>${(posts[0]?.updatedAt ?? new Date()).toUTCString()}</lastBuildDate>`,
+    `<lastBuildDate>${lastBuild(posts).toUTCString()}</lastBuildDate>`,
     ...items,
     "</channel></rss>",
   ].join("");

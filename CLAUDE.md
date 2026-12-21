@@ -4,11 +4,9 @@
 - 架構長遠規劃，不採臨時方案。
 - 不靠規則，改 hooks 跑 lint。
 - UI 強制 shadcn（base）。
-- Cloudflare 使用 `cf` 執行。
 
-優先序：Lint > `.claude/rules/` > CLAUDE.md。CLAUDE.md 極簡，已存於代碼或 lint 的規則一律刪除。
+優先序：Lint > CLAUDE.md。CLAUDE.md 極簡，已存於代碼或 lint 的規則一律刪除。
 
 # 專案
 
 - vinext（Next App Router on Vite）部署 Cloudflare Workers；D1（Drizzle）、R2；admin 由 Cloudflare Access 保護。
-- Bindings 一律 `import { env } from "cloudflare:workers"`；測試用 `@cloudflare/vitest-plugin`（`cloudflare.config.ts` 在 `mode === "test"` 改用 stub 入口）。

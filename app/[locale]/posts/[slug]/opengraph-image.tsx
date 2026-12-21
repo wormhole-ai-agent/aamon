@@ -19,7 +19,7 @@ export default async function Image({
   ]);
   const post = await getPublishedSummaryBySlug(getDb(), slug, locale);
   if (!post) {
-    return renderOgImage(SITE_NAME);
+    return new Response(null, { status: 404 });
   }
   return cachedOgImage(
     `post/${locale}/${slug}/${post.updatedAt.getTime()}`,

@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# PostToolUse(Edit|Write)：prettier 自動格式化，ts/tsx 再跑 oxlint 與 vitest related；失敗以 exit 2 回報
 file=$(jq -r '.tool_input.file_path // empty')
 case "$file" in
   *.ts | *.tsx | *.md | *.json | *.css | *.mjs) ;;

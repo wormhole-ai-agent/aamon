@@ -91,3 +91,49 @@ test("模型對非空輸入回傳空字串時視為失敗，不當成功", async
     ),
   ).rejects.toThrow("Empty translation output");
 });
+
+test("fence 結尾須同字元且長度不短於開頭", () => {
+  const nested = ["````md", "```ts", "x", "```", "````", "後文"].join("\n");
+  expect(splitMarkdown(nested)).toEqual([
+    { text: "````md\n```ts\nx\n```\n````", translate: false },
+    { text: "後文", translate: true },
+  ]);
+  const mixed = ["```", "~~~", "y", "```", "後文"].join("\n");
+  expect(splitMarkdown(mixed)[0]).toEqual({
+    text: "```\n~~~\ny\n```",
+    translate: false,
+  });
+});
+
+test("超過上限的單一區塊依行切開", () => {
+  const list = Array.from({ length: 10 }, (_, i) => `- item ${i}`).join("\n");
+  const chunks = chunkBlocks([{ text: list, translate: true }], 30);
+  expect(chunks.length).toBeGreaterThan(1);
+  expect(chunks.every((chunk) => chunk.text.length <= 30)).toBe(true);
+  expect(chunks.map((chunk) => chunk.text).join("\n")).toBe(list);
+});
+
+test("翻譯並行數不超過上限", async () => {
+  let running = 0;
+  let peak = 0;
+  const generate: TextGenerator = async ({ user }) => {
+    running += 1;
+    peak = Math.max(peak, running);
+    await new Promise<void>((resolve) => {
+      setTimeout(resolve, 5);
+    });
+    running -= 1;
+    return user;
+  };
+  const content = Array.from({ length: 30 }, (_, i) => `段落 ${i}`).join(
+    "\n\n",
+  );
+  await translatePost(
+    { title: "t", excerpt: "e", content: content.repeat(400) },
+    "zh-TW",
+    "en",
+    generate,
+  );
+  expect(peak).toBeLessThanOrEqual(4);
+  expect(peak).toBeGreaterThan(1);
+});

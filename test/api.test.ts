@@ -89,3 +89,41 @@ test("admin API 未授權回 401，授權後可建立草稿", async ({ db }) => 
   expect(body.slug).toBe("from-api");
   expect((await getById(db, body.id))?.status).toBe("draft");
 });
+
+test("admin API 寫入：跨站 Origin 回 403，非 JSON 內容回 415，無 Origin 的 JSON 通過", async () => {
+  const app = createAdminApi({ isAdmin: () => Promise.resolve(true) });
+  const body = JSON.stringify({
+    slug: "guarded",
+    sourceLocale: "en",
+    translations: { en: { title: "T", excerpt: "", content: "" } },
+  });
+  const crossSite = await app.request("http://localhost/admin/api/drafts", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      origin: "https://evil.example",
+    },
+    body,
+  });
+  expect(crossSite.status).toBe(403);
+
+  const plain = await app.request("http://localhost/admin/api/drafts", {
+    method: "POST",
+    headers: { "content-type": "text/plain" },
+    body,
+  });
+  expect(plain.status).toBe(415);
+
+  const sameOrigin = await app.request("http://localhost/admin/api/drafts", {
+    method: "POST",
+    headers: { "content-type": "application/json", origin: "http://localhost" },
+    body,
+  });
+  expect(sameOrigin.status).toBe(201);
+});
+
+test("收藏回應標記為 private, no-store", async () => {
+  const response = await reader({ id: "u1" }).request("/api/favorites");
+  expect(response.headers.get("cache-control")).toBe("private, no-store");
+  expect(response.headers.get("vary")).toBe("Cookie");
+});

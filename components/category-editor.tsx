@@ -46,7 +46,9 @@ export function CategoryEditor({ category }: { category?: Category }) {
           <Input
             id={`name.${locale}`}
             name={`name.${locale}`}
-            defaultValue={category?.names[locale]}
+            defaultValue={
+              state?.values.names[locale] ?? category?.names[locale]
+            }
             aria-invalid={state?.field === "names"}
           />
         </div>
@@ -59,7 +61,7 @@ export function CategoryEditor({ category }: { category?: Category }) {
           name="sortOrder"
           type="number"
           min={0}
-          defaultValue={category?.sortOrder ?? 0}
+          defaultValue={state?.values.sortOrder ?? category?.sortOrder ?? 0}
         />
       </div>
       {state?.field === "form" && <FieldError message={errors[state.error]} />}

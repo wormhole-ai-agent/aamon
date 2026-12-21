@@ -7,7 +7,9 @@ import {
   imageRequestSchema,
   workersAiImageGenerator,
 } from "../lib/image-gen";
+import { imagesBindingMeasurer } from "../lib/image-size";
 import { uploadImage } from "../lib/media";
+import type { PostFormError } from "../lib/post-input";
 
 export type AdminApiDeps = {
   isAdmin: (headers: Headers) => Promise<boolean>;
@@ -82,6 +84,28 @@ const uploadRoute = createRoute({
   responses: { 200: json("Uploaded"), 400: json("Invalid") },
 });
 
+function failureBody(
+  result:
+    { status: 400; form: PostFormError } | { status: number; error: string },
+) {
+  return "form" in result ? result.form : { error: result.error };
+}
+
+function draftSummary(result: { id: number; slug: string }) {
+  return {
+    id: result.id,
+    slug: result.slug,
+    editUrl: `/admin/posts/${result.id}`,
+  };
+}
+
+function measurer() {
+  return imagesBindingMeasurer(env.IMAGES);
+}
+
+const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
+const ACCEPTED_BODY_TYPES = ["application/json", "multipart/form-data"];
+
 export function createAdminApi({ isAdmin }: AdminApiDeps) {
   const app = new OpenAPIHono().basePath("/admin/api");
 
@@ -92,6 +116,24 @@ export function createAdminApi({ isAdmin }: AdminApiDeps) {
     await next();
   });
 
+  app.use("*", async (c, next) => {
+    if (SAFE_METHODS.has(c.req.method)) {
+      await next();
+      return;
+    }
+    const origin = c.req.header("origin");
+    if (origin !== undefined && origin !== new URL(c.req.url).origin) {
+      return c.json({ error: "forbidden-origin" }, 403);
+    }
+    const contentType = c.req.header("content-type") ?? "";
+    if (!ACCEPTED_BODY_TYPES.some((type) => contentType.startsWith(type))) {
+      return c.json({ error: "unsupported-content-type" }, 415);
+    }
+    await next();
+  });
+
+  app.onError((_error, c) => c.json({ error: "internal-error" }, 500));
+
   const api = app
     .openapi(createDraftRoute, async (c) => {
       const result = await createDraft(
@@ -99,19 +141,9 @@ export function createAdminApi({ isAdmin }: AdminApiDeps) {
         await c.req.json().catch(() => null),
       );
       if (!result.ok) {
-        return c.json(
-          result.status === 400 ? result.form : { error: result.error },
-          result.status,
-        );
+        return c.json(failureBody(result), result.status);
       }
-      return c.json(
-        {
-          id: result.id,
-          slug: result.slug,
-          editUrl: `/admin/posts/${result.id}`,
-        },
-        201,
-      );
+      return c.json(draftSummary(result), 201);
     })
     .openapi(updateDraftRoute, async (c) => {
       const result = await updateDraft(
@@ -120,19 +152,9 @@ export function createAdminApi({ isAdmin }: AdminApiDeps) {
         await c.req.json().catch(() => null),
       );
       if (!result.ok) {
-        return c.json(
-          result.status === 400 ? result.form : { error: result.error },
-          result.status,
-        );
+        return c.json(failureBody(result), result.status);
       }
-      return c.json(
-        {
-          id: result.id,
-          slug: result.slug,
-          editUrl: `/admin/posts/${result.id}`,
-        },
-        200,
-      );
+      return c.json(draftSummary(result), 200);
     })
     .openapi(imageRoute, async (c) => {
       const { prompt, kind } = c.req.valid("json");
@@ -146,7 +168,7 @@ export function createAdminApi({ isAdmin }: AdminApiDeps) {
           prompt,
           kind,
         );
-        const result = await uploadImage(env.MEDIA, file);
+        const result = await uploadImage(env.MEDIA, file, measurer());
         if (!result.ok) {
           return c.json({ error: result.error }, 400);
         }
@@ -157,7 +179,7 @@ export function createAdminApi({ isAdmin }: AdminApiDeps) {
     })
     .openapi(uploadRoute, async (c) => {
       const { file } = c.req.valid("form");
-      const result = await uploadImage(env.MEDIA, file);
+      const result = await uploadImage(env.MEDIA, file, measurer());
       if (!result.ok) {
         return c.json({ error: result.error }, 400);
       }

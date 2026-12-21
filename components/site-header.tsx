@@ -29,7 +29,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
         href={localizedPath(locale)}
         className="text-primary inline-flex min-h-6 items-center gap-3 text-xl font-semibold pointer-coarse:min-h-11"
       >
-        <Image src={logo} alt="" width={44} height={44} priority unoptimized />
+        <Image src={logo} alt="" width={44} height={44} sizes="44px" priority />
         {SITE_NAME}
       </Link>
       <div className="flex items-center gap-1">

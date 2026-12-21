@@ -39,6 +39,7 @@ function createAuth() {
         },
       }),
     ],
+    advanced: { ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] } },
     session: { cookieCache: { enabled: true, maxAge: 5 * 60 } },
     rateLimit: {
       enabled: true,

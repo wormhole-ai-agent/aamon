@@ -31,11 +31,18 @@ export function FavoriteButton({ postId }: { postId: number }) {
     startTransition(async () => {
       setOptimistic(next);
       const param = { postId: String(postId) };
-      const response = next
-        ? await apiClient.api.favorites[":postId"].$put({ param })
-        : await apiClient.api.favorites[":postId"].$delete({ param });
-      if (response.ok) {
-        favorites.set(postId, next);
+      try {
+        const response = next
+          ? await apiClient.api.favorites[":postId"].$put({ param })
+          : await apiClient.api.favorites[":postId"].$delete({ param });
+        if (response.ok) {
+          favorites.set(postId, next);
+          if (!next && pathname === localizedPath(locale, "/favorites")) {
+            router.refresh();
+          }
+        }
+      } catch {
+        return;
       }
     });
   }
@@ -46,6 +53,7 @@ export function FavoriteButton({ postId }: { postId: number }) {
       size="icon"
       aria-label={label}
       aria-pressed={optimistic}
+      disabled={!favorites.ready}
       onClick={toggle}
     >
       <BookmarkIcon className={optimistic ? "fill-current" : undefined} />

@@ -11,13 +11,15 @@ type Outcome = { article: XArticle } | { failed: true };
 
 async function copyArticle(source: string): Promise<Outcome> {
   try {
-    const article = await exportXArticle(source);
+    const exported = exportXArticle(source);
     await navigator.clipboard.write([
       new ClipboardItem({
-        "text/html": new Blob([article.html], { type: "text/html" }),
+        "text/html": exported.then(
+          (article) => new Blob([article.html], { type: "text/html" }),
+        ),
       }),
     ]);
-    return { article };
+    return { article: await exported };
   } catch {
     return { failed: true };
   }

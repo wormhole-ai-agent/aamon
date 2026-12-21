@@ -147,6 +147,7 @@ export const zhTW = {
       invalid: "輸入有誤",
       "not-found": "找不到文章",
       "slug-taken": "此網址已被使用",
+      "slug-locked": "已發佈文章的網址不可修改",
       "category-invalid": "分類不存在",
       "category-names-required": "請填寫三種語言的名稱",
       "no-file": "請選擇檔案",
