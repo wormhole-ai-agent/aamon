@@ -9,7 +9,7 @@ const nameSchema = z
   .min(1, "category-names-required" satisfies ErrorCode)
   .max(50);
 
-const categoryInputSchema = z.object({
+export const categoryInputSchema = z.object({
   slug: z
     .string()
     .trim()
