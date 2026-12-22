@@ -1,5 +1,6 @@
 import { env } from "cloudflare:workers";
 import { expect } from "vitest";
+import { getCategoryBySlug } from "../lib/categories";
 import { createPost, getById } from "../lib/posts";
 import { createAdminApi } from "../server/admin-api";
 import { createApi } from "../server/api";
@@ -126,4 +127,24 @@ test("收藏回應標記為 private, no-store", async () => {
   const response = await reader({ id: "u1" }).request("/api/favorites");
   expect(response.headers.get("cache-control")).toBe("private, no-store");
   expect(response.headers.get("vary")).toBe("Cookie");
+});
+
+test("admin API 建立分類，已存在時沿用不覆寫", async ({ db }) => {
+  const app = createAdminApi({ isAdmin: () => Promise.resolve(true) });
+  const post = (name: string) =>
+    app.request("/admin/api/categories", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        slug: "dev-tools",
+        names: { en: name, zh: name, "zh-TW": name },
+        sortOrder: 0,
+      }),
+    });
+
+  expect((await post("Dev Tools")).status).toBe(201);
+  expect((await post("Other")).status).toBe(200);
+  expect((await getCategoryBySlug(db, "dev-tools"))?.names.en).toBe(
+    "Dev Tools",
+  );
 });

@@ -1,6 +1,8 @@
 import { env } from "cloudflare:workers";
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import { getDb } from "../db";
+import { createCategory } from "../lib/categories";
+import { categoryInputSchema } from "../lib/category-input";
 import { createDraft, updateDraft } from "../lib/drafts";
 import {
   generateImage,
@@ -46,6 +48,23 @@ const updateDraftRoute = createRoute({
     body: draftBody,
   },
   responses: { 200: json("Updated"), ...draftResponses },
+});
+
+const categoryRoute = createRoute({
+  method: "post",
+  path: "/categories",
+  request: {
+    body: {
+      content: { "application/json": { schema: categoryInputSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: json("Already exists"),
+    201: json("Created"),
+    400: json("Invalid"),
+    500: json("Failed"),
+  },
 });
 
 const imageRoute = createRoute({
@@ -155,6 +174,11 @@ export function createAdminApi({ isAdmin }: AdminApiDeps) {
         return c.json(failureBody(result), result.status);
       }
       return c.json(draftSummary(result), 200);
+    })
+    .openapi(categoryRoute, async (c) => {
+      const input = c.req.valid("json");
+      const result = await createCategory(getDb(), input);
+      return c.json({ slug: input.slug }, result.ok ? 201 : 200);
     })
     .openapi(imageRoute, async (c) => {
       const { prompt, kind } = c.req.valid("json");

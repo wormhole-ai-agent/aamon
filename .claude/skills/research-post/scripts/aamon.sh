@@ -15,13 +15,22 @@ post() {
     --data-binary @- "$base/admin/api/$1"
 }
 
+# draft.json 帶 categoryNames 時，分類不存在就先建立（已存在則不動）
+ensure_category() {
+  jq -e '.categoryNames' "$1" >/dev/null || return 0
+  jq '{slug: .category, names: .categoryNames, sortOrder: 0}' "$1" | METHOD=POST post categories >&2
+  echo >&2
+}
+
 case "${1:-}" in
   draft)
     [ -f "${2:-}" ] || { echo "用法：aamon.sh draft <draft.json>" >&2; exit 2; }
+    ensure_category "$2"
     post drafts <"$2"
     ;;
   update)
     [[ "${2:-}" =~ ^[1-9][0-9]*$ && -f "${3:-}" ]] || { echo "用法：aamon.sh update <id> <draft.json>" >&2; exit 2; }
+    ensure_category "$3"
     METHOD=PUT post "drafts/$2" <"$3"
     ;;
   image)

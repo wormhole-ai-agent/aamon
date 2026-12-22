@@ -26,6 +26,7 @@ disable-model-invocation: true
 {
   "sourceLocale": "en",
   "category": "<分類資料夾名>",
+  "categoryNames": { "en": "", "zh": "", "zh-TW": "" },
   "translations": {
     "en": { "title": "", "excerpt": "", "content": "" },
     "zh": { "title": "", "excerpt": "", "content": "" },
@@ -34,7 +35,7 @@ disable-model-invocation: true
 }
 ```
 
-`category` 是 admin 分類的 slug（通常同 `article/<分類>/` 資料夾名）；分類不存在時 API 回 400，請使用者先在 `/admin/categories` 建立。title ≤ 200 字、excerpt ≤ 300 字，依 `references/x-article.md` § 標題與摘要寫（步驟 10 的 title / excerpt）；content 是不含 title 的 markdown。目錄內有 `post.id` 就執行 `scripts/aamon.sh update <id> draft.json` 覆蓋既有草稿（已發布的文章會被拒絕）；沒有就執行 `scripts/aamon.sh draft draft.json`，並把回傳的 `id` 存成 `post.id`。把回傳的 `editUrl` 接在站台網址後回報給使用者，並說明三個語言都在 tab 裡，請他審核後自行發布。
+`category` 是分類的 slug（通常同 `article/<分類>/` 資料夾名），`categoryNames` 是三語顯示名稱（各 ≤ 50 字）；分類不存在時 `scripts/aamon.sh` 會用它自動建立，已存在則不改動。自動建立了分類就在回報時說明。title ≤ 200 字、excerpt ≤ 300 字，依 `references/x-article.md` § 標題與摘要寫（步驟 10 的 title / excerpt）；content 是不含 title 的 markdown。目錄內有 `post.id` 就執行 `scripts/aamon.sh update <id> draft.json` 覆蓋既有草稿（已發布的文章會被拒絕）；沒有就執行 `scripts/aamon.sh draft draft.json`，並把回傳的 `id` 存成 `post.id`。把回傳的 `editUrl` 接在站台網址後回報給使用者，並說明三個語言都在 tab 裡，請他審核後自行發布。
 
 ## 規則
 
