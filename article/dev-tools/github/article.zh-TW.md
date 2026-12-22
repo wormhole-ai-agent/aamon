@@ -1,4 +1,4 @@
-![桌上的筆電，上方有兩道虛點弧線](https://media.aamon.cc/images/73389b7c-48ea-448e-b73e-1e335914bd4c.jpg)
+![兩側有 git 分支線的 GitHub 標誌](https://media.aamon.cc/images/3d8f4ac7-e719-4987-9658-22167a38309a.jpg)
 
 不用安裝任何軟體，你就能在 GitHub 上建立專案，並合併自己的第一次修改。GitHub 官方的 [Hello World 練習](https://docs.github.com/en/get-started/start-your-journey/hello-world)寫得很清楚：你不需要會寫程式，也不需要會用指令列。
 

@@ -1,4 +1,4 @@
-![桌上的笔记本电脑，上方有两道虚点弧线](https://media.aamon.cc/images/73389b7c-48ea-448e-b73e-1e335914bd4c.jpg)
+![两侧有 git 分支线的 GitHub 标志](https://media.aamon.cc/images/3d8f4ac7-e719-4987-9658-22167a38309a.jpg)
 
 不用装任何软件，你就能在 GitHub 上建项目，并合并自己的第一次改动。GitHub 官方的 [Hello World 练习](https://docs.github.com/en/get-started/start-your-journey/hello-world)说得很明白：不需要会写代码，也不需要会用命令行。
 
