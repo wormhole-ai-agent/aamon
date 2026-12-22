@@ -96,7 +96,7 @@ aamon/
 | 腳本                         | 事件        | 用途                                               |
 | ---------------------------- | ----------- | -------------------------------------------------- |
 | `.claude/hooks/post-edit.sh` | PostToolUse | 對變更檔跑 prettier、oxlint 與 vitest related      |
-| `.claude/hooks/stop.sh`      | Stop        | 結束前跑型別檢查、受影響測試與 migrations 漂移檢查 |
+| `.claude/hooks/stop.sh`      | Stop        | 結束前跑格式、型別、相關測試與 migrations 漂移檢查 |
 | `.claude/hooks/pre-bash.sh`  | PreToolUse  | 擋下 wrangler 指令，Cloudflare 一律用 cf           |
 
 ## 🔌 Plugins

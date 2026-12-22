@@ -1,4 +1,4 @@
-![A laptop on a desk with two dotted paths arcing above it](https://media.aamon.cc/images/73389b7c-48ea-448e-b73e-1e335914bd4c.jpg)
+![The GitHub mark between two git branch lines](https://media.aamon.cc/images/3d8f4ac7-e719-4987-9658-22167a38309a.jpg)
 
 You can create a project on GitHub and merge your first change into it without installing anything. GitHub's own [Hello World exercise](https://docs.github.com/en/get-started/start-your-journey/hello-world) says you don't need to know how to code or use the command line.
 
