@@ -139,6 +139,7 @@ export const en = {
       translating: "Translating…",
       aiDraftHint:
         "The AI draft replaces this language's current content. Review it before saving.",
+      upload: "Upload image",
       xCopy: "Copy to X",
       xCopied: "Copied. Paste into the X editor",
       xCover: "Cover (save it, then upload in the cover field)",

@@ -2,6 +2,8 @@
 
 用 Markdown 寫文章、在 `/admin` 管理並一鍵分享的多語部落格，跑在 Cloudflare Workers 上。
 
+[功能](#-功能)・[快速開始](#-快速開始)・[結構](#-結構)・[指令](#-指令)・[Skills](#-skills)・[Hooks](#-hooks)・[Plugins](#-plugins)
+
 ## ✨ 功能
 
 | 功能          | 說明                                                         |

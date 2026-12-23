@@ -23,3 +23,15 @@ rAF loop（每幀 delta 存於 `window`，dropped = delta > 25ms），無 CPU th
 | 全站                                 | Upscaled images (shown × DPR > 1.33× natural)           | 0                   | 無圖片                                       |
 | 全站                                 | Largest image KiB / font KiB (production build only)    | 未驗證（dev build） |                                              |
 | 全站                                 | Transfer KiB: JS / CSS / images (production build only) | 未驗證（dev build） |                                              |
+
+## Production build（2026-12-23，reports/2026-12-23-1159.md）
+
+本機 `vite preview` 冷載入與 layout shift；不可與上表 dev build 數字比較。轉場掉幀本輪未重測，沿用上表。
+
+| Page / component                | Metric               | Value         | Notes                                              |
+| ------------------------------- | -------------------- | ------------- | -------------------------------------------------- |
+| `/zh-TW` 文章頁                 | Font files / KiB     | 1 / 31        | 中文用系統字型                                     |
+| `/en`、`/en/about`、`/en/login` | Layout shift on load | 0             | 375 / 1440                                         |
+| 文章頁（本機測試文章）          | Layout shift on load | 0.018 / 0.006 | 375 / 1440；本機 R2 無圖，尺寸走 1280×720 fallback |
+| 公開頁                          | CSS / font KiB       | 107 / 31      | 未壓縮                                             |
+| 公開頁                          | JS KiB               | 832–845       | 本機未壓縮，線上 br 約 285                         |

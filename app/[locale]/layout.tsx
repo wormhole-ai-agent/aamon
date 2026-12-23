@@ -6,6 +6,7 @@ import {
   documentViewport,
 } from "@/components/document-shell";
 import { SiteHeaderSkeleton } from "@/components/page-skeletons";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { resolveLocaleParam } from "@/lib/i18n/request";
 import type { LocaleParams } from "@/lib/i18n/request";
@@ -29,6 +30,7 @@ export default async function LocaleLayout({
         <SiteHeader locale={locale} />
       </Suspense>
       {children}
+      <SiteFooter locale={locale} />
     </DocumentShell>
   );
 }

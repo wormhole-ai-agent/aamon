@@ -100,9 +100,16 @@ export function PostEditor({
             readOnly={Boolean(post?.publishedAt)}
             placeholder="my-post"
             aria-invalid={state?.field === "slug"}
+            aria-describedby={
+              state?.field === "slug" ? "slug-error" : undefined
+            }
           />
           {state?.field === "slug" && (
-            <p role="alert" className="text-destructive text-sm">
+            <p
+              id="slug-error"
+              role="alert"
+              className="text-destructive text-sm"
+            >
               {errors[state.error]}
             </p>
           )}
@@ -126,6 +133,9 @@ export function PostEditor({
             <SelectTrigger
               aria-label={editor.category}
               aria-invalid={state?.field === "category"}
+              aria-describedby={
+                state?.field === "category" ? "category-error" : undefined
+              }
             >
               <SelectValue />
             </SelectTrigger>
@@ -138,7 +148,11 @@ export function PostEditor({
             </SelectContent>
           </Select>
           {state?.field === "category" && (
-            <p role="alert" className="text-destructive text-sm">
+            <p
+              id="category-error"
+              role="alert"
+              className="text-destructive text-sm"
+            >
               {errors[state.error]}
             </p>
           )}

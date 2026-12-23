@@ -50,12 +50,14 @@ export function r2ImageSizeResolver(
     if (cache.has(key)) {
       return cache.get(key) ?? null;
     }
-    const object = await bucket.get(key);
-    const size =
-      toSize(object?.customMetadata) ??
-      (object && measure
+    const head = await bucket.head(key);
+    let size = toSize(head?.customMetadata);
+    if (!size && head && measure) {
+      const object = await bucket.get(key);
+      size = object
         ? await measure(new Blob([await object.arrayBuffer()]).stream())
-        : null);
+        : null;
+    }
     cache.set(key, size);
     return size;
   };

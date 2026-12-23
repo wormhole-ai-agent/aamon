@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Noto_Sans_TC } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import { I18nProvider } from "@/components/i18n-provider";
 import { LOCALE_META } from "@/lib/i18n/config";
 import type { Locale } from "@/lib/i18n/config";
@@ -11,13 +11,6 @@ const fontJetbrains = JetBrains_Mono({
   weight: ["400", "700"],
   subsets: ["latin"],
   variable: "--font-jetbrains",
-});
-
-const fontNotoTc = Noto_Sans_TC({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  variable: "--font-noto-tc",
-  preload: false,
 });
 
 export const documentViewport: Viewport = {
@@ -51,7 +44,7 @@ export function DocumentShell({
   return (
     <html
       lang={LOCALE_META[locale].htmlLang}
-      className={`${fontJetbrains.variable} ${fontNotoTc.variable}`}
+      className={fontJetbrains.variable}
     >
       <head>
         <link rel="describedby" type="text/markdown" href="/llms.txt" />

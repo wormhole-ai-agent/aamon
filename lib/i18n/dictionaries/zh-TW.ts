@@ -135,6 +135,7 @@ export const zhTW = {
       aiDraft: "AI 草稿",
       translating: "翻譯中…",
       aiDraftHint: "AI 草稿會覆蓋此語言目前的內容，送出前請校對。",
+      upload: "上傳圖片",
       xCopy: "複製到 X",
       xCopied: "已複製，貼到 X 編輯器",
       xCover: "封面（請另存後上傳到封面欄）",
