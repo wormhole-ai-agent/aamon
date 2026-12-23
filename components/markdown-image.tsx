@@ -1,6 +1,6 @@
 import { env } from "cloudflare:workers";
-import Image from "next/image";
 import type { ComponentProps } from "react";
+import { MediaImage } from "@/components/media-image";
 import { imagesBindingMeasurer, r2ImageSizeResolver } from "@/lib/image-size";
 import type { ImageSizeResolver } from "@/lib/image-size";
 
@@ -28,15 +28,13 @@ export async function MarkdownImage({
   }
   const { width, height } = (await resolveSize(src)) ?? FALLBACK_SIZE;
   return (
-    <Image
+    <MediaImage
       src={src}
       alt={alt ?? ""}
       title={title}
       width={width}
       height={height}
-      sizes="(min-width: 42rem) 42rem, 100vw"
-      priority={rest["data-first"] === "true"}
-      className="h-auto max-w-full"
+      eager={rest["data-first"] === "true"}
     />
   );
 }

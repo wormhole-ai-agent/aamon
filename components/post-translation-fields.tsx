@@ -96,13 +96,18 @@ export function PostTranslationFields({
           id={id("title")}
           value={value.title}
           aria-invalid={titleError !== null}
+          aria-describedby={titleError ? id("title-error") : undefined}
           onChange={(event) => {
             const title = event.target.value;
             update(() => ({ title }));
           }}
         />
         {titleError && (
-          <p role="alert" className="text-destructive text-sm">
+          <p
+            id={id("title-error")}
+            role="alert"
+            className="text-destructive text-sm"
+          >
             {errors[titleError]}
           </p>
         )}
@@ -132,6 +137,7 @@ export function PostTranslationFields({
               <Input
                 type="file"
                 accept="image/*"
+                aria-label={editor.upload}
                 onChange={onUpload}
                 disabled={busy}
               />

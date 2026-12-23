@@ -49,7 +49,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     listPublishedCategories(getDb()),
   ]);
   return [
-    ...entries("/", LOCALES, `${SITE_URL}/`, latestUpdate(posts)),
+    ...entries(
+      "/",
+      LOCALES,
+      `${SITE_URL}${localizedPath(FALLBACK_LOCALE)}`,
+      latestUpdate(posts),
+    ),
     ...entries(
       ABOUT_PATH,
       LOCALES,

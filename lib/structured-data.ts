@@ -1,8 +1,8 @@
-import { LOCALE_META } from "./i18n/config";
+import { FALLBACK_LOCALE, LOCALE_META } from "./i18n/config";
 import type { Locale } from "./i18n/config";
 import { getDictionary } from "./i18n/dictionaries";
 import { localizedPath } from "./i18n/routing";
-import { postPath } from "./i18n/seo";
+import { ABOUT_PATH, postPath } from "./i18n/seo";
 import type { LocalizedPost } from "./posts";
 import { AUTHOR_NAME, SITE_NAME, SITE_URL, siteTitle } from "./site";
 
@@ -13,7 +13,7 @@ const author = {
   "@type": "Person",
   "@id": authorId,
   name: AUTHOR_NAME,
-  url: SITE_URL,
+  url: `${SITE_URL}${localizedPath(FALLBACK_LOCALE, ABOUT_PATH)}`,
 };
 
 export function websiteGraph(locale: Locale) {

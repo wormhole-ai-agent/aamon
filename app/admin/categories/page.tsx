@@ -20,9 +20,11 @@ export const dynamic = "force-dynamic";
 
 export default async function CategoriesPage() {
   await requireAdmin();
-  const locale = await getRequestLocale();
+  const [locale, categories] = await Promise.all([
+    getRequestLocale(),
+    listCategories(getDb()),
+  ]);
   const { categories: labels } = getDictionary(locale).admin;
-  const categories = await listCategories(getDb());
 
   return (
     <section className="flex flex-col gap-4">

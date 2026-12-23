@@ -134,7 +134,7 @@ Aamon 是近黑底磷光綠的終端機風個人筆記本：近黑綠畫布、�
 
 ## 3. Typography Rules
 
-**字體家族：** JetBrains Mono（等寬、終端機質感），最終 fallback 為 `ui-monospace, monospace`。中文 fallback 至 Noto Sans TC（僅載入 400／700，中文延遲載入）。標題與內文共用同一字族（`--font-heading: var(--font-sans)`），階層完全靠字級與粗細（400 / 700）建立；因為只載入兩種字重，原本的 500／600 會落到最接近的 400／700。
+**字體家族：** JetBrains Mono（等寬、終端機質感）為唯一網頁字型；中文一律用系統字型，不下載中文網頁字型（檔案過大）：繁中 PingFang TC／Microsoft JhengHei／Noto Sans CJK TC，簡中（`lang="zh-Hans"`）改用對應的 SC 字型，由 `--font-cjk` 依 `:lang()` 切換，最終 fallback 為 `ui-monospace, monospace`。標題與內文共用同一字族（`--font-heading: var(--font-sans)`），階層完全靠字級與粗細（400 / 700）建立。
 
 ### Hierarchy & Weights
 
@@ -182,6 +182,7 @@ Aamon 是近黑底磷光綠的終端機風個人筆記本：近黑綠畫布、�
 - **文章頁：** 左上角為 Faded Green 小字「← 返回」；首頁不顯示可見標題與描述，僅留 `sr-only` H1。
 - **後台：** 頂部水平列，「管理後台」（粗體）+「查看網站」（Faded Green 小字），右側語言選單，下方 Deep Fern hairline 分隔。
 - **觸控：** 所有文字連結在粗指標裝置上最小高度 44px。
+- **頁尾：** 僅一個 Faded Green 小字「關於」連結，位於前台各頁底部。
 - **換頁：** 前進／返回以 `nav-forward` / `nav-back` view transition 淡入（250ms、`cubic-bezier(0.23, 1, 0.32, 1)`）；寬度 < 768px 時加上 ±2rem 水平滑入。尊重 `prefers-reduced-motion`。
 
 ### Inputs & Forms
@@ -237,7 +238,7 @@ Void Black `#080b08`、Terminal Card `#0f130e`、Dim Moss `#101f0d`、Deep Fern 
 
 1. _Blog home:_ "A minimal single-column blog homepage on a near-black green background (#080b08), 672px wide, left-aligned, set entirely in JetBrains Mono with pale phosphor (#cae8c3) body text and bright phosphor green (#6fdb55) titles. A slim header with a logo and site name on the left and three ghost icon buttons (category, language, user) on the right, followed by a vertical stack of post cards spaced 24px apart. Each card has sharp square corners, a #0f130e fill, a hairline dark-green ring, a faint green glow around it, 24px padding, an 18px green title, up to three lines of 14px muted green (#93c089) excerpt, and a bottom row with a small dark-green badge on the left and a 12px muted date plus a bookmark icon button on the right. No images, no rounded corners, no other colors."
 2. _Article page:_ "A reading page in the same terminal style: small muted-green '← 返回' link at top left, a dark-green category badge, a 30px bold green title, a row with muted 'author · date' on the left and bookmark + share icon buttons on the right, then long-form prose at 16px with 1.75 line height, green headings and links, and code blocks on a #0f130e background."
-3. _Login:_ "A 384px-wide centered-column login page on pure black: a 24px bold green heading, a muted description, two full-width outlined square buttons labelled Google and GitHub with a dark-green border, then an email input with a dark-green border and a solid green submit button with black text."
+3. _Login:_ "A 384px-wide centered-column login page on a near-black green background (#080b08): a 24px bold green heading, a muted description, two full-width outlined square buttons labelled Google and GitHub with a dark-green border, then an email input with a dark-green border and a solid green submit button with black text."
 4. _Admin list:_ "A compact admin dashboard, 896px wide, with a top text nav separated by a dark-green hairline. A table of posts with a square badge (solid green 'Published' / dark-green 'Draft'), small outlined square buttons for view and edit, plus a soft red-tinted delete button."
 
 ### Incremental Iteration
