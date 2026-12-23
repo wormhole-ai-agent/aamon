@@ -9,8 +9,8 @@
       "sourceType": "github"
     },
     "humanizer": {
-      "commit": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
-      "computedHash": "5b1f74c933f91161808a82179bbd2b93b2d352c7275ca04e74bd4d691651a6ab",
+      "commit": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "computedHash": "5ecbacbfa039a4549479be8cf2e9c52ad051d6d8b615be862aa706e3d9c5c380",
       "installMode": "copy",
       "skillPath": "SKILL.md",
       "source": "blader/humanizer",
@@ -33,8 +33,8 @@
       "sourceType": "github"
     },
     "speak-human-tw": {
-      "commit": "20e7d2093981899c7c51749e71f8161c52ce428d",
-      "computedHash": "0d11d1833df1ee8f669c45eb946a63fb48b26650d0d92efae4085da493787f0a",
+      "commit": "980242d59799bd477c2597e635d4e33e0941e66b",
+      "computedHash": "b96cf922c24d85dd2c68e8a52488b8757a95ac97e161eb2cf6eeedb68bb933e6",
       "installMode": "copy",
       "skillPath": "SKILL.md",
       "source": "Raymondhou0917/speak-human-tw",
