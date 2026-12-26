@@ -137,3 +137,33 @@ export async function updateDraft(
   }
   return { ok: true, id: result.post.id, slug: result.post.slug };
 }
+
+export type PublishDraftResult =
+  | { ok: true; id: number; slug: string }
+  | {
+      ok: false;
+      status: 404 | 409;
+      error: "not-found" | "slug-taken" | "slug-locked" | "category-not-found";
+    };
+
+export async function publishDraft(
+  db: Db,
+  id: number,
+): Promise<PublishDraftResult> {
+  const current = await getById(db, id);
+  if (!current) {
+    return { ok: false, status: 404, error: "not-found" };
+  }
+  if (current.status === "published") {
+    return { ok: true, id, slug: current.slug };
+  }
+  const result = await updatePost(db, id, { ...current, status: "published" });
+  if (!result.ok) {
+    return {
+      ok: false,
+      status: result.reason === "not-found" ? 404 : 409,
+      error: result.reason,
+    };
+  }
+  return { ok: true, id, slug: result.post.slug };
+}

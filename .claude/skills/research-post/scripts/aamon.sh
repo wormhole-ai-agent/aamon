@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 用法：aamon.sh draft <draft.json> | update <id> <draft.json> | image <cover|inline> <prompt> | upload <圖檔>
+# 用法：aamon.sh draft <draft.json> | update <id> <draft.json> | image <cover|inline> <prompt> | upload <圖檔> | publish <id> | next-category
 # 需要環境變數：AAMON_ACCESS_CLIENT_ID、AAMON_ACCESS_CLIENT_SECRET；AAMON_BASE_URL 預設正式站
 set -euo pipefail
 
@@ -46,8 +46,15 @@ case "${1:-}" in
     [ -f "${2:-}" ] || { echo "用法：aamon.sh upload <圖檔>" >&2; exit 2; }
     send upload --form "file=@\"$2\""
     ;;
+  publish)
+    [[ "${2:-}" =~ ^[1-9][0-9]*$ ]] || { echo "用法：aamon.sh publish <id>" >&2; exit 2; }
+    post "drafts/$2/publish" <<<'{}'
+    ;;
+  next-category)
+    METHOD=GET send categories/next
+    ;;
   *)
-    echo "用法：aamon.sh draft <draft.json> | update <id> <draft.json> | image <cover|inline> <prompt> | upload <圖檔>" >&2
+    echo "用法：aamon.sh draft <draft.json> | update <id> <draft.json> | image <cover|inline> <prompt> | upload <圖檔> | publish <id> | next-category" >&2
     exit 2
     ;;
 esac
