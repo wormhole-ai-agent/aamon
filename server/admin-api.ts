@@ -1,9 +1,9 @@
 import { env } from "cloudflare:workers";
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import { getDb } from "../db";
-import { createCategory } from "../lib/categories";
+import { createCategory, nextCategory } from "../lib/categories";
 import { categoryInputSchema } from "../lib/category-input";
-import { createDraft, updateDraft } from "../lib/drafts";
+import { createDraft, publishDraft, updateDraft } from "../lib/drafts";
 import {
   generateImage,
   imageRequestSchema,
@@ -15,6 +15,7 @@ import type { PostFormError } from "../lib/post-input";
 
 export type AdminApiDeps = {
   isAdmin: (headers: Headers) => Promise<boolean>;
+  onPublished: () => void;
 };
 
 const looseObject = z.record(z.string(), z.unknown());
@@ -33,6 +34,8 @@ const draftResponses = {
   500: json("Failed"),
 };
 
+const idParams = z.object({ id: z.coerce.number().int().positive() });
+
 const createDraftRoute = createRoute({
   method: "post",
   path: "/drafts",
@@ -44,10 +47,27 @@ const updateDraftRoute = createRoute({
   method: "put",
   path: "/drafts/{id}",
   request: {
-    params: z.object({ id: z.coerce.number().int().positive() }),
+    params: idParams,
     body: draftBody,
   },
   responses: { 200: json("Updated"), ...draftResponses },
+});
+
+const publishDraftRoute = createRoute({
+  method: "post",
+  path: "/drafts/{id}/publish",
+  request: { params: idParams },
+  responses: {
+    200: json("Published"),
+    404: json("Not found"),
+    409: json("Conflict"),
+  },
+});
+
+const nextCategoryRoute = createRoute({
+  method: "get",
+  path: "/categories/next",
+  responses: { 200: json("Next category"), 404: json("No category") },
 });
 
 const categoryRoute = createRoute({
@@ -125,7 +145,7 @@ function measurer() {
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 const ACCEPTED_BODY_TYPES = ["application/json", "multipart/form-data"];
 
-export function createAdminApi({ isAdmin }: AdminApiDeps) {
+export function createAdminApi({ isAdmin, onPublished }: AdminApiDeps) {
   const app = new OpenAPIHono().basePath("/admin/api");
 
   app.use("*", async (c, next) => {
@@ -174,6 +194,20 @@ export function createAdminApi({ isAdmin }: AdminApiDeps) {
         return c.json(failureBody(result), result.status);
       }
       return c.json(draftSummary(result), 200);
+    })
+    .openapi(publishDraftRoute, async (c) => {
+      const result = await publishDraft(getDb(), c.req.valid("param").id);
+      if (!result.ok) {
+        return c.json({ error: result.error }, result.status);
+      }
+      onPublished();
+      return c.json({ id: result.id, slug: result.slug }, 200);
+    })
+    .openapi(nextCategoryRoute, async (c) => {
+      const category = await nextCategory(getDb());
+      return category
+        ? c.json({ slug: category.slug, names: category.names }, 200)
+        : c.json({ error: "not-found" }, 404);
     })
     .openapi(categoryRoute, async (c) => {
       const input = c.req.valid("json");

@@ -1,4 +1,4 @@
-import { and, asc, count, eq, getTableColumns } from "drizzle-orm";
+import { and, asc, count, eq, getTableColumns, max } from "drizzle-orm";
 import type { Db } from "../db";
 import { categories, posts } from "../db/schema";
 import type { CategoryRow } from "../db/schema";
@@ -55,6 +55,21 @@ export async function listPublishedCategories(
     .groupBy(categories.id)
     .orderBy(...ordering)
     .all();
+}
+
+export async function nextCategory(db: Db): Promise<Category | null> {
+  return (
+    (await db
+      .select(getTableColumns(categories))
+      .from(categories)
+      .leftJoin(
+        posts,
+        and(eq(posts.categoryId, categories.id), eq(posts.status, "published")),
+      )
+      .groupBy(categories.id)
+      .orderBy(asc(max(posts.publishedAt)), ...ordering)
+      .get()) ?? null
+  );
 }
 
 export async function getCategoryBySlug(

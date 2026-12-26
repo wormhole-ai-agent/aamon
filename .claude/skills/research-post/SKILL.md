@@ -5,7 +5,7 @@ argument-hint: "<議題> -- <文章主題>"
 disable-model-invocation: true
 ---
 
-`$ARGUMENTS` 以第一個 `--` 切成「議題」與「文章主題」；缺主題就先問使用者。永遠只存草稿，不發布。
+`$ARGUMENTS` 以第一個 `--` 切成「議題」與「文章主題」；缺主題就先問使用者。預設只存草稿，不發布；只有呼叫者明講「排程模式」時，改依 `references/autopilot.md` 自動選題並發布。
 
 工作目錄 `article/<分類>/<主題 slug>/`（納入 git；分類由議題判斷，不確定就問使用者，例如 `article/cybersecurity/nmap/`）；已有的檔案視為完成的步驟，直接沿用。
 

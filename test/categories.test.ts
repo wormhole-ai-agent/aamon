@@ -1,4 +1,4 @@
-import { expect } from "vitest";
+import { expect, vi } from "vitest";
 import {
   categoryName,
   createCategory,
@@ -6,6 +6,7 @@ import {
   getCategoryBySlug,
   listCategories,
   listPublishedCategories,
+  nextCategory,
   updateCategory,
 } from "../lib/categories";
 import { createPost, getById } from "../lib/posts";
@@ -94,4 +95,34 @@ test("刪除分類後文章變成未分類", async ({ db }) => {
   }
   await deleteCategory(db, category.category.id);
   expect((await getById(db, post.post.id))?.categoryId).toBeNull();
+});
+
+test("輪替取最久沒發佈的分類，草稿不算，沒發過的優先", async ({ db }) => {
+  expect(await nextCategory(db)).toBeNull();
+  const ids: Array<number> = [];
+  for (const [sortOrder, slug] of ["a", "b", "c"].entries()) {
+    const created = await createCategory(db, { ...input, slug, sortOrder });
+    if (!created.ok) {
+      throw new Error("create failed");
+    }
+    ids.push(created.category.id);
+  }
+  const order: Array<string | undefined> = [];
+  for (let turn = 0; turn < 6; turn += 1) {
+    vi.setSystemTime(new Date(2026, 0, turn + 1));
+    const next = await nextCategory(db);
+    order.push(next?.slug);
+    for (const status of ["published", "draft"] as const) {
+      await createPost(db, {
+        slug: `${status}-${turn}`,
+        status,
+        sourceLocale: "en",
+        categoryId:
+          status === "published" ? (next?.id ?? null) : (ids[1] ?? null),
+        translations: { en: { title: "T", excerpt: "", content: "" } },
+      });
+    }
+  }
+  vi.useRealTimers();
+  expect(order).toEqual(["a", "b", "c", "a", "b", "c"]);
 });

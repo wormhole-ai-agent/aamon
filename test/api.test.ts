@@ -1,5 +1,5 @@
 import { env } from "cloudflare:workers";
-import { expect } from "vitest";
+import { expect, vi } from "vitest";
 import { getCategoryBySlug } from "../lib/categories";
 import { createPost, getById } from "../lib/posts";
 import { createAdminApi } from "../server/admin-api";
@@ -11,6 +11,9 @@ const reader = (user: { id: string } | null) =>
     getUser: () => Promise.resolve(user),
     handleAuth: () => Promise.resolve(new Response("auth")),
   });
+
+const adminApi = (isAdmin: boolean, onPublished = () => {}) =>
+  createAdminApi({ isAdmin: () => Promise.resolve(isAdmin), onPublished });
 
 async function seed(db: Parameters<typeof createPost>[0]) {
   await env.DB.prepare("INSERT INTO user (id, name, email) VALUES (?, ?, ?)")
@@ -70,12 +73,12 @@ test("OpenAPI 文件可取得", async () => {
 });
 
 test("admin API 未授權回 401，授權後可建立草稿", async ({ db }) => {
-  const denied = createAdminApi({ isAdmin: () => Promise.resolve(false) });
+  const denied = adminApi(false);
   expect(
     (await denied.request("/admin/api/drafts", { method: "POST" })).status,
   ).toBe(401);
 
-  const allowed = createAdminApi({ isAdmin: () => Promise.resolve(true) });
+  const allowed = adminApi(true);
   const response = await allowed.request("/admin/api/drafts", {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -92,7 +95,7 @@ test("admin API 未授權回 401，授權後可建立草稿", async ({ db }) => 
 });
 
 test("admin API 寫入：跨站 Origin 回 403，非 JSON 內容回 415，無 Origin 的 JSON 通過", async () => {
-  const app = createAdminApi({ isAdmin: () => Promise.resolve(true) });
+  const app = adminApi(true);
   const body = JSON.stringify({
     slug: "guarded",
     sourceLocale: "en",
@@ -130,7 +133,7 @@ test("收藏回應標記為 private, no-store", async () => {
 });
 
 test("admin API 建立分類，已存在時沿用不覆寫", async ({ db }) => {
-  const app = createAdminApi({ isAdmin: () => Promise.resolve(true) });
+  const app = adminApi(true);
   const post = (name: string) =>
     app.request("/admin/api/categories", {
       method: "POST",
@@ -147,4 +150,34 @@ test("admin API 建立分類，已存在時沿用不覆寫", async ({ db }) => {
   expect((await getCategoryBySlug(db, "dev-tools"))?.names.en).toBe(
     "Dev Tools",
   );
+});
+
+test("admin API 發佈草稿並觸發重新驗證，重複呼叫維持已發佈", async ({ db }) => {
+  const draft = await createPost(db, {
+    slug: "ready",
+    status: "draft",
+    sourceLocale: "en",
+    categoryId: null,
+    translations: { en: { title: "R", excerpt: "", content: "body" } },
+  });
+  if (!draft.ok) {
+    throw new Error("create failed");
+  }
+  const onPublished = vi.fn<() => void>();
+  const app = adminApi(true, onPublished);
+  const publish = (id: number) =>
+    app.request(`/admin/api/drafts/${id}/publish`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: "{}",
+    });
+
+  expect((await publish(draft.post.id)).status).toBe(200);
+  expect(onPublished).toHaveBeenCalledTimes(1);
+  const post = await getById(db, draft.post.id);
+  expect(post?.status).toBe("published");
+  expect(post?.publishedAt).toBeInstanceOf(Date);
+  expect(post?.translations.en?.content).toBe("body");
+  expect((await publish(draft.post.id)).status).toBe(200);
+  expect((await publish(999)).status).toBe(404);
 });
