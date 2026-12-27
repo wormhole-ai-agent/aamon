@@ -3,6 +3,8 @@ cd "$CLAUDE_PROJECT_DIR" || exit 0
 git ls-files -m -o --exclude-standard -z | xargs -0 -r npx prettier --write --ignore-unknown >/dev/null 2>&1
 out=$(npm run --silent format 2>&1) || { echo "$out" >&2; exit 2; }
 out=$(npm run --silent typecheck 2>&1) || { echo "$out" >&2; exit 2; }
+out=$(npx oxlint . 2>&1) || { echo "$out" >&2; exit 2; }
+out=$(npm run --silent lint:css 2>&1) || { echo "$out" >&2; exit 2; }
 if [ -n "$(git status --porcelain -- db migrations)" ]; then
   out=$(npx drizzle-kit check 2>&1) || { echo "$out" >&2; exit 2; }
   scratch=$(mktemp -d)

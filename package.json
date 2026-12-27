@@ -46,6 +46,7 @@
     "drizzle-kit": "^0.31.11",
     "hast-util-to-html": "^9.0.7",
     "oxlint": "^1.97.0",
+    "postcss": "^8.5.35",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "sharp": "^0.35.5",
@@ -59,7 +60,8 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
-    "lint": "cf workers types && oxlint .",
+    "lint": "cf workers types && oxlint . && npm run lint:css",
+    "lint:css": "node lint/css-comments.mjs",
     "format": "prettier --check .",
     "typecheck": "cf workers types && tsc --noEmit",
     "test": "vitest run",

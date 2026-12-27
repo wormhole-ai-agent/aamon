@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 command=$(jq -r '.tool_input.command // empty')
-if printf '%s' "$command" | grep -Eq '(^|[;&|(]|&&|\|\||npx|bunx|pnpm dlx|pnpm exec|npm exec)[[:space:]]*(-y[[:space:]]+)?wrangler([[:space:]]|$)'; then
+start='(^|[;&|(`])[[:space:]]*'
+env='([A-Za-z_][A-Za-z0-9_]*=[^[:space:]]*[[:space:]]+)*'
+runner='((npx|pnpx|bunx|bun x|pnpm dlx|pnpm exec|npm exec|yarn dlx|yarn)([[:space:]]+-[^[:space:]]*)*[[:space:]]+)?'
+bin='([^[:space:]"'\'']*node_modules/\.bin/)?wrangler(@[^[:space:]]+)?([[:space:];&|)`]|$)'
+if printf '%s' "$command" | grep -Eq "$start$env$runner$bin"; then
   echo "此專案使用 cf（npx cf ...），不使用 wrangler" >&2
   exit 2
 fi
