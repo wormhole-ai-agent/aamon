@@ -127,7 +127,7 @@ Aamon 是近黑底磷光綠的終端機風個人筆記本：近黑綠畫布、�
 
 ### Functional States
 
-- **Signal Red** (`#ff0000`) — 唯一非綠的色彩。用於刪除按鈕（10% 紅底 + 紅字，hover 20%）、表單錯誤訊息（`text-destructive text-sm`）與 `aria-invalid` 外框。
+- **Signal Red** (`#ff0000`) — 唯一非綠的色彩。用於刪除按鈕（20% 紅底 + 紅字，hover 30%）、表單錯誤訊息（`text-destructive text-sm`）與 `aria-invalid` 外框。
 - 無 success / warning / info 專屬色；成功狀態以 Phosphor Green Badge 表示。
 - OG 分享圖沿用同一組色：`#080b08` 底、`#6fdb55` 標題、`#93c089` 副標。
 - `chart-1…5` token 存在於 globals.css 但未被使用，不屬於品牌色。
@@ -158,9 +158,9 @@ Aamon 是近黑底磷光綠的終端機風個人筆記本：近黑綠畫布、�
 ### Buttons
 
 - **形狀：** 直角（`rounded-md` 在 `--radius: 0` 下為 0），高 36px（sm 32px、lg 40px），水平 padding 10px。
-- **Variants：** Default（Phosphor Green 實心）、Outline（黑底 + Deep Fern 細框 + 綠光暈，登入頁的 Google／GitHub 按鈕用此）、Secondary（Deep Fern 實心）、Ghost（無底，hover 出現 Dim Moss）、Destructive（淡紅底紅字）、Link（底線 hover）。
+- **Variants：** Default（Phosphor Green 實心）、Outline（`--input` 30% 半透明底 + `--input` 邊框 + 綠光暈，登入頁的 Google／GitHub 按鈕用此）、Secondary（Deep Fern 實心）、Ghost（無底，hover 出現 Dim Moss）、Destructive（紅底（20%）紅字）、Link（底線 hover）。
 - **狀態：** hover 調整底色深淺；按下時 `translate-y-px` 下沉 1px 的觸感回饋；focus 顯示 3px 綠色半透明光環；disabled 50% 不透明度。
-- **Icon 按鈕：** `icon`（36px）用於收藏、分享；`icon-lg`（40px，24px icon）用於頂部列選單。
+- **Icon 按鈕：** `icon`（36px）用於收藏（分享是帶文字的 Outline `sm` 按鈕）；`icon-lg`（40px，24px icon）用於頂部列選單。
 - **觸控：** sm 與 icon 尺寸在粗指標裝置上以偽元素擴大點擊區；lg（40px）與 icon-lg 在粗指標裝置升為 44px。
 
 ### Cards & Post List
@@ -174,13 +174,13 @@ Aamon 是近黑底磷光綠的終端機風個人筆記本：近黑綠畫布、�
 
 ### Navigation
 
-- **前台：** 頂部 header：左側 44px logo + `text-xl` 站名連結，右側依序為分類、語言、使用者三個 `icon-lg` ghost 選單（24px icon；分類選單為 `text-base` 文字加 20px 箭頭）。
+- **前台：** 頂部 header：左側 44px logo + `text-xl` 站名連結，右側依序為分類、語言、使用者三個 ghost 選單（分類為 `lg` 按鈕，`text-base` 文字加 20px 箭頭；語言、使用者為 `icon-lg`，24px icon）。
   - 分類選單僅在有已發佈分類時顯示，含「全部」，選取即導向對應頁。
   - 語言選單只在 ≥ 768px 顯示；手機版語言切換收進使用者選單。
   - 使用者選單：未登入為 User icon，選項「登入」；登入後為 Avatar（圓形，無頭像時顯示名稱首字大寫），選項「收藏」「登出」。≥ 768px 為 DropdownMenu，手機為底部 Drawer（Drawer 內含語言切換、收藏、登出；語言 Tabs 平均撐滿全寬）。
   - 無外觀／主題選單。
 - **文章頁：** 左上角為 Faded Green 小字「← 返回」；首頁不顯示可見標題與描述，僅留 `sr-only` H1。
-- **後台：** 頂部水平列，「管理後台」（粗體）+「查看網站」（Faded Green 小字），右側語言選單，下方 Deep Fern hairline 分隔。
+- **後台：** 頂部水平列，「管理後台」（粗體）+ 分類管理連結（`/admin/categories`）與「查看網站」（皆 Faded Green 小字），右側語言選單，下方 Deep Fern hairline 分隔。
 - **觸控：** 所有文字連結在粗指標裝置上最小高度 44px。
 - **頁尾：** 僅一個 Faded Green 小字「關於」連結，位於前台各頁底部。
 - **換頁：** 前進／返回以 `nav-forward` / `nav-back` view transition 淡入（250ms、`cubic-bezier(0.23, 1, 0.32, 1)`）；寬度 < 768px 時加上 ±2rem 水平滑入。尊重 `prefers-reduced-motion`。
@@ -195,7 +195,7 @@ Aamon 是近黑底磷光綠的終端機風個人筆記本：近黑綠畫布、�
 ### Article Body & Admin Table
 
 - **文章內文：** Tailwind Typography `prose`，`max-w-none` 填滿 672px 欄寬，`break-words` 防止長網址溢出。prose 色彩全部映射到 token：標題與連結為 Phosphor Green，內文為 foreground，項目符號、引用與表格線為 Deep Fern／Faded Green，`pre` 底為 Terminal Card。編輯器預覽區同樣使用 prose，外加 1px 細框與 16px 內距。
-- **文章 meta 列：** 左為 Faded Green「作者 · 日期（· 更新日期）」，右為收藏與分享 icon 按鈕；分類以 secondary Badge 連結置於標題上方。
+- **文章 meta 列：** 左為 Faded Green「作者 · 日期（· 更新日期）」，右為收藏 icon 按鈕與分享按鈕（Outline `sm`，圖示加文字）；分類以 secondary Badge 連結置於標題上方。
 - **語言備援提示：** 內容未翻譯時，標題上方顯示 Dim Moss 底、Faded Green 14px 的提示區塊。
 - **Badge：** 高 20px、12px 的標籤；「已發佈」Phosphor Green、「草稿」與分類 Deep Fern。圓角 token 為 `rounded-4xl`，在 `--radius: 0` 下實際為直角。
 - **後台列表：** 桌面（≥ 768px）為表格；行動版改為卡片列表，View／Edit／Delete 按鈕直接顯示在卡片底部。刪除需二次確認：桌面用 AlertDialog，行動版用底部 Drawer。
@@ -236,9 +236,9 @@ Void Black `#080b08`、Terminal Card `#0f130e`、Dim Moss `#101f0d`、Deep Fern 
 
 ### Component Prompts
 
-1. _Blog home:_ "A minimal single-column blog homepage on a near-black green background (#080b08), 672px wide, left-aligned, set entirely in JetBrains Mono with pale phosphor (#cae8c3) body text and bright phosphor green (#6fdb55) titles. A slim header with a logo and site name on the left and three ghost icon buttons (category, language, user) on the right, followed by a vertical stack of post cards spaced 24px apart. Each card has sharp square corners, a #0f130e fill, a hairline dark-green ring, a faint green glow around it, 24px padding, an 18px green title, up to three lines of 14px muted green (#93c089) excerpt, and a bottom row with a small dark-green badge on the left and a 12px muted date plus a bookmark icon button on the right. No images, no rounded corners, no other colors."
-2. _Article page:_ "A reading page in the same terminal style: small muted-green '← 返回' link at top left, a dark-green category badge, a 30px bold green title, a row with muted 'author · date' on the left and bookmark + share icon buttons on the right, then long-form prose at 16px with 1.75 line height, green headings and links, and code blocks on a #0f130e background."
-3. _Login:_ "A 384px-wide centered-column login page on a near-black green background (#080b08): a 24px bold green heading, a muted description, two full-width outlined square buttons labelled Google and GitHub with a dark-green border, then an email input with a dark-green border and a solid green submit button with black text."
+1. _Blog home:_ "A minimal single-column blog homepage on a near-black green background (#080b08), 672px wide, left-aligned, set entirely in JetBrains Mono with pale phosphor (#cae8c3) body text and bright phosphor green (#6fdb55) titles. A slim header with a logo and site name on the left and three ghost buttons (a text category menu, then language and user icons) on the right, followed by a vertical stack of post cards spaced 24px apart. Each card has sharp square corners, a #0f130e fill, a hairline dark-green ring, a faint green glow around it, 24px padding, an 18px green title, up to three lines of 14px muted green (#93c089) excerpt, and a bottom row with a small dark-green badge on the left and a 12px muted date plus a bookmark icon button on the right. No images, no rounded corners, no other colors."
+2. _Article page:_ "A reading page in the same terminal style: small muted-green '← 返回' link at top left, a dark-green category badge, a 30px bold green title, a row with muted 'author · date' on the left and a bookmark icon button + a small outlined share button with icon and label on the right, then long-form prose at 16px with 1.75 line height, green headings and links, and code blocks on a #0f130e background."
+3. _Login:_ "A 384px-wide centered-column login page on a near-black green background (#080b08): a 24px bold green heading, a muted description, two full-width outlined square buttons labelled Google and GitHub with a medium-green border, then an email input with the same medium-green border and a solid green submit button with black text."
 4. _Admin list:_ "A compact admin dashboard, 896px wide, with a top text nav separated by a dark-green hairline. A table of posts with a square badge (solid green 'Published' / dark-green 'Draft'), small outlined square buttons for view and edit, plus a soft red-tinted delete button."
 
 ### Incremental Iteration
