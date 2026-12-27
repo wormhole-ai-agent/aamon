@@ -99,130 +99,130 @@ spacing:
 
 ## 1. Visual Theme & Atmosphere
 
-Aamon 是近黑底磷光綠的終端機風個人筆記本：近黑綠畫布、單一綠色色相、等寬字體、零圓角，單欄 672px 窄版面。全介面僅一個色相（OKLCH hue 140 的綠），以明度與彩度拉出階層——內文為低彩度淡綠白（長文閱讀不刺眼），標題、連結與主要操作為高彩度亮綠，深綠為邊框與次要表面，暗綠為 hover 底色。唯一例外是破壞性操作的警示紅，讓「刪除」在綠色世界裡無法被忽略。
+Aamon is a terminal-style personal notebook in phosphor green on near-black: near-black green canvas, a single green hue, monospace type, zero corner radius, a narrow 672px single column. The whole interface uses one hue (green at OKLCH hue 140), with hierarchy built from lightness and chroma: body text is a low-chroma pale green-white (long reading without glare), headings, links and primary actions are high-chroma bright green, deep green is for borders and secondary surfaces, dark green is the hover fill. The only exception is the warning red of destructive actions, so that 「刪除」 cannot be ignored in a green world.
 
-氛圍：**復古 CRT、極簡、可讀性優先**。留白慷慨（頁面上下 48px、元素間距 24px），元件極少；卡片為近黑綠底（`#0f130e`）加 1px 半透明綠框，外圍極淡綠色光暈（`0 0 8px 1px oklch(0.8 0.2 140 / .1)`）。所有元件（按鈕、輸入框、卡片、Badge）一律直角（`--radius: 0`），僅頭像圓形。動態克制：換頁 250ms 淡入，行動版附 2rem 方向性滑移，文章標題在列表與內文間以 view transition 變形。
+Atmosphere: **retro CRT, minimal, readability first**. Generous whitespace (48px above and below the page, 24px between elements), very few components; cards are a near-black green fill (`#0f130e`) with a 1px translucent green border and a very faint green glow around it (`0 0 8px 1px oklch(0.8 0.2 140 / .1)`). All components (buttons, inputs, cards, Badge) have square corners (`--radius: 0`); only avatars are round. Restrained motion: 250ms fade on page change, plus a 2rem directional slide on mobile; post titles morph between list and article through a view transition.
 
-介面**只有深色主題**，沒有淺色模式也沒有切換選單：`:root` 固定 `color-scheme: dark`，`dark:` 變體恆啟用（`@custom-variant dark (&)`），themeColor 為 `#080b08`。
+The interface has **a dark theme only**, with no light mode and no theme menu: `:root` fixes `color-scheme: dark`, the `dark:` variant is always on (`@custom-variant dark (&)`), themeColor is `#080b08`.
 
 ## 2. Color Palette & Roles
 
 ### Primary Foundation
 
-- **Void Black** (`#080b08`) — 頁面背景、popover；刻意不用純黑，降低高彩度字的光暈。
-- **Terminal Card** (`#0f130e`) — 卡片表面，比背景亮一級，再加綠色細框與光暈區分。
-- **Dim Moss** (`#101f0d`) — muted 表面；卡片 hover 背景（60% 不透明度）、ghost 按鈕 hover、提示區塊底色。
+- **Void Black** (`#080b08`) — page background, popover; deliberately not pure black, to reduce halation around high-chroma text.
+- **Terminal Card** (`#0f130e`) — card surface, one step lighter than the background, further separated by a thin green border and glow.
+- **Dim Moss** (`#101f0d`) — muted surface; card hover background (60% opacity), ghost button hover, notice block fill.
 
 ### Accent & Interactive
 
-- **Phosphor Green** (`#6fdb55`，對比 11.3:1) — 全站最飽和的色彩：標題、連結、主要 CTA 按鈕底色、預設 Badge（「已發佈」）、focus ring（50% 不透明度、3px 寬）、accent。hover 時按鈕降為 80% 不透明度。
-- **Void Text** (`#000000`) — Phosphor Green 實心底上的文字。
-- **Deep Fern** (`#284621`) — 邊框、secondary 按鈕與次要 Badge（分類、「草稿」）的底色，是介面的「線條色」。
+- **Phosphor Green** (`#6fdb55`, contrast 11.3:1) — the most saturated color on the site: headings, links, primary CTA button fill, default Badge (「已發佈」), focus ring (50% opacity, 3px wide), accent. On hover the button drops to 80% opacity.
+- **Void Text** (`#000000`) — text on solid Phosphor Green.
+- **Deep Fern** (`#284621`) — borders, fill of secondary buttons and secondary Badge (category, 「草稿」); the interface's "line color".
 
 ### Typography & Text Hierarchy
 
-- **Pale Phosphor** (`#cae8c3`，對比 14.9:1) — 內文與主要文字。
-- **Phosphor Green** (`#6fdb55`) — 標題、連結（見上）。
-- **Faded Green** (`#93c089`，對比 9.5:1) — 次要文字：日期、作者、摘要、返回連結、空狀態訊息、placeholder。
+- **Pale Phosphor** (`#cae8c3`, contrast 14.9:1) — body and primary text.
+- **Phosphor Green** (`#6fdb55`) — headings, links (see above).
+- **Faded Green** (`#93c089`, contrast 9.5:1) — secondary text: date, author, excerpt, back link, empty-state messages, placeholder.
 
 ### Functional States
 
-- **Signal Red** (`#ff0000`) — 唯一非綠的色彩。用於刪除按鈕（20% 紅底 + 紅字，hover 30%）、表單錯誤訊息（`text-destructive text-sm`）與 `aria-invalid` 外框。
-- 無 success / warning / info 專屬色；成功狀態以 Phosphor Green Badge 表示。
-- OG 分享圖沿用同一組色：`#080b08` 底、`#6fdb55` 標題、`#93c089` 副標。
-- `chart-1…5` token 存在於 globals.css 但未被使用，不屬於品牌色。
+- **Signal Red** (`#ff0000`) — the only non-green color. Used for delete buttons (20% red fill + red text, 30% on hover), form error messages (`text-destructive text-sm`) and the `aria-invalid` outline.
+- No dedicated success / warning / info colors; success is shown with the Phosphor Green Badge.
+- OG share images use the same colors: `#080b08` background, `#6fdb55` title, `#93c089` subtitle.
+- The `chart-1…5` tokens exist in globals.css but are unused and are not brand colors.
 
 ## 3. Typography Rules
 
-**字體家族：** JetBrains Mono（等寬、終端機質感）為唯一網頁字型；中文一律用系統字型，不下載中文網頁字型（檔案過大）：繁中 PingFang TC／Microsoft JhengHei／Noto Sans CJK TC，簡中（`lang="zh-Hans"`）改用對應的 SC 字型，由 `--font-cjk` 依 `:lang()` 切換，最終 fallback 為 `ui-monospace, monospace`。標題與內文共用同一字族（`--font-heading: var(--font-sans)`），階層完全靠字級與粗細（400 / 700）建立。
+**Font families:** JetBrains Mono (monospace, terminal texture) is the only web font; Chinese always uses system fonts, never a downloaded Chinese web font (files too large): Traditional Chinese PingFang TC / Microsoft JhengHei / Noto Sans CJK TC, Simplified Chinese (`lang="zh-Hans"`) switches to the matching SC fonts, selected by `--font-cjk` through `:lang()`, final fallback `ui-monospace, monospace`. Headings and body share one family (`--font-heading: var(--font-sans)`); hierarchy comes entirely from size and weight (400 / 700).
 
 ### Hierarchy & Weights
 
-| 角色        | 尺寸                  | 字重        | 用途                                         |
-| :---------- | :-------------------- | :---------- | :------------------------------------------- |
-| Display     | 30px / 36px           | Bold 700    | 文章標題 H1、收藏頁標題                      |
-| Headline    | 24px / 32px           | Bold 700    | 後台頁面標題、登入頁標題                     |
-| Title       | 16px（≥768px 18px）   | Regular 400 | 卡片標題（文章列表，`text-base md:text-lg`） |
-| Body        | 16px，prose 行高 1.75 | Regular 400 | 文章內文（Tailwind Typography `prose`）      |
-| Body Small  | 14px / 20px           | Regular 400 | 卡片描述（手機 12px）、作者與日期、按鈕文字  |
-| Label Small | 12px / 16px           | Regular 400 | Badge、卡片日期                              |
+| Role        | Size                         | Weight      | Use                                                             |
+| :---------- | :--------------------------- | :---------- | :-------------------------------------------------------------- |
+| Display     | 30px / 36px                  | Bold 700    | Post title H1, favorites page title                             |
+| Headline    | 24px / 32px                  | Bold 700    | Admin page titles, login page title                             |
+| Title       | 16px (≥768px 18px)           | Regular 400 | Card title (post list, `text-base md:text-lg`)                  |
+| Body        | 16px, prose line-height 1.75 | Regular 400 | Article body (Tailwind Typography `prose`)                      |
+| Body Small  | 14px / 20px                  | Regular 400 | Card description (12px on mobile), author and date, button text |
+| Label Small | 12px / 16px                  | Regular 400 | Badge, card date                                                |
 
 ### Spacing Principles
 
-- 字距全站為 0（`--tracking-normal: 0em`）；等寬字本身已有節奏，不再調整字距。
-- 全站行高 1.75；標題區塊內部間距緊湊（8px），區塊之間寬鬆（24px），形成清楚的群組感。
-- 全站 `antialiased`；行動裝置輸入框維持 16px 防止 iOS 自動縮放。
+- Letter spacing is 0 site-wide (`--tracking-normal: 0em`); monospace already has its own rhythm, so do not adjust it.
+- Line height 1.75 site-wide; tight spacing inside heading blocks (8px), loose between blocks (24px), giving clear grouping.
+- `antialiased` site-wide; inputs stay 16px on mobile devices to prevent iOS auto-zoom.
 
 ## 4. Component Stylings
 
 ### Buttons
 
-- **形狀：** 直角（`rounded-md` 在 `--radius: 0` 下為 0），高 36px（sm 32px、lg 40px），水平 padding 10px。
-- **Variants：** Default（Phosphor Green 實心）、Outline（`--input` 30% 半透明底 + `--input` 邊框 + 綠光暈，登入頁的 Google／GitHub 按鈕用此）、Secondary（Deep Fern 實心）、Ghost（無底，hover 出現 Dim Moss）、Destructive（紅底（20%）紅字）、Link（底線 hover）。
-- **狀態：** hover 調整底色深淺；按下時 `translate-y-px` 下沉 1px 的觸感回饋；focus 顯示 3px 綠色半透明光環；disabled 50% 不透明度。
-- **Icon 按鈕：** `icon`（36px）用於收藏（分享是帶文字的 Outline `sm` 按鈕）；`icon-lg`（40px，24px icon）用於頂部列選單。
-- **觸控：** sm 與 icon 尺寸在粗指標裝置上以偽元素擴大點擊區；lg（40px）與 icon-lg 在粗指標裝置升為 44px。
+- **Shape:** square (`rounded-md` is 0 under `--radius: 0`), height 36px (sm 32px, lg 40px), horizontal padding 10px.
+- **Variants:** Default (solid Phosphor Green), Outline (`--input` 30% translucent fill + `--input` border + green glow, used by the Google / GitHub buttons on the login page), Secondary (solid Deep Fern), Ghost (no fill, Dim Moss on hover), Destructive (red fill (20%) with red text), Link (underline on hover).
+- **States:** hover shifts fill lightness; pressed sinks 1px with `translate-y-px` as tactile feedback; focus shows a 3px translucent green ring; disabled is 50% opacity.
+- **Icon buttons:** `icon` (36px) for favorite (share is an Outline `sm` button with text); `icon-lg` (40px, 24px icon) for header menus.
+- **Touch:** sm and icon sizes enlarge the hit area with a pseudo-element on coarse-pointer devices; lg (40px) and icon-lg grow to 44px on coarse-pointer devices.
 
 ### Cards & Post List
 
-- **形狀：** 直角；背景 Terminal Card，1px ring（前景綠 10% 不透明度）+ `shadow-xs`（綠色光暈）。
-- **互動：** 文章卡為 `interactive`——hover 底色轉 Dim Moss 60%、按下轉 100%，150ms 過渡。
-- **內距：** 手機 16px、≥768px 24px；標題與描述間距 4px。
-- **文章卡：** 整張卡片為連結（以 `after:absolute after:inset-0` 擴張），含標題（手機 `text-base`、≥768px `text-lg`，最多兩行）、Faded Green 摘要（手機 `text-xs` 兩行、≥768px `text-sm` 三行），超出皆以 `…` 截斷；底列左為 secondary Badge（有分類時）、右為 `text-xs` Faded Green 日期（`YYYY-MM-DD`，Asia/Taipei，與語言無關），後接收藏按鈕（層級高於整卡連結，可獨立點擊）；無圖片、無縮圖。
-- **收藏按鈕：** ghost icon 按鈕，Bookmark 圖示；已收藏時圖示實心填滿（`aria-pressed`），採樂觀更新；未登入點擊導向登入頁並帶 `callbackURL`。
-- **載入：** 登入、收藏、About 與後台路由有 `loading.tsx` 骨架（`components/page-skeletons.tsx`），結構與實際頁面一致、`animate-pulse`。首頁、分類頁、文章頁為 ISR，不設 `loading.tsx`——因為它讓 shell 先送出，`notFound()` 無法回 404 狀態碼。頂部 header 以 Suspense 包住，載入中顯示 `SiteHeaderSkeleton`。
+- **Shape:** square; Terminal Card background, 1px ring (foreground green at 10% opacity) + `shadow-xs` (green glow).
+- **Interaction:** post cards are `interactive` — background turns Dim Moss 60% on hover and 100% when pressed, 150ms transition.
+- **Padding:** 16px on mobile, 24px at ≥768px; 4px between title and description.
+- **Post card:** the whole card is a link (stretched with `after:absolute after:inset-0`), containing the title (mobile `text-base`, ≥768px `text-lg`, two lines max) and the Faded Green excerpt (mobile `text-xs` two lines, ≥768px `text-sm` three lines), both truncated with `…`; the bottom row has a secondary Badge on the left (when there is a category) and a `text-xs` Faded Green date on the right (`YYYY-MM-DD`, Asia/Taipei, independent of language), followed by the favorite button (layered above the card link, clickable on its own); no images, no thumbnails.
+- **Favorite button:** ghost icon button, Bookmark icon; filled when saved (`aria-pressed`), optimistic update; a signed-out click goes to the login page with `callbackURL`.
+- **Loading:** login, favorites, About and admin routes have `loading.tsx` skeletons (`components/page-skeletons.tsx`) that match the real page structure, `animate-pulse`. Home, category and post pages are ISR and have no `loading.tsx`, because it sends the shell first and `notFound()` could no longer return a 404 status. The header is wrapped in Suspense and shows `SiteHeaderSkeleton` while loading.
 
 ### Navigation
 
-- **前台：** 頂部 header：左側 44px logo + `text-xl` 站名連結，右側依序為分類、語言、使用者三個 ghost 選單（分類為 `lg` 按鈕，`text-base` 文字加 20px 箭頭；語言、使用者為 `icon-lg`，24px icon）。
-  - 分類選單僅在有已發佈分類時顯示，含「全部」，選取即導向對應頁。
-  - 語言選單只在 ≥ 768px 顯示；手機版語言切換收進使用者選單。
-  - 使用者選單：未登入為 User icon，選項「登入」；登入後為 Avatar（圓形，無頭像時顯示名稱首字大寫），選項「收藏」「登出」。≥ 768px 為 DropdownMenu，手機為底部 Drawer（Drawer 內含語言切換、收藏、登出；語言 Tabs 平均撐滿全寬）。
-  - 無外觀／主題選單。
-- **文章頁：** 左上角為 Faded Green 小字「← 返回」；首頁不顯示可見標題與描述，僅留 `sr-only` H1。
-- **後台：** 頂部水平列，「管理後台」（粗體）+ 分類管理連結（`/admin/categories`）與「查看網站」（皆 Faded Green 小字），右側語言選單，下方 Deep Fern hairline 分隔。
-- **觸控：** 所有文字連結在粗指標裝置上最小高度 44px。
-- **頁尾：** 僅一個 Faded Green 小字「關於」連結，位於前台各頁底部。
-- **換頁：** 前進／返回以 `nav-forward` / `nav-back` view transition 淡入（250ms、`cubic-bezier(0.23, 1, 0.32, 1)`）；寬度 < 768px 時加上 ±2rem 水平滑入。尊重 `prefers-reduced-motion`。
+- **Public site:** top header: 44px logo + `text-xl` site-name link on the left; on the right, three ghost menus in order: category, language, user (category is an `lg` button, `text-base` text plus a 20px arrow; language and user are `icon-lg` with 24px icons).
+  - The category menu shows only when there are published categories, includes 「全部」, and selecting navigates to that page.
+  - The language menu shows only at ≥ 768px; on mobile, language switching moves into the user menu.
+  - User menu: signed out shows a User icon with the option 「登入」; signed in shows an Avatar (round, first letter of the name in uppercase when there is no picture) with 「收藏」 and 「登出」. DropdownMenu at ≥ 768px, bottom Drawer on mobile (the Drawer holds language switching, favorites, sign-out; language Tabs stretch evenly across the full width).
+  - No appearance / theme menu.
+- **Post page:** small Faded Green 「← 返回」 at top left; the home page shows no visible title or description, only an `sr-only` H1.
+- **Admin:** horizontal top bar, 「管理後台」 (bold) + the category management link (`/admin/categories`) and 「查看網站」 (both small Faded Green text), language menu on the right, Deep Fern hairline below.
+- **Touch:** all text links have a 44px minimum height on coarse-pointer devices.
+- **Footer:** only one small Faded Green 「關於」 link, at the bottom of every public page.
+- **Page change:** forward / back fade with the `nav-forward` / `nav-back` view transitions (250ms, `cubic-bezier(0.23, 1, 0.32, 1)`); below 768px width, add a ±2rem horizontal slide. Respect `prefers-reduced-motion`.
 
 ### Inputs & Forms
 
-- 高 36px（粗指標裝置 44px）、直角、1px 邊框（`--input`，`oklch(0.5 0.1 140)`，對比 ≥ 3:1，比 Deep Fern 亮）、透明底（深色下 `bg-input/30`）、`shadow-xs`。
-- focus：邊框轉 Phosphor Green + 3px 半透明光環；錯誤：紅框 + 紅色光環。
-- Label 與欄位垂直堆疊（gap 8px），欄位群組間 16px。Textarea 同樣式。
-- **登入頁：** `max-w-sm`（384px）單欄，H1（24px Bold）+ Faded Green 說明，下方 lg 尺寸 Outline 按鈕（Google、GitHub）與 Email magic link 表單（Input + Default lg 按鈕）；狀態訊息為 14px，成功 Faded Green（`role="status"`）、失敗 Signal Red（`role="alert"`）。
+- 36px high (44px on coarse-pointer devices), square, 1px border (`--input`, `oklch(0.5 0.1 140)`, contrast ≥ 3:1, lighter than Deep Fern), transparent fill (`bg-input/30` in dark), `shadow-xs`.
+- focus: border turns Phosphor Green + 3px translucent ring; error: red border + red ring.
+- Label and field stack vertically (gap 8px), 16px between field groups. Textarea uses the same style.
+- **Login page:** `max-w-sm` (384px) single column, H1 (24px Bold) + Faded Green description, then lg Outline buttons (Google, GitHub) and the email magic link form (Input + Default lg button); status messages are 14px, success Faded Green (`role="status"`), failure Signal Red (`role="alert"`).
 
 ### Article Body & Admin Table
 
-- **文章內文：** Tailwind Typography `prose`，`max-w-none` 填滿 672px 欄寬，`break-words` 防止長網址溢出。prose 色彩全部映射到 token：標題與連結為 Phosphor Green，內文為 foreground，項目符號、引用與表格線為 Deep Fern／Faded Green，`pre` 底為 Terminal Card。編輯器預覽區同樣使用 prose，外加 1px 細框與 16px 內距。
-- **文章 meta 列：** 左為 Faded Green「作者 · 日期（· 更新日期）」，右為收藏 icon 按鈕與分享按鈕（Outline `sm`，圖示加文字）；分類以 secondary Badge 連結置於標題上方。
-- **語言備援提示：** 內容未翻譯時，標題上方顯示 Dim Moss 底、Faded Green 14px 的提示區塊。
-- **Badge：** 高 20px、12px 的標籤；「已發佈」Phosphor Green、「草稿」與分類 Deep Fern。圓角 token 為 `rounded-4xl`，在 `--radius: 0` 下實際為直角。
-- **後台列表：** 桌面（≥ 768px）為表格；行動版改為卡片列表，View／Edit／Delete 按鈕直接顯示在卡片底部。刪除需二次確認：桌面用 AlertDialog，行動版用底部 Drawer。
+- **Article body:** Tailwind Typography `prose`, `max-w-none` fills the 672px column, `break-words` stops long URLs from overflowing. All prose colors map to tokens: headings and links Phosphor Green, body foreground, bullets, quotes and table lines Deep Fern / Faded Green, `pre` background Terminal Card. The editor preview also uses prose, plus a 1px thin border and 16px padding.
+- **Post meta row:** Faded Green "author · date (· updated date)" on the left, favorite icon button and share button (Outline `sm`, icon plus text) on the right; the category is a secondary Badge link above the title.
+- **Language fallback notice:** when content is untranslated, show a Dim Moss, 14px Faded Green notice block above the title.
+- **Badge:** 20px high, 12px label; 「已發佈」 Phosphor Green, 「草稿」 and category Deep Fern. The radius token is `rounded-4xl`, which is square under `--radius: 0`.
+- **Admin list:** a table on desktop (≥ 768px); a card list on mobile, with View / Edit / Delete buttons directly at the bottom of each card. Delete needs a second confirmation: AlertDialog on desktop, bottom Drawer on mobile.
 
 ## 5. Layout Principles
 
 ### Grid & Structure
 
-- 單欄、置中。前台 `max-width: 672px`（`max-w-2xl`），後台 `max-width: 896px`（`max-w-4xl`），登入頁 `max-width: 384px`（`max-w-sm`）。
-- 無多欄格線；內容以 flex column 垂直堆疊。
+- Single column, centered. Public site `max-width: 672px` (`max-w-2xl`), admin `max-width: 896px` (`max-w-4xl`), login page `max-width: 384px` (`max-w-sm`).
+- No multi-column grid; content stacks vertically with flex column.
 
 ### Whitespace Strategy
 
-- 基準單位 4px（`--spacing: 0.25rem`）。
-- 常用級距：8px（群組內）、16px（表單）、24px（區塊／頁面左右邊界）、48px（前台頁面上下）、32px（後台頁面上下）。
+- Base unit 4px (`--spacing: 0.25rem`).
+- Common steps: 8px (within a group), 16px (forms), 24px (blocks / page side margins), 48px (public page top and bottom), 32px (admin page top and bottom).
 
 ### Alignment & Visual Balance
 
-- 全站文字靠左對齊，包含標題；無置中 hero。
-- 視覺重量集中於 30px 標題與內文；其餘中繼資料一律降為 14px Faded Green，退居背景。
-- 無裝飾性圖像，`scrollbar-gutter: stable` 避免換頁時版面跳動。
+- All text is left-aligned, headings included; no centered hero.
+- Visual weight sits on the 30px title and the body; all other metadata drops to 14px Faded Green and recedes.
+- No decorative imagery; `scrollbar-gutter: stable` avoids layout jumps on page change.
 
 ### Responsive Behavior & Touch
 
-- 行動優先；唯一斷點為 `md`（768px）：後台表格 ↔ 卡片切換、選單 DropdownMenu ↔ Drawer、語言選單顯示／收進使用者選單、換頁滑移動畫開關。
-- 兩側固定 24px 邊界，在任何寬度都不變。
-- 觸控目標最小 44px（`pointer-coarse:min-h-11`）；關閉 tap highlight，`touch-action: manipulation` 消除點擊延遲。
+- Mobile first; the only breakpoint is `md` (768px): admin table ↔ cards, menus DropdownMenu ↔ Drawer, language menu shown / moved into the user menu, page-slide animation on / off.
+- Fixed 24px margin on both sides at every width.
+- Minimum touch target 44px (`pointer-coarse:min-h-11`); tap highlight off, `touch-action: manipulation` removes click delay.
 
 ## 6. Design System Notes for Stitch Generation
 
@@ -232,7 +232,7 @@ Aamon 是近黑底磷光綠的終端機風個人筆記本：近黑綠畫布、�
 
 ### Color References
 
-Void Black `#080b08`、Terminal Card `#0f130e`、Dim Moss `#101f0d`、Deep Fern `#284621`、Faded Green `#93c089`、Pale Phosphor `#cae8c3`、Phosphor Green `#6fdb55`、Signal Red `#ff0000`。
+Void Black `#080b08`, Terminal Card `#0f130e`, Dim Moss `#101f0d`, Deep Fern `#284621`, Faded Green `#93c089`, Pale Phosphor `#cae8c3`, Phosphor Green `#6fdb55`, Signal Red `#ff0000`.
 
 ### Component Prompts
 
@@ -243,8 +243,8 @@ Void Black `#080b08`、Terminal Card `#0f130e`、Dim Moss `#101f0d`、Deep Fern 
 
 ### Incremental Iteration
 
-- 先鎖定黑底、綠色色相與 JetBrains Mono，再調整版面；任何新增色相都應被質疑——此系統的辨識度來自「只有一種綠」。
-- 圓角維持 0；若需要區分容器與操作，改用邊框深淺與光暈，而非圓角。
-- 陰影只用綠色光暈（`shadow-xs` 等級）；若畫面顯得浮誇，先移除光暈而非加深邊框，也不要加入黑色投影（黑底上看不見）。
-- 不重新引入淺色主題或外觀切換；所有 token 以單一深色為準。
-- 新增頁面沿用 `max-w-2xl px-6 py-12 gap-6` 的頁面骨架。
+- Lock the black background, green hue and JetBrains Mono first, then adjust layout; question any new hue — this system is recognizable because it has "only one green".
+- Keep radius at 0; to tell containers from actions, vary border lightness and glow, not corner radius.
+- Shadows use the green glow only (`shadow-xs` level); if a screen looks showy, first remove the glow rather than deepening borders, and do not add black drop shadows (invisible on black).
+- Do not reintroduce a light theme or appearance switching; all tokens follow the single dark theme.
+- New pages reuse the `max-w-2xl px-6 py-12 gap-6` page skeleton.

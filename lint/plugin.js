@@ -1,6 +1,26 @@
 const TOOLING =
   /^\s*(oxlint-|eslint-|@ts-|\/\s*<reference|@vitest-environment)/;
 
+const NATIVE_CONTROLS = new Set([
+  "button",
+  "dialog",
+  "hr",
+  "input",
+  "label",
+  "select",
+  "table",
+  "textarea",
+]);
+
+const isHiddenInput = (node) =>
+  node.name.name === "input" &&
+  node.attributes.some(
+    (attribute) =>
+      attribute.type === "JSXAttribute" &&
+      attribute.name.name === "type" &&
+      attribute.value?.value === "hidden",
+  );
+
 export default {
   meta: { name: "aamon" },
   rules: {
@@ -32,6 +52,24 @@ export default {
               context.report({
                 node,
                 message: "禁用 dangerouslySetInnerHTML：改以 React 元素輸出。",
+              });
+            }
+          },
+        };
+      },
+    },
+    "no-native-controls": {
+      create(context) {
+        return {
+          JSXOpeningElement(node) {
+            if (
+              node.name.type === "JSXIdentifier" &&
+              NATIVE_CONTROLS.has(node.name.name) &&
+              !isHiddenInput(node)
+            ) {
+              context.report({
+                node,
+                message: `禁用原生 <${node.name.name}>：改用 @/components/ui（shadcn base）。`,
               });
             }
           },

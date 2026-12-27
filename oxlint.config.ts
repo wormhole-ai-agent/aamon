@@ -42,11 +42,18 @@ export default defineConfig({
               "禁用 useEffect：改用 render 時計算、事件處理或 server 端資料取得。",
           },
         ],
+        patterns: [
+          {
+            group: ["radix-ui", "radix-ui/**", "@radix-ui/**", "@base-ui/**"],
+            message: "UI 一律經由 @/components/ui（shadcn base）。",
+          },
+        ],
       },
     ],
     "aamon/no-comments": "error",
     "node/no-process-env": "error",
     "aamon/no-img": "error",
+    "aamon/no-native-controls": "error",
     "aamon/no-dangerous-html": "error",
     "shadcn/no-restyle": "error",
     "shadcn/no-raw-colors": "error",

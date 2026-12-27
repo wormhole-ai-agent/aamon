@@ -40,7 +40,7 @@ aamon/
 ├── components/
 ├── db/                    # D1 schema
 ├── lib/
-├── lint/                  # custom oxlint rules
+├── lint/                  # custom lint rules
 ├── migrations/
 ├── research_notes/        # research notes
 ├── server/                # Admin API
@@ -51,8 +51,10 @@ aamon/
 ├── .prettierrc
 ├── CLAUDE.md
 ├── DESIGN.md
+├── PRODUCT.md
 ├── README.md
 ├── REVIEW.md
+├── SECURITY.md
 ├── cloudflare.config.ts
 ├── components.json
 ├── drizzle.config.ts
@@ -74,7 +76,8 @@ aamon/
 | ------------------- | ---------------------------------------------------- |
 | `npm run dev`       | Local development                                    |
 | `npm run build`     | Build the Worker output                              |
-| `npm run lint`      | Generate cf types and run oxlint                     |
+| `npm run lint`      | Generate cf types, run oxlint and CSS check          |
+| `npm run lint:css`  | Reject comments in CSS files                         |
 | `npm run format`    | Check prettier formatting                            |
 | `npm run typecheck` | Generate cf types and run `tsc --noEmit`             |
 | `npm run test`      | Run vitest (no watch mode)                           |
@@ -95,11 +98,11 @@ aamon/
 
 ## 🪝 Hooks
 
-| Script                       | Event       | Purpose                                                            |
-| ---------------------------- | ----------- | ------------------------------------------------------------------ |
-| `.claude/hooks/post-edit.sh` | PostToolUse | Run prettier, oxlint and vitest related on changed files           |
-| `.claude/hooks/stop.sh`      | Stop        | Check format, types, related tests and migration drift before stop |
-| `.claude/hooks/pre-bash.sh`  | PreToolUse  | Block wrangler commands; use cf for Cloudflare                     |
+| Script                       | Event       | Purpose                                                                  |
+| ---------------------------- | ----------- | ------------------------------------------------------------------------ |
+| `.claude/hooks/post-edit.sh` | PostToolUse | Run prettier, oxlint and vitest related on changed files                 |
+| `.claude/hooks/stop.sh`      | Stop        | Check format, types, lint, related tests and migration drift before stop |
+| `.claude/hooks/pre-bash.sh`  | PreToolUse  | Block wrangler commands; use cf for Cloudflare                           |
 
 ## 🔌 Plugins
 

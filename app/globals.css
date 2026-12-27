@@ -3,7 +3,6 @@
 @import "shadcn/tailwind.css";
 @plugin "@tailwindcss/typography";
 
-/* 全站單一深色主題，dark: 變體恆啟用 */
 @custom-variant dark (&);
 
 :root {
