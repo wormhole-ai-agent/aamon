@@ -5,7 +5,7 @@ import { FALLBACK_LOCALE } from "@/lib/i18n/config";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
-export type ClientMessages = Pick<
+type ClientMessages = Pick<
   Dictionary,
   "share" | "preferences" | "notFound" | "error" | "auth" | "favorite"
 >;

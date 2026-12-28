@@ -38,7 +38,7 @@ export function matchLocaleSegment(segment: string): Locale | null {
   return LOCALES.find((locale) => locale.toLowerCase() === lower) ?? null;
 }
 
-export function localeFromLanguageTag(tag: string): Locale | null {
+function localeFromLanguageTag(tag: string): Locale | null {
   const lower = tag.trim().toLowerCase();
   if (lower === "zh" || lower.startsWith("zh-")) {
     return TRADITIONAL_CHINESE.test(lower) ? "zh-TW" : "zh";

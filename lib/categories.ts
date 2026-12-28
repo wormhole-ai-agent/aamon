@@ -8,7 +8,7 @@ import type { Locale } from "./i18n/config";
 
 export type Category = CategoryRow;
 
-export type CategorySaveResult =
+type CategorySaveResult =
   | { ok: true; category: Category }
   | { ok: false; reason: "slug-taken" | "not-found" };
 

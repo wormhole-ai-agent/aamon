@@ -19,7 +19,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-export type MenuOption<T extends string> = {
+type MenuOption<T extends string> = {
   value: T;
   label: string;
   icon?: React.ReactNode;

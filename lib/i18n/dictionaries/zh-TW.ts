@@ -44,9 +44,7 @@ export const zhTW = {
       `此文章尚無目前語言的版本，以下顯示${language}原文。`,
   },
   category: {
-    label: "分類",
     description: (name: string) => `「${name}」分類下的文章。`,
-    empty: "這個分類還沒有文章。",
   },
   share: {
     label: "分享",

@@ -7,9 +7,9 @@ import { LOCALES, SOURCE_LOCALE } from "./i18n/config";
 import type { Locale } from "./i18n/config";
 import type { PostInput, Translation, Translations } from "./post-input";
 
-export type PostMeta = PostRow;
+type PostMeta = PostRow;
 
-export type PostCategory = { slug: string; name: string };
+type PostCategory = { slug: string; name: string };
 
 export type LocalizedPost = PostMeta &
   Translation & {
@@ -23,7 +23,7 @@ export type PostSummary = Omit<LocalizedPost, "content">;
 
 export type EditablePost = PostMeta & { translations: Translations };
 
-export type SaveResult =
+type SaveResult =
   | { ok: true; post: PostMeta }
   | {
       ok: false;

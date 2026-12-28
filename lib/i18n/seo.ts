@@ -2,10 +2,7 @@ import { FALLBACK_LOCALE, LOCALE_META, LOCALES } from "./config";
 import type { Locale } from "./config";
 import { localizedPath } from "./routing";
 
-export function languageAlternates(
-  path: string,
-  locales: ReadonlyArray<Locale>,
-) {
+function languageAlternates(path: string, locales: ReadonlyArray<Locale>) {
   return Object.fromEntries(
     locales.map((locale) => [
       LOCALE_META[locale].htmlLang,

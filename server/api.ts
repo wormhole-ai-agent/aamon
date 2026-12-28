@@ -2,9 +2,9 @@ import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import { getDb } from "../db";
 import { addFavorite, listFavoriteIds, removeFavorite } from "../lib/favorites";
 
-export type ApiUser = { id: string };
+type ApiUser = { id: string };
 
-export type ApiDeps = {
+type ApiDeps = {
   getUser: (request: Request) => Promise<ApiUser | null>;
   handleAuth: (request: Request) => Promise<Response>;
 };

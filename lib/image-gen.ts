@@ -1,14 +1,14 @@
 import { z } from "zod";
 import { detectImageFormat } from "./image-format";
 
-export const IMAGE_MODEL = "@cf/black-forest-labs/flux-2-klein-4b";
+const IMAGE_MODEL = "@cf/black-forest-labs/flux-2-klein-4b";
 
 export const IMAGE_KINDS = {
   cover: { width: 1600, height: 640 },
   inline: { width: 1280, height: 720 },
 } as const;
 
-export type ImageKind = keyof typeof IMAGE_KINDS;
+type ImageKind = keyof typeof IMAGE_KINDS;
 
 export const imageRequestSchema = z.object({
   prompt: z.string().trim().min(1).max(2000),

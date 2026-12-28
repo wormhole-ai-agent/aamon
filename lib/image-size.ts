@@ -1,4 +1,4 @@
-export type ImageSize = { width: number; height: number };
+type ImageSize = { width: number; height: number };
 
 export type ImageSizeResolver = (url: string) => Promise<ImageSize | null>;
 

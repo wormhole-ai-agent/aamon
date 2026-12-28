@@ -190,4 +190,3 @@ export const tables = {
 
 export type CategoryRow = typeof categories.$inferSelect;
 export type PostRow = typeof posts.$inferSelect;
-export type PostTranslationRow = typeof postTranslations.$inferSelect;
