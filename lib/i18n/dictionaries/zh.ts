@@ -46,9 +46,7 @@ export const zh = {
       `这篇文章还没有当前语言的版本，以下显示${language}原文。`,
   },
   category: {
-    label: "分类",
     description: (name: string) => `「${name}」分类下的文章。`,
-    empty: "这个分类还没有文章。",
   },
   share: {
     label: "分享",

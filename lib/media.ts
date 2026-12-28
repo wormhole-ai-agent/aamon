@@ -11,8 +11,7 @@ const ALLOWED_TYPES: Record<string, string> = {
 
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
-export type UploadResult =
-  { ok: true; key: string } | { ok: false; error: ErrorCode };
+type UploadResult = { ok: true; key: string } | { ok: false; error: ErrorCode };
 
 export async function uploadImage(
   bucket: R2Bucket,

@@ -28,7 +28,7 @@ async function resolveCategory(db: Db, body: object): Promise<CategoryChoice> {
     : { ok: false, form: CATEGORY_INVALID };
 }
 
-export type CreateDraftResult =
+type CreateDraftResult =
   | { ok: true; id: number; slug: string }
   | { ok: false; status: 400; form: PostFormError }
   | {
@@ -69,7 +69,7 @@ export async function createDraft(
   return { ok: true, id: result.post.id, slug: result.post.slug };
 }
 
-export type UpdateDraftResult =
+type UpdateDraftResult =
   | { ok: true; id: number; slug: string }
   | { ok: false; status: 400; form: PostFormError }
   | {
@@ -138,7 +138,7 @@ export async function updateDraft(
   return { ok: true, id: result.post.id, slug: result.post.slug };
 }
 
-export type PublishDraftResult =
+type PublishDraftResult =
   | { ok: true; id: number; slug: string }
   | {
       ok: false;

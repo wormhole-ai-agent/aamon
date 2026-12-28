@@ -47,9 +47,7 @@ export const en = {
       `This post is not yet available in your language. Showing the original ${language} version.`,
   },
   category: {
-    label: "Category",
     description: (name: string) => `Posts in the “${name}” category.`,
-    empty: "No posts in this category yet.",
   },
   share: {
     label: "Share",

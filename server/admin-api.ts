@@ -13,7 +13,7 @@ import { imagesBindingMeasurer } from "../lib/image-size";
 import { uploadImage } from "../lib/media";
 import type { PostFormError } from "../lib/post-input";
 
-export type AdminApiDeps = {
+type AdminApiDeps = {
   isAdmin: (headers: Headers) => Promise<boolean>;
   onPublished: () => void;
 };

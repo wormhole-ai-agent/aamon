@@ -1,7 +1,7 @@
 import { isLocale, matchLocaleSegment, negotiateLocale } from "./config";
 import type { Locale } from "./config";
 
-export type ProxyDecision =
+type ProxyDecision =
   | { kind: "admin" }
   | { kind: "pass" }
   | { kind: "redirect"; status: 307 | 308; pathname: string };
@@ -12,7 +12,7 @@ type ProxyRequest = {
   acceptLanguage: string | null;
 };
 
-export function isApiPath(pathname: string): boolean {
+function isApiPath(pathname: string): boolean {
   return pathname === "/api" || pathname.startsWith("/api/");
 }
 

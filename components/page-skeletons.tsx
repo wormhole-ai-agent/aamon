@@ -13,24 +13,21 @@ function Bar({ className }: { className: string }) {
 
 const MAIN = "mx-auto flex max-w-2xl flex-col gap-6 px-6 py-12";
 
-function Lines({ count, last = "w-2/3" }: { count: number; last?: string }) {
+function Lines({ count }: { count: number }) {
   return (
     <div className="flex flex-col gap-2">
       {Array.from({ length: count }, (_, i) => (
-        <Bar
-          key={i}
-          className={i === count - 1 ? `h-4 ${last}` : "h-4 w-full"}
-        />
+        <Bar key={i} className={i === count - 1 ? "h-4 w-2/3" : "h-4 w-full"} />
       ))}
     </div>
   );
 }
 
-function Heading({ description = false }: { description?: boolean }) {
+function Heading() {
   return (
     <div className="flex flex-col gap-3">
       <Bar className="h-9 w-2/3" />
-      {description && <Bar className="h-5 w-1/2" />}
+      <Bar className="h-5 w-1/2" />
     </div>
   );
 }
@@ -80,7 +77,7 @@ function Shell({
 export function PostListSkeleton({ header = false }: { header?: boolean }) {
   return (
     <Shell>
-      {header && <Heading description />}
+      {header && <Heading />}
       {Array.from({ length: 3 }, (_, i) => (
         <PostCardSkeleton key={i} />
       ))}
@@ -88,26 +85,10 @@ export function PostListSkeleton({ header = false }: { header?: boolean }) {
   );
 }
 
-export function PostSkeleton() {
-  return (
-    <Shell>
-      <Bar className="h-5 w-16" />
-      <div className="flex flex-col gap-3">
-        <Bar className="h-5 w-20" />
-        <Heading />
-        <Bar className="h-4 w-48" />
-      </div>
-      <Lines count={5} />
-      <Lines count={4} />
-      <Lines count={5} last="w-1/2" />
-    </Shell>
-  );
-}
-
 export function ProseSkeleton() {
   return (
     <Shell>
-      <Heading description />
+      <Heading />
       {Array.from({ length: 3 }, (_, i) => (
         <section key={i} className="flex flex-col gap-3">
           <Bar className="h-6 w-1/3" />

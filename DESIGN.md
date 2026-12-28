@@ -130,7 +130,6 @@ The interface has **a dark theme only**, with no light mode and no theme menu: `
 - **Signal Red** (`#ff0000`) — the only non-green color. Used for delete buttons (20% red fill + red text, 30% on hover), form error messages (`text-destructive text-sm`) and the `aria-invalid` outline.
 - No dedicated success / warning / info colors; success is shown with the Phosphor Green Badge.
 - OG share images use the same colors: `#080b08` background, `#6fdb55` title, `#93c089` subtitle.
-- The `chart-1…5` tokens exist in globals.css but are unused and are not brand colors.
 
 ## 3. Typography Rules
 

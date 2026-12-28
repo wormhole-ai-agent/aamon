@@ -2,10 +2,10 @@ import { z } from "zod";
 import type { Locale } from "./i18n/config";
 import type { Translation } from "./post-input";
 
-export const TRANSLATION_MODEL = "@cf/qwen/qwen3.8-27b";
+const TRANSLATION_MODEL = "@cf/qwen/qwen3.8-27b";
 
-export const MAX_CHUNK_LENGTH = 4000;
-export const MAX_CONCURRENCY = 4;
+const MAX_CHUNK_LENGTH = 4000;
+const MAX_CONCURRENCY = 4;
 
 export type TextGenerator = (request: {
   system: string;

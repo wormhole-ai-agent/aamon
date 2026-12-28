@@ -6,7 +6,7 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 
-export type XArticleImage = { url: string; alt: string };
+type XArticleImage = { url: string; alt: string };
 
 export type XArticle = {
   html: string;

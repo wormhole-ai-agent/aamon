@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import { cache } from "react";
 import { getAuth } from "./auth";
 
-export type Viewer = {
+type Viewer = {
   id: string;
   name: string;
   email: string;

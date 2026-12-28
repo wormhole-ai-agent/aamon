@@ -2,7 +2,7 @@ import { env } from "cloudflare:workers";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import type { JWTVerifyGetKey } from "jose";
 
-export type AccessVerifyOptions = {
+type AccessVerifyOptions = {
   teamDomain: string;
   audience: string;
   getKey: JWTVerifyGetKey;

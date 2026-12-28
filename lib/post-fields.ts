@@ -2,7 +2,7 @@ import type { Locale } from "./i18n/config";
 
 export const TRANSLATION_FIELDS = ["title", "excerpt", "content"] as const;
 
-export type TranslationField = (typeof TRANSLATION_FIELDS)[number];
+type TranslationField = (typeof TRANSLATION_FIELDS)[number];
 
 export function translationFieldName(
   field: TranslationField,
