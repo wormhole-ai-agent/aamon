@@ -1,8 +1,9 @@
-import { applyD1Migrations } from "cloudflare:test";
+import { applyD1Migrations, reset } from "cloudflare:test";
 import { env } from "cloudflare:workers";
 import { expect, test } from "vitest";
 
 test("0001 將既有文章複製為 zh-TW 翻譯，0004 移除 posts 舊欄位", async () => {
+  await reset();
   const [init, ...rest] = env.TEST_MIGRATIONS;
   if (!init) {
     throw new Error("missing migrations");
@@ -41,20 +42,7 @@ test("0001 將既有文章複製為 zh-TW 翻譯，0004 移除 posts 舊欄位",
 });
 
 test("0002 保留既有文章為未分類並 seed cybersecurity 分類", async () => {
-  for (const table of [
-    "favorites",
-    "rate_limit",
-    "verification",
-    "account",
-    "session",
-    "user",
-    "post_translations",
-    "posts",
-    "categories",
-  ]) {
-    await env.DB.exec(`DROP TABLE IF EXISTS ${table}`);
-  }
-  await env.DB.exec("DROP TABLE IF EXISTS d1_migrations");
+  await reset();
   const upToOne = env.TEST_MIGRATIONS.slice(0, 2);
   const rest = env.TEST_MIGRATIONS.slice(2);
   await applyD1Migrations(env.DB, upToOne);
