@@ -25,6 +25,19 @@ async function copyArticle(source: string): Promise<Outcome> {
   }
 }
 
+function ImageLink({ url }: { url: string }) {
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noreferrer"
+      className="text-primary underline-offset-4 hover:underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center"
+    >
+      {url}
+    </a>
+  );
+}
+
 export function XExportButton({ source }: { source: string }) {
   const { editor } = useAdminDictionary().admin;
   const [outcome, setOutcome] = useState<Outcome | null>(null);
@@ -54,7 +67,8 @@ export function XExportButton({ source }: { source: string }) {
           <p>{editor.xCopied}</p>
           {outcome.article.coverUrl && (
             <p className="break-all">
-              {editor.xCover}：{outcome.article.coverUrl}
+              {editor.xCover}：
+              <ImageLink url={outcome.article.coverUrl} />
             </p>
           )}
           {outcome.article.images.length > 0 && (
@@ -63,7 +77,7 @@ export function XExportButton({ source }: { source: string }) {
               <ol className="list-decimal pl-5 break-all">
                 {outcome.article.images.map((image) => (
                   <li key={image.url}>
-                    {image.alt} {image.url}
+                    {image.alt} <ImageLink url={image.url} />
                   </li>
                 ))}
               </ol>
