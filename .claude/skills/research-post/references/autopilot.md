@@ -10,7 +10,7 @@
 
 1. **分類**：用 `scripts/aamon.sh next-category` 回傳的 slug（最久沒發布的分類），不自行更換；`names` 原樣當作 `categoryNames`。
 2. **去重**：讀 `https://www.aamon.cc/llms.txt` 的已發布清單與 `article/`，不寫相同主題或相同主張。
-3. **發想**：先看 `scripts/keywords.sh gsc` 有沒有屬於該分類的字詞，再用 `scripts/keywords.sh hn`（換 3–5 個該分類的關鍵字，用法見 `references/keywords.md`）與 WebSearch 找近期素材，三個方向各提至少 2 個候選：
+3. **發想**：先看 `scripts/gsc.sh queries` 有沒有屬於該分類的字詞，再用 `scripts/keywords.sh hn`（換 3–5 個該分類的關鍵字，用法見 `references/keywords.md`）與 WebSearch 找近期素材，三個方向各提至少 2 個候選：
    - 讀者用得上的乾貨：讀完能照做或避開一個坑。
    - X.com 上的火爆話題：近 7 天有大量討論，且能找到 X 以外的一手來源查證。
    - 引人思考：有反直覺的主張，能被合理反駁。
@@ -24,7 +24,8 @@
 
 1. `scripts/aamon.sh publish <id>`。
 2. 開啟回傳 slug 的 `https://www.aamon.cc/en/posts/<slug>`，確認回 200。
-3. 只把這次的 `article/<分類>/<主題 slug>/` 開一個 PR，CI 通過後 squash 合併。
+3. `scripts/gsc.sh submit-sitemap`，請 Google 重新讀取 sitemap。失敗不影響發布，在回報註明即可。
+4. 只把這次的 `article/<分類>/<主題 slug>/` 開一個 PR，CI 通過後 squash 合併。
 
 不發到 X；使用者會從編輯頁的「複製到 X」手動發。
 
