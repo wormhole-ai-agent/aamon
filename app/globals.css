@@ -126,6 +126,9 @@
     text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
   }
+  main :is(h1, h2) {
+    @apply text-primary text-balance;
+  }
   a,
   button,
   [role="button"] {
@@ -195,6 +198,18 @@
   ::view-transition-new(.text-morph) {
     animation: var(--vt-dur) var(--vt-ease) both fade;
   }
+  [data-slot="skeleton"] {
+    animation: none;
+  }
+  [data-slot^="drawer-"] {
+    transition-duration: 1ms !important;
+  }
+  [data-slot$="-content"] {
+    --tw-enter-scale: 1 !important;
+    --tw-exit-scale: 1 !important;
+    --tw-enter-translate-x: 0 !important;
+    --tw-enter-translate-y: 0 !important;
+  }
 }
 
 .prose {
@@ -214,4 +229,21 @@
   --tw-prose-pre-bg: var(--card);
   --tw-prose-th-borders: var(--border);
   --tw-prose-td-borders: var(--border);
+}
+
+.prose p {
+  text-wrap: pretty;
+}
+
+.prose :not(pre) > code {
+  padding: 0.125em 0.375em;
+  background: var(--muted);
+  font-weight: 400;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after {
+  content: none;
 }

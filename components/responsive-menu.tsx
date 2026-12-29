@@ -33,11 +33,24 @@ type ResponsiveMenuProps<T extends string> = {
   onValueChange: (value: T) => void;
 };
 
-function triggerButton(label: string, icon: React.ReactNode) {
-  return icon ? (
-    <Button variant="ghost" size="icon-lg" aria-label={label} />
+function selectedLabel<T extends string>({
+  options,
+  value,
+}: Pick<ResponsiveMenuProps<T>, "options" | "value">) {
+  return options.find((option) => option.value === value)?.label;
+}
+
+function triggerButton<T extends string>(
+  props: Pick<ResponsiveMenuProps<T>, "icon" | "label" | "options" | "value">,
+) {
+  return props.icon ? (
+    <Button variant="ghost" size="icon-lg" aria-label={props.label} />
   ) : (
-    <Button variant="ghost" size="lg" aria-label={label} />
+    <Button
+      variant="ghost"
+      size="lg"
+      aria-label={`${props.label}: ${selectedLabel(props)}`}
+    />
   );
 }
 
@@ -51,9 +64,7 @@ function TriggerContent<T extends string>({
   }
   return (
     <>
-      <span className="text-base">
-        {options.find((option) => option.value === value)?.label}
-      </span>
+      <span className="text-base">{selectedLabel({ options, value })}</span>
       <ChevronDownIcon className="size-5" />
     </>
   );
@@ -68,7 +79,9 @@ function DesktopMenu<T extends string>({
 }: ResponsiveMenuProps<T>) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={triggerButton(label, icon)}>
+      <DropdownMenuTrigger
+        render={triggerButton({ icon, label, options, value })}
+      >
         <TriggerContent icon={icon} options={options} value={value} />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
@@ -101,14 +114,18 @@ function MobileMenu<T extends string>({
 }: ResponsiveMenuProps<T>) {
   return (
     <Drawer>
-      <DrawerTrigger render={triggerButton(label, icon)}>
+      <DrawerTrigger render={triggerButton({ icon, label, options, value })}>
         <TriggerContent icon={icon} options={options} value={value} />
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>{label}</DrawerTitle>
         </DrawerHeader>
-        <div role="radiogroup" className="flex flex-col gap-2 p-4">
+        <div
+          role="radiogroup"
+          aria-label={label}
+          className="flex flex-col gap-2 p-4"
+        >
           {options.map((option) => {
             const selected = option.value === value;
             return (

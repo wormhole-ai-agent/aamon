@@ -8,6 +8,7 @@ export const en = {
   },
   preferences: {
     language: "Language",
+    skipToContent: "Skip to content",
   },
   auth: {
     account: "Account",
@@ -52,6 +53,7 @@ export const en = {
   share: {
     label: "Share",
     copyLink: "Copy link",
+    copied: "Link copied",
     more: "More…",
   },
   notFound: {

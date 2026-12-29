@@ -28,18 +28,20 @@ export function PostCard({
         <CardHeader>
           <PostTitleTransition slug={post.slug}>
             <CardTitle large>
-              <Link
-                href={localizedPath(locale, postPath(post.slug))}
-                lang={
-                  post.isFallback
-                    ? LOCALE_META[post.contentLocale].htmlLang
-                    : undefined
-                }
-                transitionTypes={["nav-forward"]}
-                className="text-primary after:absolute after:inset-0"
-              >
-                {post.title}
-              </Link>
+              <h2>
+                <Link
+                  href={localizedPath(locale, postPath(post.slug))}
+                  lang={
+                    post.isFallback
+                      ? LOCALE_META[post.contentLocale].htmlLang
+                      : undefined
+                  }
+                  transitionTypes={["nav-forward"]}
+                  className="text-primary after:absolute after:inset-0"
+                >
+                  {post.title}
+                </Link>
+              </h2>
             </CardTitle>
           </PostTitleTransition>
           {post.excerpt && (
