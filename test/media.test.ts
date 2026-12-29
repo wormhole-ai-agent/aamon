@@ -31,6 +31,14 @@ test("拒絕非圖片類型與過大的檔案", async () => {
     ok: false,
     error: "unsupported-type",
   });
+  const wave = new File(["RIFFxxxxWAVE"], "x.webp", { type: "image/webp" });
+  const notRiff = new File(["xxxxxxxxWEBP"], "x.webp", { type: "image/webp" });
+  for (const file of [wave, notRiff]) {
+    expect(await uploadImage(env.MEDIA, file)).toEqual({
+      ok: false,
+      error: "unsupported-type",
+    });
+  }
   const big = new File([new Uint8Array(MAX_IMAGE_BYTES + 1)], "b.png", {
     type: "image/png",
   });

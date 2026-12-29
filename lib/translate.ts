@@ -14,7 +14,7 @@ export type TextGenerator = (request: {
 
 type Block = { text: string; translate: boolean };
 
-const FENCE_OPEN = /^(`{3,}|~{3,})/;
+const FENCE_OPEN = /^(`{3,}(?=[^`]*$)|~{3,})/;
 
 function closesFence(line: string, opener: string): boolean {
   const marker = line.trim();

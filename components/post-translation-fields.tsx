@@ -22,14 +22,14 @@ type PostTranslationFieldsProps = {
   actions?: React.ReactNode;
 };
 
-type UploadOutcome = { url: string } | { error: ErrorCode };
+type UploadOutcome = { url: string } | { error: string };
 
 async function uploadImage(file: File): Promise<UploadOutcome> {
   const body = new FormData();
   body.set("file", file);
   try {
     const response = await fetch("/admin/api/upload", { method: "POST", body });
-    const result: { url?: string; error?: ErrorCode } = await response.json();
+    const result: { url?: string; error?: string } = await response.json();
     return response.ok && result.url
       ? { url: result.url }
       : { error: result.error ?? "upload-failed" };
@@ -47,7 +47,7 @@ export function PostTranslationFields({
 }: PostTranslationFieldsProps) {
   const { editor, errors } = useAdminDictionary().admin;
   const [preview, setPreview] = useState<ReactNode>(null);
-  const [uploadError, setUploadError] = useState<ErrorCode | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
   const [busy, startTransition] = useTransition();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const id = (field: string) => `${field}-${locale}`;
@@ -168,7 +168,8 @@ export function PostTranslationFields({
 
       {uploadError && (
         <p role="alert" className="text-destructive text-sm">
-          {errors[uploadError]}
+          {Object.entries(errors).find(([code]) => code === uploadError)?.[1] ??
+            errors["upload-failed"]}
         </p>
       )}
     </div>

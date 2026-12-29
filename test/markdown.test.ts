@@ -1,7 +1,7 @@
 import { env } from "cloudflare:workers";
 import { toHtml } from "hast-util-to-html";
 import { expect, test } from "vitest";
-import { r2ImageSizeResolver } from "../lib/image-size";
+import { imagesBindingMeasurer, r2ImageSizeResolver } from "../lib/image-size";
 import { markdownToHast } from "../lib/markdown";
 
 const MEDIA = "https://media.test";
@@ -75,4 +75,27 @@ test("圖片尺寸：優先讀 R2 customMetadata，缺少時用量測器並快�
   expect(measured).toBe(1);
   expect(await resolve("https://other.test/images/a.png")).toBeNull();
   expect(await resolve("https://media.test/images/../secret")).toBeNull();
+});
+
+test("圖片無法解碼時回 null 而不拋錯，之後可重新量測", async () => {
+  await env.MEDIA.put("images/broken.png", new Uint8Array([1]));
+  let failing = true;
+  const resolve = r2ImageSizeResolver(
+    env.MEDIA,
+    MEDIA,
+    imagesBindingMeasurer({
+      info: async () => {
+        if (failing) {
+          throw new Error("decode failed");
+        }
+        return { format: "image/png", fileSize: 1, width: 3, height: 4 };
+      },
+    }),
+  );
+  expect(await resolve(`${MEDIA}/images/broken.png`)).toBeNull();
+  failing = false;
+  expect(await resolve(`${MEDIA}/images/broken.png`)).toEqual({
+    width: 3,
+    height: 4,
+  });
 });

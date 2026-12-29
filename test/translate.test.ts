@@ -105,6 +105,13 @@ test("fence 結尾須同字元且長度不短於開頭", () => {
   });
 });
 
+test("整行以三個反引號包住的行內程式碼不當成 fence", () => {
+  expect(splitMarkdown("```npm ci```\n\n後文")).toEqual([
+    { text: "```npm ci```", translate: true },
+    { text: "後文", translate: true },
+  ]);
+});
+
 test("超過上限的單一區塊依行切開", () => {
   const list = Array.from({ length: 10 }, (_, i) => `- item ${i}`).join("\n");
   const chunks = chunkBlocks([{ text: list, translate: true }], 30);
