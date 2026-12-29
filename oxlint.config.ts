@@ -55,6 +55,9 @@ export default defineConfig({
     "aamon/no-img": "error",
     "aamon/no-native-controls": "error",
     "aamon/no-dangerous-html": "error",
+    "aamon/no-control-roles": "error",
+    "aamon/require-admin": "error",
+    "aamon/no-storage-class": "error",
     "shadcn/no-restyle": "error",
     "shadcn/no-raw-colors": "error",
     "shadcn/no-arbitrary-values": "error",
@@ -79,6 +82,10 @@ export default defineConfig({
     "vitest/valid-title": "error",
   },
   overrides: [
+    {
+      files: ["test/**"],
+      rules: { "aamon/no-fake-tables": "error" },
+    },
     {
       files: ["**/*.tsx"],
       rules: {

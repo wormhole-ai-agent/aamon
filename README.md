@@ -16,6 +16,7 @@ A multilingual Cloudflare Workers blog: write in Markdown, manage in `/admin`, s
 | Categories           | One per post, with category pages and a header menu; managed in admin                                  |
 | Admin panel          | Manage drafts and publishing at `/admin`, protected by Cloudflare Access                               |
 | Image upload         | Images go to R2 and their links are inserted into the Markdown                                         |
+| Reader accounts      | Sign in with Google, GitHub or an emailed link and save posts to favorites                             |
 | X export             | Copy a post in a format the X editor accepts, with its cover and inline images listed                  |
 | Sharing              | Copy the link from a post page, or share to X, Facebook or LINE                                        |
 
@@ -72,17 +73,17 @@ aamon/
 
 ## 📜 Scripts
 
-| Script              | Purpose                                              |
-| ------------------- | ---------------------------------------------------- |
-| `npm run dev`       | Local development                                    |
-| `npm run build`     | Build the Worker output                              |
-| `npm run lint`      | Generate cf types, run oxlint and CSS check          |
-| `npm run lint:css`  | Reject comments in CSS files                         |
-| `npm run format`    | Check prettier formatting                            |
-| `npm run typecheck` | Generate cf types and run `tsc --noEmit`             |
-| `npm run test`      | Run vitest (no watch mode)                           |
-| `npm run start`     | Preview the build                                    |
-| `npm run deploy`    | Deploy the Worker (CI runs it automatically on main) |
+| Script              | Purpose                                               |
+| ------------------- | ----------------------------------------------------- |
+| `npm run dev`       | Local development                                     |
+| `npm run build`     | Build the Worker output                               |
+| `npm run lint`      | Generate cf types, run oxlint and repo rules          |
+| `npm run lint:repo` | Check comments, Cloudflare commands and test commands |
+| `npm run format`    | Check prettier formatting                             |
+| `npm run typecheck` | Generate cf types and run `tsc --noEmit`              |
+| `npm run test`      | Run vitest (no watch mode)                            |
+| `npm run start`     | Preview the build                                     |
+| `npm run deploy`    | Deploy the Worker (CI runs it automatically on main)  |
 
 ## 🧩 Skills
 

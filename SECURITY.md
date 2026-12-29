@@ -11,7 +11,7 @@ Supported versions: unknown. CI deploys the `main` branch to production after th
 
 ## Admin access
 
-- Cloudflare Access protects `/admin`. The application also verifies the Access JWT (issuer and audience) for admin pages, Server Actions and the admin API.
+- Cloudflare Access protects `/admin`. The application also verifies the Access JWT (issuer and audience) for admin pages, Server Actions and the admin API. A lint rule rejects admin entry points that skip the check.
 - Local development skips this verification.
 - Admin API write requests are rejected when they carry an `Origin` header from another site, or when the body is neither JSON nor multipart form data.
 

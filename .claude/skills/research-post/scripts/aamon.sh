@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# 用法：aamon.sh draft <draft.json> | update <id> <draft.json> | image <cover|inline> <prompt> | upload <圖檔> | publish <id> | next-category
-# 需要環境變數：AAMON_ACCESS_CLIENT_ID、AAMON_ACCESS_CLIENT_SECRET；AAMON_BASE_URL 預設正式站
 set -euo pipefail
 
 base="${AAMON_BASE_URL:-https://www.aamon.cc}"
@@ -20,7 +18,6 @@ post() {
   send "$1" -H "Content-Type: application/json" --data-binary @-
 }
 
-# draft.json 帶 categoryNames 時，分類不存在就先建立（已存在則不動）
 ensure_category() {
   jq -e '.categoryNames' "$1" >/dev/null || return 0
   jq '{slug: .category, names: .categoryNames, sortOrder: 0}' "$1" | METHOD=POST post categories >&2

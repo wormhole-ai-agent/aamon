@@ -3,14 +3,58 @@ const TOOLING =
 
 const NATIVE_CONTROLS = new Set([
   "button",
+  "details",
   "dialog",
   "hr",
   "input",
   "label",
+  "meter",
+  "progress",
   "select",
   "table",
   "textarea",
 ]);
+
+const CONTROL_ROLES = new Set([
+  "alertdialog",
+  "button",
+  "checkbox",
+  "combobox",
+  "dialog",
+  "listbox",
+  "menu",
+  "menuitem",
+  "menuitemcheckbox",
+  "menuitemradio",
+  "option",
+  "progressbar",
+  "radio",
+  "slider",
+  "spinbutton",
+  "switch",
+  "tab",
+  "tablist",
+  "tabpanel",
+  "textbox",
+  "tooltip",
+]);
+
+const ADMIN_ACTIONS = /\/app\/admin\/.*\.ts$/;
+const ADMIN_PAGES = /\/app\/admin\/(.*\/)?(page|layout)\.tsx$/;
+const ADMIN_ROUTES = /\/app\/admin\/(.*\/)?route\.ts$/;
+
+const isRequireAdmin = (statement) =>
+  statement?.type === "ExpressionStatement" &&
+  statement.expression.type === "AwaitExpression" &&
+  statement.expression.argument.type === "CallExpression" &&
+  statement.expression.argument.callee.name === "requireAdmin";
+
+const exportedFunction = (node) => {
+  const { declaration } = node;
+  return declaration?.type === "FunctionDeclaration" && declaration.async
+    ? declaration
+    : null;
+};
 
 const isHiddenInput = (node) =>
   node.name.name === "input" &&
@@ -72,6 +116,112 @@ export default {
                 message: `禁用原生 <${node.name.name}>：改用 @/components/ui（shadcn base）。`,
               });
             }
+          },
+        };
+      },
+    },
+    "no-control-roles": {
+      create(context) {
+        return {
+          JSXAttribute(node) {
+            const element = node.parent.name;
+            if (
+              node.name.name === "role" &&
+              element.type === "JSXIdentifier" &&
+              /^[a-z]/.test(element.name) &&
+              CONTROL_ROLES.has(node.value?.value)
+            ) {
+              context.report({
+                node,
+                message: `禁止以 role="${node.value.value}" 手刻元件：改用 @/components/ui（shadcn base）。`,
+              });
+            }
+          },
+        };
+      },
+    },
+    "require-admin": {
+      create(context) {
+        const { filename } = context;
+        const message = "後台入口第一行必須是 await requireAdmin()。";
+        if (ADMIN_ROUTES.test(filename)) {
+          return {
+            Program(node) {
+              const verified = node.body.some(
+                (statement) =>
+                  statement.type === "ImportDeclaration" &&
+                  statement.specifiers.some(
+                    ({ local }) => local.name === "isAdminAuthorized",
+                  ),
+              );
+              if (!verified) {
+                context.report({
+                  node,
+                  message: "後台 route handler 必須使用 isAdminAuthorized。",
+                });
+              }
+            },
+          };
+        }
+        if (ADMIN_PAGES.test(filename)) {
+          return {
+            ExportDefaultDeclaration(node) {
+              if (!isRequireAdmin(exportedFunction(node)?.body.body[0])) {
+                context.report({ node, message });
+              }
+            },
+          };
+        }
+        if (ADMIN_ACTIONS.test(filename)) {
+          return {
+            ExportNamedDeclaration(node) {
+              if (
+                node.exportKind !== "type" &&
+                !isRequireAdmin(exportedFunction(node)?.body.body[0])
+              ) {
+                context.report({ node, message });
+              }
+            },
+          };
+        }
+        return {};
+      },
+    },
+    "no-storage-class": {
+      create(context) {
+        return {
+          Property(node) {
+            if (
+              node.key.name === "storageClass" ||
+              node.key.value === "storageClass"
+            ) {
+              context.report({
+                node,
+                message: "R2 只使用 Standard storage class。",
+              });
+            }
+          },
+        };
+      },
+    },
+    "no-fake-tables": {
+      create(context) {
+        const check = (node, text) => {
+          if (/create\s+table/i.test(text)) {
+            context.report({
+              node,
+              message: "測試一律套用真正的 migrations，不手寫資料表。",
+            });
+          }
+        };
+        return {
+          Literal(node) {
+            if (typeof node.value === "string") {
+              check(node, node.value);
+            }
+          },
+          TemplateElement(node) {
+            check(node, node.value.raw);
           },
         };
       },
