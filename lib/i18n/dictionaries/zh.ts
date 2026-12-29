@@ -7,6 +7,7 @@ export const zh = {
   },
   preferences: {
     language: "语言",
+    skipToContent: "跳到主要内容",
   },
   auth: {
     account: "账户",
@@ -51,6 +52,7 @@ export const zh = {
   share: {
     label: "分享",
     copyLink: "复制链接",
+    copied: "已复制链接",
     more: "更多⋯",
   },
   notFound: {

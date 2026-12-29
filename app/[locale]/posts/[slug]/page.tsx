@@ -116,10 +116,7 @@ export default async function PostPage({ params }: Props) {
             </Badge>
           )}
           <PostTitleTransition slug={post.slug}>
-            <h1
-              lang={contentLang}
-              className="text-primary text-3xl font-semibold"
-            >
+            <h1 lang={contentLang} className="text-3xl font-semibold">
               {post.title}
             </h1>
           </PostTitleTransition>

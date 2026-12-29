@@ -5,6 +5,7 @@ export const zhTW = {
   },
   preferences: {
     language: "語言",
+    skipToContent: "跳到主要內容",
   },
   auth: {
     account: "帳戶",
@@ -49,6 +50,7 @@ export const zhTW = {
   share: {
     label: "分享",
     copyLink: "複製連結",
+    copied: "已複製連結",
     more: "更多⋯",
   },
   notFound: {

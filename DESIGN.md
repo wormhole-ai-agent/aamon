@@ -167,7 +167,7 @@ The interface has **a dark theme only**, with no light mode and no theme menu: `
 - **Shape:** square; Terminal Card background, 1px ring (foreground green at 10% opacity) + `shadow-xs` (green glow).
 - **Interaction:** post cards are `interactive` — background turns Dim Moss 60% on hover and 100% when pressed, 150ms transition.
 - **Padding:** 16px on mobile, 24px at ≥768px; 4px between title and description.
-- **Post card:** the whole card is a link (stretched with `after:absolute after:inset-0`), containing the title (mobile `text-base`, ≥768px `text-lg`, two lines max) and the Faded Green excerpt (mobile `text-xs` two lines, ≥768px `text-sm` three lines), both truncated with `…`; the bottom row has a secondary Badge on the left (when there is a category) and a `text-xs` Faded Green date on the right (`YYYY-MM-DD`, Asia/Taipei, independent of language), followed by the favorite button (layered above the card link, clickable on its own); no images, no thumbnails.
+- **Post card:** the whole card is a link (stretched with `after:absolute after:inset-0`), containing the title (an `h2`, mobile `text-base`, ≥768px `text-lg`, two lines max) and the Faded Green excerpt (mobile `text-xs` two lines, ≥768px `text-sm` three lines), both truncated with `…`; the bottom row has a secondary Badge on the left (when there is a category) and a `text-xs` Faded Green date on the right (`YYYY-MM-DD`, Asia/Taipei, independent of language), followed by the favorite button (layered above the card link, clickable on its own); no images, no thumbnails.
 - **Favorite button:** ghost icon button, Bookmark icon; filled when saved (`aria-pressed`), optimistic update; a signed-out click goes to the login page with `callbackURL`.
 - **Loading:** login, favorites, About and admin routes have `loading.tsx` skeletons (`components/page-skeletons.tsx`) that match the real page structure, `animate-pulse`. Home, category and post pages are ISR and have no `loading.tsx`, because it sends the shell first and `notFound()` could no longer return a 404 status. The header is wrapped in Suspense and shows `SiteHeaderSkeleton` while loading.
 
@@ -181,8 +181,10 @@ The interface has **a dark theme only**, with no light mode and no theme menu: `
 - **Post page:** small Faded Green 「← 返回」 at top left; the home page shows no visible title or description, only an `sr-only` H1.
 - **Admin:** horizontal top bar, 「管理後台」 (bold) + the category management link (`/admin/categories`) and 「查看網站」 (both small Faded Green text), language menu on the right, Deep Fern hairline below.
 - **Touch:** all text links have a 44px minimum height on coarse-pointer devices.
+- **Skip link:** 「跳到主要內容」 is the first focusable element on public pages and is visible only on keyboard focus.
+- **Share menu:** copying the link turns the button icon into a check for 2 seconds and is announced to screen readers; 「更多」 shows only where the browser supports native sharing.
 - **Footer:** only one small Faded Green 「關於」 link, at the bottom of every public page.
-- **Page change:** forward / back fade with the `nav-forward` / `nav-back` view transitions (250ms, `cubic-bezier(0.23, 1, 0.32, 1)`); below 768px width, add a ±2rem horizontal slide. Respect `prefers-reduced-motion`.
+- **Page change:** forward / back fade with the `nav-forward` / `nav-back` view transitions (250ms, `cubic-bezier(0.23, 1, 0.32, 1)`); below 768px width, add a ±2rem horizontal slide. Under `prefers-reduced-motion`, page changes and popups only fade, drawers open without sliding, and skeletons do not pulse.
 
 ### Inputs & Forms
 
@@ -194,6 +196,7 @@ The interface has **a dark theme only**, with no light mode and no theme menu: `
 ### Article Body & Admin Table
 
 - **Article body:** Tailwind Typography `prose`, `max-w-none` fills the 672px column, `break-words` stops long URLs from overflowing. All prose colors map to tokens: headings and links Phosphor Green, body foreground, bullets, quotes and table lines Deep Fern / Faded Green, `pre` background Terminal Card. The editor preview also uses prose, plus a 1px thin border and 16px padding.
+- **Inline code:** 14px on a Dim Moss fill, regular weight, no visible backticks. Code blocks are keyboard focusable so they can be scrolled.
 - **Post meta row:** Faded Green "author · date (· updated date)" on the left, favorite icon button and share button (Outline `sm`, icon plus text) on the right; the category is a secondary Badge link above the title.
 - **Language fallback notice:** when content is untranslated, show a Dim Moss, 14px Faded Green notice block above the title.
 - **Badge:** 20px high, 12px label; 「已發佈」 Phosphor Green, 「草稿」 and category Deep Fern. The radius token is `rounded-4xl`, which is square under `--radius: 0`.
@@ -213,7 +216,7 @@ The interface has **a dark theme only**, with no light mode and no theme menu: `
 
 ### Alignment & Visual Balance
 
-- All text is left-aligned, headings included; no centered hero.
+- All text is left-aligned, headings included; no centered hero. Page headings use `text-wrap: balance` and article paragraphs `text-wrap: pretty` to avoid short last lines.
 - Visual weight sits on the 30px title and the body; all other metadata drops to 14px Faded Green and recedes.
 - No decorative imagery; `scrollbar-gutter: stable` avoids layout jumps on page change.
 
