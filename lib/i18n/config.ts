@@ -10,21 +10,19 @@ export const LOCALE_COOKIE = "locale";
 
 export const LOCALE_META: Record<
   Locale,
-  { label: string; htmlLang: string; intl: string; openGraph: string }
+  { label: string; htmlLang: string; openGraph: string }
 > = {
   "zh-TW": {
     label: "繁體中文",
     htmlLang: "zh-TW",
-    intl: "zh-TW",
     openGraph: "zh_TW",
   },
   zh: {
     label: "简体中文",
     htmlLang: "zh-Hans",
-    intl: "zh-CN",
     openGraph: "zh_CN",
   },
-  en: { label: "English", htmlLang: "en", intl: "en-US", openGraph: "en_US" },
+  en: { label: "English", htmlLang: "en", openGraph: "en_US" },
 };
 
 const TRADITIONAL_CHINESE = /^zh-(hant|tw|hk|mo)\b/;

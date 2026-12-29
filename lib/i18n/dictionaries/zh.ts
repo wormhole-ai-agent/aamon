@@ -153,7 +153,6 @@ export const zh = {
       "slug-locked": "已发布文章的网址不可修改",
       "category-invalid": "分类不存在",
       "category-names-required": "请填写三种语言的名称",
-      "no-file": "请选择文件",
       "unsupported-type": "仅支持 PNG / JPEG / WebP / GIF",
       "too-large": "图片不可超过 5 MB",
       "upload-failed": "上传失败",

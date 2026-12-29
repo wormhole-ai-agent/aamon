@@ -4,7 +4,5 @@
 - Implement the minimum that meets the current need.
 - Modular components, separation of concerns.
 - Design architecture for the long term; no stopgaps.
-- Turn rules into lint, type constraints or automated test scripts.
-- Comments in code are strictly forbidden.
-- UI must use shadcn (base).
-- Run Cloudflare through `cf`.
+- Rule priority: lint > `.claude/rules/` > `CLAUDE.md`.
+- Turn rules into lint, type constraints or automated test scripts, then delete the text rule. Lint rules live in `oxlint.config.ts` and `lint/`.

@@ -151,7 +151,6 @@ export const zhTW = {
       "slug-locked": "已發佈文章的網址不可修改",
       "category-invalid": "分類不存在",
       "category-names-required": "請填寫三種語言的名稱",
-      "no-file": "請選擇檔案",
       "unsupported-type": "僅支援 PNG / JPEG / WebP / GIF",
       "too-large": "圖片不可超過 5 MB",
       "upload-failed": "上傳失敗",

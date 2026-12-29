@@ -60,8 +60,8 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
-    "lint": "cf workers types && oxlint . && npm run lint:css",
-    "lint:css": "node lint/css-comments.mjs",
+    "lint": "cf workers types && oxlint . && npm run lint:repo",
+    "lint:repo": "node lint/repo-rules.mjs",
     "format": "prettier --check .",
     "typecheck": "cf workers types && tsc --noEmit",
     "test": "vitest run",

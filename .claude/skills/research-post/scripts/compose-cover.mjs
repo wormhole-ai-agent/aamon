@@ -1,5 +1,3 @@
-// 用法：node compose-cover.mjs <背景圖> <官方 logo（SVG / PNG）> <輸出.jpg>
-// 把官方 logo 原樣疊在封面背景正中央（1600×640）。
 import sharp from "sharp";
 
 const [background, logo, output] = process.argv.slice(2);

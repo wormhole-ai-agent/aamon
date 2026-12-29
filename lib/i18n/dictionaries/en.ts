@@ -156,7 +156,6 @@ export const en = {
       "slug-locked": "A published post's slug cannot be changed",
       "category-invalid": "Category not found",
       "category-names-required": "Enter a name in all three languages",
-      "no-file": "Choose a file",
       "unsupported-type": "Only PNG / JPEG / WebP / GIF are supported",
       "too-large": "Images must be 5 MB or smaller",
       "upload-failed": "Upload failed",

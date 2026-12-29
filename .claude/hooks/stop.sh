@@ -4,7 +4,7 @@ git ls-files -m -o --exclude-standard -z | xargs -0 -r npx prettier --write --ig
 out=$(npm run --silent format 2>&1) || { echo "$out" >&2; exit 2; }
 out=$(npm run --silent typecheck 2>&1) || { echo "$out" >&2; exit 2; }
 out=$(npx oxlint . 2>&1) || { echo "$out" >&2; exit 2; }
-out=$(npm run --silent lint:css 2>&1) || { echo "$out" >&2; exit 2; }
+out=$(npm run --silent lint:repo 2>&1) || { echo "$out" >&2; exit 2; }
 if [ -n "$(git status --porcelain -- db migrations)" ]; then
   out=$(npx drizzle-kit check 2>&1) || { echo "$out" >&2; exit 2; }
   scratch=$(mktemp -d)
