@@ -11,10 +11,14 @@ function hasForbiddenChar(value: string): boolean {
 }
 
 export function safeRedirect(
-  value: string | null | undefined,
+  value: string | Array<string> | null | undefined,
   fallback: string,
 ): string {
-  if (!value || !value.startsWith("/") || hasForbiddenChar(value)) {
+  if (
+    typeof value !== "string" ||
+    !value.startsWith("/") ||
+    hasForbiddenChar(value)
+  ) {
     return fallback;
   }
   const url = URL.parse(value, BASE);

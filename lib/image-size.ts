@@ -9,16 +9,20 @@ export type ImageMeasurer = (
 const KEY_PATTERN = /^images\/[\w-]+\.\w+$/;
 
 export function imagesBindingMeasurer(
-  images: ImagesBinding | undefined,
+  images: Pick<ImagesBinding, "info"> | undefined,
 ): ImageMeasurer | null {
   if (!images) {
     return null;
   }
   return async (stream) => {
-    const info = await images.info(stream);
-    return "width" in info && "height" in info
-      ? { width: info.width, height: info.height }
-      : null;
+    try {
+      const info = await images.info(stream);
+      return "width" in info
+        ? { width: info.width, height: info.height }
+        : null;
+    } catch {
+      return null;
+    }
   };
 }
 
@@ -40,15 +44,16 @@ export function r2ImageSizeResolver(
   mediaBaseUrl: string,
   measure: ImageMeasurer | null,
 ): ImageSizeResolver {
-  const cache = new Map<string, ImageSize | null>();
+  const cache = new Map<string, ImageSize>();
   return async (url) => {
     const prefix = `${mediaBaseUrl}/`;
     const key = url.startsWith(prefix) ? url.slice(prefix.length) : "";
     if (!KEY_PATTERN.test(key)) {
       return null;
     }
-    if (cache.has(key)) {
-      return cache.get(key) ?? null;
+    const cached = cache.get(key);
+    if (cached) {
+      return cached;
     }
     const head = await bucket.head(key);
     let size = toSize(head?.customMetadata);
@@ -58,7 +63,9 @@ export function r2ImageSizeResolver(
         ? await measure(new Blob([await object.arrayBuffer()]).stream())
         : null;
     }
-    cache.set(key, size);
+    if (size) {
+      cache.set(key, size);
+    }
     return size;
   };
 }

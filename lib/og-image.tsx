@@ -1,6 +1,7 @@
 import { waitUntil } from "cloudflare:workers";
 import { ImageResponse } from "next/og";
 import logoDataUrl from "@/components/logo.png?inline";
+import { loadGoogleFont } from "./google-font";
 import { SITE_NAME, SITE_URL } from "./site";
 
 export const ogSize = { width: 1200, height: 630 };
@@ -9,28 +10,13 @@ const SITE_HOST = new URL(SITE_URL).host;
 
 const FONT_FAMILIES = ["JetBrains Mono", "Noto Sans TC"];
 
-async function loadFont(
-  family: string,
-  text: string,
-): Promise<ArrayBuffer | null> {
-  const css = await fetch(
-    `https://fonts.googleapis.com/css2?family=${family.replaceAll(" ", "+")}:wght@700&text=${encodeURIComponent(text)}`,
-  ).then((response) => (response.ok ? response.text() : ""));
-  const url = /src: url\((.+?)\) format/.exec(css)?.[1];
-  if (!url) {
-    return null;
-  }
-  const response = await fetch(url);
-  return response.ok ? response.arrayBuffer() : null;
-}
-
 export async function renderOgImage(title: string): Promise<ImageResponse> {
   const text = `${SITE_NAME}${SITE_HOST}${title}`;
   const fonts = (
     await Promise.all(
       FONT_FAMILIES.map(async (name) => ({
         name,
-        data: await loadFont(name, text),
+        data: await loadGoogleFont(name, text),
       })),
     )
   ).flatMap(({ name, data }) =>

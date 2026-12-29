@@ -12,4 +12,5 @@ test("只接受站內相對路徑，其餘用 fallback", () => {
   expect(safeRedirect("/%2F/ok", "/")).toBe("/%2F/ok");
   expect(safeRedirect(undefined, "/en")).toBe("/en");
   expect(safeRedirect("", "/en")).toBe("/en");
+  expect(safeRedirect(["/a", "/b"], "/en")).toBe("/en");
 });
