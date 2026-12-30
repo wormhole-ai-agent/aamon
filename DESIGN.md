@@ -139,7 +139,7 @@ The interface has **a dark theme only**, with no light mode and no theme menu: `
 
 | Role        | Size                         | Weight      | Use                                                             |
 | :---------- | :--------------------------- | :---------- | :-------------------------------------------------------------- |
-| Display     | 30px / 36px                  | Bold 700    | Post title H1, favorites page title                             |
+| Display     | 30px / 36px                  | Bold 700    | Post title H1, other public page titles except login            |
 | Headline    | 24px / 32px                  | Bold 700    | Admin page titles, login page title                             |
 | Title       | 16px (≥768px 18px)           | Regular 400 | Card title (post list, `text-base md:text-lg`)                  |
 | Body        | 16px, prose line-height 1.75 | Regular 400 | Article body (Tailwind Typography `prose`)                      |
@@ -176,7 +176,7 @@ The interface has **a dark theme only**, with no light mode and no theme menu: `
 - **Public site:** top header: 44px logo + `text-xl` site-name link on the left; on the right, three ghost menus in order: category, language, user (category is an `lg` button, `text-base` text plus a 20px arrow; language and user are `icon-lg` with 24px icons).
   - The category menu shows only when there are published categories, includes 「全部」, and selecting navigates to that page.
   - The language menu shows only at ≥ 768px; on mobile, language switching moves into the user menu.
-  - User menu: signed out shows a User icon with the option 「登入」; signed in shows an Avatar (round, first letter of the name in uppercase when there is no picture) with 「收藏」 and 「登出」. DropdownMenu at ≥ 768px, bottom Drawer on mobile (the Drawer holds language switching, favorites, sign-out; language Tabs stretch evenly across the full width).
+  - User menu: signed out shows a User icon with the option 「登入」; signed in shows an Avatar (round, first letter of the name in uppercase when there is no picture) with 「我的收藏」 and 「登出」. DropdownMenu at ≥ 768px, bottom Drawer on mobile (the Drawer holds language switching, favorites, sign-out; language Tabs stretch evenly across the full width).
   - No appearance / theme menu.
 - **Post page:** small Faded Green 「← 返回」 at top left; the home page shows no visible title or description, only an `sr-only` H1.
 - **Admin:** horizontal top bar, 「管理後台」 (bold) + the category management link (`/admin/categories`) and 「查看網站」 (both small Faded Green text), language menu on the right, Deep Fern hairline below.

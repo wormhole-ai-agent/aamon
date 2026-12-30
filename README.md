@@ -24,11 +24,12 @@ A multilingual Cloudflare Workers blog: write in Markdown, manage in `/admin`, s
 
 ```sh
 npm install
-npx cf d1 migrations apply <D1 id> --local
+npx cf auth login
+npx cf d1 migrations apply 803b17cc-80f6-412e-a54f-fe9cbf14dbc3 --local
 npm run dev
 ```
 
-The D1 id is in `cloudflare.config.ts`. Local development skips Access verification; AI translation drafts call remote Workers AI, so log in to your Cloudflare account first.
+The D1 id comes from `cloudflare.config.ts`. Local development skips Access verification. `npm run dev` and `npm run start` connect to remote Workers AI at startup, so log in to your Cloudflare account first. Reader sign-in uses the secrets declared in `cloudflare.config.ts`; set them in `.env.local`.
 
 ## 📁 Structure
 
