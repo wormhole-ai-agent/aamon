@@ -13,7 +13,7 @@ disable-model-invocation: true
 
 1. **研究**：依 `references/research.md` 產出 `research.md`。
 2. **brief**：依 `references/brief.md` 產出 `brief.md`（會問使用者一次親身素材，可略過）。
-3. **en 母稿**：用 `/article-writing`，輸入 `research.md`、`brief.md` 與文章主題，格式遵守 `references/x-article.md`，動筆就避開 `references/de-ai.md` § 寫作禁區，產出 `article.en.md`；完成後依 `references/review.md` 自檢並直接修改。
+3. **en 母稿**：用 `/article-writing`，輸入 `research.md`、`brief.md` 與文章主題，格式遵守 `references/x-article.md`，開頭與段落銜接依 `references/hooks.md` § 開頭與銜接，動筆就避開 `references/de-ai.md` § 寫作禁區，產出 `article.en.md`；完成後依 `references/review.md` 自檢並直接修改。
 4. **en 去 slop**：用 `/stop-slop` 改 `article.en.md`（URL 與 Sources 不動）；五項評分低於 40/50 就再改一輪。
 5. **en 潤稿**：用 `/humanizer` 潤 `article.en.md`（URL 與 Sources 不動；不新增稿中與來源沒有的事實）。
 6. **配圖**：依 `references/images.md` 產 1 張封面（先定主題識別物，並通過看圖驗收）與 2–4 張內文圖，把 URL 寫進 `article.en.md`。
@@ -35,7 +35,7 @@ disable-model-invocation: true
 }
 ```
 
-`category` 是分類的 slug（通常同 `article/<分類>/` 資料夾名），`categoryNames` 是三語顯示名稱（各 ≤ 50 字）；分類不存在時 `scripts/aamon.sh` 會用它自動建立，已存在則不改動。回報時附上使用的分類 slug。title ≤ 200 字、excerpt ≤ 300 字，依 `references/x-article.md` § 標題與摘要寫（步驟 10 的 title / excerpt）；content 是不含 title 的 markdown。目錄內有 `post.id` 就執行 `scripts/aamon.sh update <id> draft.json` 覆蓋既有草稿（已發布的文章會被拒絕）；沒有就執行 `scripts/aamon.sh draft draft.json`，並把回傳的 `id` 存成 `post.id`。把回傳的 `editUrl` 接在站台網址後回報給使用者，並說明三個語言都在 tab 裡，請他審核後自行發布。
+`category` 是分類的 slug（通常同 `article/<分類>/` 資料夾名），`categoryNames` 是三語顯示名稱（各 ≤ 50 字）；分類不存在時 `scripts/aamon.sh` 會用它自動建立，已存在則不改動。回報時附上使用的分類 slug。title ≤ 200 字、excerpt ≤ 300 字，依 `references/hooks.md` § 標題與摘要寫，再做 § 兌現檢查；content 是不含 title 的 markdown。目錄內有 `post.id` 就執行 `scripts/aamon.sh update <id> draft.json` 覆蓋既有草稿（已發布的文章會被拒絕）；沒有就執行 `scripts/aamon.sh draft draft.json`，並把回傳的 `id` 存成 `post.id`。把回傳的 `editUrl` 接在站台網址後回報給使用者，並說明三個語言都在 tab 裡，請他審核後自行發布。
 
 ## 規則
 

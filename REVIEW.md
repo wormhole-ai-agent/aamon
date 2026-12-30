@@ -12,6 +12,6 @@
 
 ## Noise reduction
 
-- At most 3 Nits.
+- Report a Nit only if fixing it changes behavior or reader understanding; keep few so blocking findings stand out.
 - Skip style issues already covered by lint and formatting.
 - Skip: `migrations/meta/**`, `package-lock.json`, `components/ui/**` (shadcn-generated).
