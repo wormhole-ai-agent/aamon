@@ -4,7 +4,12 @@ import { LanguagesIcon } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useDictionary, useLocale } from "@/components/i18n-provider";
 import { ResponsiveMenu } from "@/components/responsive-menu";
-import { LOCALE_COOKIE, LOCALE_META, LOCALES } from "@/lib/i18n/config";
+import {
+  isLocale,
+  LOCALE_COOKIE,
+  LOCALE_META,
+  LOCALES,
+} from "@/lib/i18n/config";
 import type { Locale } from "@/lib/i18n/config";
 import { isAdminPath, swapLocale } from "@/lib/i18n/routing";
 
@@ -31,13 +36,18 @@ export function useLocaleSwitch() {
 export function LocaleMenu() {
   const locale = useLocale();
   const dictionary = useDictionary();
+  const switchLocale = useLocaleSwitch();
   return (
     <ResponsiveMenu
       icon={<LanguagesIcon />}
       label={dictionary.preferences.language}
       value={locale}
       options={LOCALE_OPTIONS}
-      onValueChange={useLocaleSwitch()}
+      onValueChange={(next) => {
+        if (isLocale(next)) {
+          switchLocale(next);
+        }
+      }}
     />
   );
 }

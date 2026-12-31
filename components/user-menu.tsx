@@ -1,35 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { BookmarkIcon, LogInIcon, LogOutIcon, UserIcon } from "lucide-react";
+import { UserIcon } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { DeferredPopup } from "@/components/deferred-popup";
+import type { PopupTrigger } from "@/components/deferred-popup";
 import { useDictionary, useLocale } from "@/components/i18n-provider";
-import { LOCALE_OPTIONS, useLocaleSwitch } from "@/components/locale-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { ResponsiveSplit } from "@/components/responsive-split";
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from "@/components/ui/drawer";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { authClient } from "@/lib/auth-client";
-import { isLocale } from "@/lib/i18n/config";
 import { localizedPath } from "@/lib/i18n/routing";
 
 type UserMenuProps = {
@@ -49,6 +30,11 @@ function useAccountLinks() {
     },
   };
 }
+
+export type UserMenuPopupProps = UserMenuProps & {
+  links: ReturnType<typeof useAccountLinks>;
+  trigger: PopupTrigger;
+};
 
 function ViewerAvatar({
   viewer,
@@ -80,141 +66,41 @@ function TriggerContent({ viewer }: UserMenuProps) {
   return <ViewerAvatar viewer={viewer} />;
 }
 
-function DesktopUserMenu({ viewer }: UserMenuProps) {
-  const { auth } = useDictionary();
-  const links = useAccountLinks();
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button variant="ghost" size="icon-lg" aria-label={auth.account} />
-        }
-      >
-        <TriggerContent viewer={viewer} />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        {viewer ? (
-          <>
-            <DropdownMenuGroup>
-              <DropdownMenuLabel>
-                {viewer.name}
-                <span className="text-muted-foreground block text-xs font-normal">
-                  {viewer.email}
-                </span>
-              </DropdownMenuLabel>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem render={<Link href={links.favorites} />}>
-              <BookmarkIcon />
-              {auth.favorites}
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={links.logout}>
-              <LogOutIcon />
-              {auth.logout}
-            </DropdownMenuItem>
-          </>
-        ) : (
-          <DropdownMenuItem render={<Link href={links.login} />}>
-            <LogInIcon />
-            {auth.login}
-          </DropdownMenuItem>
-        )}
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
-}
-
-function MobileUserMenu({ viewer }: UserMenuProps) {
-  const { auth, preferences } = useDictionary();
-  const locale = useLocale();
-  const links = useAccountLinks();
-  const switchLocale = useLocaleSwitch();
-  return (
-    <Drawer>
-      <DrawerTrigger
-        render={
-          <Button variant="ghost" size="icon-lg" aria-label={auth.account} />
-        }
-      >
-        <TriggerContent viewer={viewer} />
-      </DrawerTrigger>
-      <DrawerContent>
-        <DrawerHeader>
-          <DrawerTitle>{viewer ? viewer.name : auth.account}</DrawerTitle>
-        </DrawerHeader>
-        <div className="flex flex-col gap-4 p-4">
-          <div className="flex flex-col gap-2">
-            <span className="text-muted-foreground text-sm">
-              {preferences.language}
-            </span>
-            <Tabs
-              value={locale}
-              onValueChange={(next) => {
-                if (isLocale(next)) {
-                  switchLocale(next);
-                }
-              }}
-            >
-              <TabsList fill>
-                {LOCALE_OPTIONS.map((option) => (
-                  <TabsTrigger key={option.value} value={option.value}>
-                    {option.label}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </Tabs>
-          </div>
-          {viewer ? (
-            <>
-              <DrawerClose
-                render={
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    nativeButton={false}
-                    render={<Link href={links.favorites} />}
-                  />
-                }
-              >
-                <BookmarkIcon />
-                {auth.favorites}
-              </DrawerClose>
-              <DrawerClose
-                render={<Button variant="outline" size="lg" />}
-                onClick={links.logout}
-              >
-                <LogOutIcon />
-                {auth.logout}
-              </DrawerClose>
-            </>
-          ) : (
-            <DrawerClose
-              render={
-                <Button
-                  variant="outline"
-                  size="lg"
-                  nativeButton={false}
-                  render={<Link href={links.login} />}
-                />
-              }
-            >
-              <LogInIcon />
-              {auth.login}
-            </DrawerClose>
-          )}
-        </div>
-      </DrawerContent>
-    </Drawer>
-  );
-}
+const loadDesktop = () => import("@/components/user-menu-desktop");
+const loadMobile = () => import("@/components/user-menu-mobile");
 
 export function UserMenu() {
   const { data } = authClient.useSession();
   const viewer = data?.user ?? null;
+  const links = useAccountLinks();
+  const trigger = (
+    <Button
+      variant="ghost"
+      size="icon-lg"
+      aria-label={useDictionary().auth.account}
+    >
+      <TriggerContent viewer={viewer} />
+    </Button>
+  );
+  const popup = { viewer, links, trigger };
   return (
     <ResponsiveSplit
-      desktop={<DesktopUserMenu viewer={viewer} />}
-      mobile={<MobileUserMenu viewer={viewer} />}
+      desktop={
+        <DeferredPopup
+          kind="menu"
+          trigger={trigger}
+          load={loadDesktop}
+          popup={popup}
+        />
+      }
+      mobile={
+        <DeferredPopup
+          kind="dialog"
+          trigger={trigger}
+          load={loadMobile}
+          popup={popup}
+        />
+      }
     />
   );
 }
