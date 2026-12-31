@@ -35,7 +35,7 @@ disable-model-invocation: true
 }
 ```
 
-`category` 是分類的 slug（通常同 `article/<分類>/` 資料夾名），`categoryNames` 是三語顯示名稱（各 ≤ 50 字）；分類不存在時 `scripts/aamon.sh` 會用它自動建立，已存在則不改動。回報時附上使用的分類 slug。title ≤ 200 字、excerpt ≤ 300 字，依 `references/hooks.md` § 標題與摘要寫，再做 § 兌現檢查；content 是不含 title 的 markdown。目錄內有 `post.id` 就執行 `scripts/aamon.sh update <id> draft.json` 覆蓋既有草稿（已發布的文章會被拒絕）；沒有就執行 `scripts/aamon.sh draft draft.json`，並把回傳的 `id` 存成 `post.id`。把回傳的 `editUrl` 接在站台網址後回報給使用者，並說明三個語言都在 tab 裡，請他審核後自行發布。
+`category` 是分類的 slug（通常同 `article/<分類>/` 資料夾名），`categoryNames` 是三語顯示名稱；分類不存在時 `scripts/aamon.sh` 會用它自動建立，已存在則不改動。回報時附上使用的分類 slug。title 與 excerpt 依 `references/hooks.md` § 標題與摘要寫，再做 § 兌現檢查；content 是不含 title 的 markdown。目錄內有 `post.id` 就執行 `scripts/aamon.sh update <id> draft.json` 覆蓋既有草稿（已發布的文章會被拒絕）；沒有就執行 `scripts/aamon.sh draft draft.json`，並把回傳的 `id` 存成 `post.id`。把回傳的 `editUrl` 接在站台網址後回報給使用者，並說明三個語言都在 tab 裡，請他審核後自行發布。
 
 ## 規則
 

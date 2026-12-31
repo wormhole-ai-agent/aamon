@@ -66,8 +66,8 @@ function CardDescription({
     <div
       data-slot="card-description"
       className={cn(
-        "text-muted-foreground text-xs md:text-sm",
-        clamp && "line-clamp-2 md:line-clamp-3",
+        "text-muted-foreground text-sm",
+        clamp && "line-clamp-3",
         className,
       )}
       {...props}

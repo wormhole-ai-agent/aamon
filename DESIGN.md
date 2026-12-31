@@ -137,14 +137,14 @@ The interface has **a dark theme only**, with no light mode and no theme menu: `
 
 ### Hierarchy & Weights
 
-| Role        | Size                         | Weight      | Use                                                             |
-| :---------- | :--------------------------- | :---------- | :-------------------------------------------------------------- |
-| Display     | 30px / 36px                  | Bold 700    | Post title H1, other public page titles except login            |
-| Headline    | 24px / 32px                  | Bold 700    | Admin page titles, login page title                             |
-| Title       | 16px (≥768px 18px)           | Regular 400 | Card title (post list, `text-base md:text-lg`)                  |
-| Body        | 16px, prose line-height 1.75 | Regular 400 | Article body (Tailwind Typography `prose`)                      |
-| Body Small  | 14px / 20px                  | Regular 400 | Card description (12px on mobile), author and date, button text |
-| Label Small | 12px / 16px                  | Regular 400 | Badge, card date                                                |
+| Role        | Size                         | Weight      | Use                                                  |
+| :---------- | :--------------------------- | :---------- | :--------------------------------------------------- |
+| Display     | 30px / 36px                  | Bold 700    | Post title H1, other public page titles except login |
+| Headline    | 24px / 32px                  | Bold 700    | Admin page titles, login page title                  |
+| Title       | 16px (≥768px 18px)           | Regular 400 | Card title (post list, `text-base md:text-lg`)       |
+| Body        | 16px, prose line-height 1.75 | Regular 400 | Article body (Tailwind Typography `prose`)           |
+| Body Small  | 14px / 20px                  | Regular 400 | Card description, author and date, button text       |
+| Label Small | 12px / 16px                  | Regular 400 | Badge, card date                                     |
 
 ### Spacing Principles
 
@@ -167,7 +167,7 @@ The interface has **a dark theme only**, with no light mode and no theme menu: `
 - **Shape:** square; Terminal Card background, 1px ring (foreground green at 10% opacity) + `shadow-xs` (green glow).
 - **Interaction:** post cards are `interactive` — background turns Dim Moss 60% on hover and 100% when pressed, 150ms transition.
 - **Padding:** 16px on mobile, 24px at ≥768px; 4px between title and description.
-- **Post card:** the whole card is a link (stretched with `after:absolute after:inset-0`), containing the title (an `h2`, mobile `text-base`, ≥768px `text-lg`, two lines max) and the Faded Green excerpt (mobile `text-xs` two lines, ≥768px `text-sm` three lines), both truncated with `…`; the bottom row has a secondary Badge on the left (when there is a category) and a `text-xs` Faded Green date on the right (`YYYY-MM-DD`, Asia/Taipei, independent of language), followed by the favorite button (layered above the card link, clickable on its own); no images, no thumbnails.
+- **Post card:** the whole card is a link (stretched with `after:absolute after:inset-0`), containing the title (an `h2`, mobile `text-base`, ≥768px `text-lg`, two lines max) and the Faded Green excerpt (`text-sm`, three lines max), both truncated with `…`; the bottom row has a secondary Badge on the left (when there is a category) and a `text-xs` Faded Green date on the right (`YYYY-MM-DD`, Asia/Taipei, independent of language), followed by the favorite button (layered above the card link, clickable on its own); no images, no thumbnails.
 - **Favorite button:** ghost icon button, Bookmark icon; filled when saved (`aria-pressed`), optimistic update; a signed-out click goes to the login page with `callbackURL`.
 - **Loading:** login, favorites, About and admin routes have `loading.tsx` skeletons (`components/page-skeletons.tsx`) that match the real page structure, `animate-pulse`. Home, category and post pages are ISR and have no `loading.tsx`, because it sends the shell first and `notFound()` could no longer return a 404 status. The header is wrapped in Suspense and shows `SiteHeaderSkeleton` while loading.
 
