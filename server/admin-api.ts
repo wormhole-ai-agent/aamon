@@ -60,7 +60,6 @@ const publishDraftRoute = createRoute({
   responses: {
     200: json("Published"),
     404: json("Not found"),
-    409: json("Conflict"),
   },
 });
 

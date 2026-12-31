@@ -2,7 +2,7 @@ import type { Db } from "../db";
 import { getCategoryBySlug } from "./categories";
 import { parsePostInput } from "./post-input";
 import type { PostFormError } from "./post-input";
-import { createPost, getById, updatePost } from "./posts";
+import { createPost, getById, publishDraftPost, updatePost } from "./posts";
 
 const CATEGORY_INVALID: PostFormError = {
   error: "category-invalid",
@@ -140,30 +140,14 @@ export async function updateDraft(
 
 type PublishDraftResult =
   | { ok: true; id: number; slug: string }
-  | {
-      ok: false;
-      status: 404 | 409;
-      error: "not-found" | "slug-taken" | "slug-locked" | "category-not-found";
-    };
+  | { ok: false; status: 404; error: "not-found" };
 
 export async function publishDraft(
   db: Db,
   id: number,
 ): Promise<PublishDraftResult> {
-  const current = await getById(db, id);
-  if (!current) {
-    return { ok: false, status: 404, error: "not-found" };
-  }
-  if (current.status === "published") {
-    return { ok: true, id, slug: current.slug };
-  }
-  const result = await updatePost(db, id, { ...current, status: "published" });
-  if (!result.ok) {
-    return {
-      ok: false,
-      status: result.reason === "not-found" ? 404 : 409,
-      error: result.reason,
-    };
-  }
-  return { ok: true, id, slug: result.post.slug };
+  const post = (await publishDraftPost(db, id)) ?? (await getById(db, id));
+  return post
+    ? { ok: true, id, slug: post.slug }
+    : { ok: false, status: 404, error: "not-found" };
 }

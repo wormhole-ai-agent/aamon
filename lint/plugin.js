@@ -40,6 +40,7 @@ const CONTROL_ROLES = new Set([
 ]);
 
 const ADMIN_ACTIONS = /\/app\/admin\/.*\.ts$/;
+const ADMIN_COMPONENTS = /\/app\/admin\/.*\.tsx$/;
 const ADMIN_PAGES = /\/app\/admin\/(.*\/)?(page|layout)\.tsx$/;
 const ADMIN_ROUTES = /\/app\/admin\/(.*\/)?route\.ts$/;
 
@@ -55,6 +56,9 @@ const exportedFunction = (node) => {
     ? declaration
     : null;
 };
+
+const isServerActionFile = ({ body }) =>
+  body.some((statement) => statement.directive === "use server");
 
 const isHiddenInput = (node) =>
   node.name.name === "input" &&
@@ -172,16 +176,23 @@ export default {
             },
           };
         }
-        if (ADMIN_ACTIONS.test(filename)) {
+        if (
+          ADMIN_ACTIONS.test(filename) ||
+          (ADMIN_COMPONENTS.test(filename) &&
+            isServerActionFile(context.sourceCode.ast))
+        ) {
+          const check = (node) => {
+            if (
+              node.exportKind !== "type" &&
+              !isRequireAdmin(exportedFunction(node)?.body.body[0])
+            ) {
+              context.report({ node, message });
+            }
+          };
           return {
-            ExportNamedDeclaration(node) {
-              if (
-                node.exportKind !== "type" &&
-                !isRequireAdmin(exportedFunction(node)?.body.body[0])
-              ) {
-                context.report({ node, message });
-              }
-            },
+            ExportNamedDeclaration: check,
+            ExportDefaultDeclaration: check,
+            ExportAllDeclaration: check,
           };
         }
         return {};

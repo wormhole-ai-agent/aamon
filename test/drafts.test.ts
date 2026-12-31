@@ -1,5 +1,6 @@
+import { env } from "cloudflare:workers";
 import { expect } from "vitest";
-import { createDraft, updateDraft } from "../lib/drafts";
+import { createDraft, publishDraft, updateDraft } from "../lib/drafts";
 import { createCategory } from "../lib/categories";
 import { createPost, getById } from "../lib/posts";
 import { test } from "./fixtures";
@@ -141,4 +142,34 @@ test("草稿以分類 slug 指定分類；未知 slug 回 400；更新未帶時�
 
   await updateDraft(db, created.id, { ...body, category: null });
   expect((await getById(db, created.id))?.categoryId).toBeNull();
+});
+
+test("發佈只改狀態，不重寫翻譯，同時儲存的內容不會被蓋掉", async ({ db }) => {
+  const created = await createDraft(db, body);
+  if (!created.ok) {
+    throw new Error("create failed");
+  }
+  await env.DB.exec("UPDATE post_translations SET updated_at = 1");
+  expect(await publishDraft(db, created.id)).toEqual({
+    ok: true,
+    id: created.id,
+    slug: "hello",
+  });
+  expect(
+    await env.DB.prepare("SELECT updated_at FROM post_translations").first(
+      "updated_at",
+    ),
+  ).toBe(1);
+});
+
+test("重新發佈曾發佈過的草稿，保留原發佈時間", async ({ db }) => {
+  const created = await createDraft(db, body);
+  if (!created.ok) {
+    throw new Error("create failed");
+  }
+  await env.DB.exec("UPDATE posts SET published_at = 1000");
+  await publishDraft(db, created.id);
+  const post = await getById(db, created.id);
+  expect(post?.status).toBe("published");
+  expect(post?.publishedAt).toEqual(new Date(1000));
 });
