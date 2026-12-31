@@ -148,6 +148,8 @@ export const en = {
     },
     errors: {
       "title-required": "Enter a title",
+      "title-too-long": "Title must be 200 characters or fewer",
+      "excerpt-too-long": "Excerpt must be 300 characters or fewer",
       "slug-invalid":
         "Slug may only contain lowercase letters, digits and hyphens",
       invalid: "Invalid input",

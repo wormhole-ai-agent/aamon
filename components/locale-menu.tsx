@@ -23,7 +23,7 @@ export function useLocaleSwitch() {
     if (isAdminPath(pathname)) {
       router.refresh();
     } else {
-      router.push(swapLocale(pathname, next));
+      router.push(`${swapLocale(pathname, next)}${window.location.search}`);
     }
   };
 }

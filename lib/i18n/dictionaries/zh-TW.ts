@@ -144,6 +144,8 @@ export const zhTW = {
     },
     errors: {
       "title-required": "請輸入標題",
+      "title-too-long": "標題不可超過 200 字",
+      "excerpt-too-long": "摘要不可超過 300 字",
       "slug-invalid": "網址只能包含小寫英數與連字號",
       invalid: "輸入有誤",
       "not-found": "找不到文章",

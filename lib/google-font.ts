@@ -1,3 +1,9 @@
+import type { Locale } from "./i18n/config";
+
+export function fontFamilies(locale: Locale): Array<string> {
+  return ["JetBrains Mono", locale === "zh" ? "Noto Sans SC" : "Noto Sans TC"];
+}
+
 async function fetchOk(url: string): Promise<Response | null> {
   try {
     const response = await fetch(url);

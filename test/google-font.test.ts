@@ -1,5 +1,10 @@
 import { expect, test, vi } from "vitest";
-import { loadGoogleFont } from "../lib/google-font";
+import { fontFamilies, loadGoogleFont } from "../lib/google-font";
+
+test("簡體中文用含簡體字的字型，避免缺字改用其他字型", () => {
+  expect(fontFamilies("zh")).toContain("Noto Sans SC");
+  expect(fontFamilies("zh-TW")).toContain("Noto Sans TC");
+});
 
 test("依 CSS 內的網址下載字型", async () => {
   const fetched = vi

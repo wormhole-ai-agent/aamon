@@ -144,3 +144,13 @@ test("翻譯並行數不超過上限", async () => {
   expect(peak).toBeLessThanOrEqual(4);
   expect(peak).toBeGreaterThan(1);
 });
+
+test("模型輸出因長度上限被截斷時視為失敗", () => {
+  const message = { content: "translated" };
+  expect(
+    parseCompletion({ choices: [{ message, finish_reason: "stop" }] }),
+  ).toBe("translated");
+  expect(() =>
+    parseCompletion({ choices: [{ message, finish_reason: "length" }] }),
+  ).toThrow("Truncated");
+});
