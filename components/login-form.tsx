@@ -36,7 +36,7 @@ export function LoginForm({ callbackURL }: { callbackURL: string }) {
         provider,
         callbackURL,
       });
-      setStatus(error ? "error" : "redirecting");
+      setStatus(error ? "error" : "idle");
     } catch {
       setStatus("error");
     }

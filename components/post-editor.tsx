@@ -71,8 +71,8 @@ export function PostEditor({
   if (state !== shownState) {
     setShownState(state);
     setSubmissions((count) => count + 1);
-    if (errorLocale) {
-      setActiveLocale(errorLocale);
+    if (state?.locale) {
+      setActiveLocale(state.locale);
     }
   }
 

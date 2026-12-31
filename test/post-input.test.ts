@@ -134,3 +134,22 @@ test("categoryId：空字串為未分類，數字字串轉成 id", () => {
     parsePostForm(form({ "title.zh-TW": "標題", categoryId: "" })),
   ).toMatchObject({ ok: true, data: { categoryId: null } });
 });
+
+test("標題或摘要過長時指出是哪一欄，摘要錯誤不標在標題上", () => {
+  expect(parsePostForm(form({ "title.zh-TW": "字".repeat(201) }))).toEqual({
+    ok: false,
+    error: "title-too-long",
+    field: "title",
+    locale: "zh-TW",
+  });
+  expect(
+    parsePostForm(
+      form({ "title.zh-TW": "ok", "excerpt.zh-TW": "字".repeat(301) }),
+    ),
+  ).toEqual({
+    ok: false,
+    error: "excerpt-too-long",
+    field: "form",
+    locale: "zh-TW",
+  });
+});

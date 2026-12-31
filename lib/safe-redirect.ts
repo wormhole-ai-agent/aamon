@@ -22,7 +22,7 @@ export function safeRedirect(
     return fallback;
   }
   const url = URL.parse(value, BASE);
-  if (url === null || url.origin !== BASE) {
+  if (url === null || url.origin !== BASE || url.pathname.startsWith("//")) {
     return fallback;
   }
   return value;

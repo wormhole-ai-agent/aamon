@@ -146,6 +146,8 @@ export const zh = {
     },
     errors: {
       "title-required": "请输入标题",
+      "title-too-long": "标题不可超过 200 字",
+      "excerpt-too-long": "摘要不可超过 300 字",
       "slug-invalid": "网址只能包含小写英文、数字与连字符",
       invalid: "输入有误",
       "not-found": "找不到文章",

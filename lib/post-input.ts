@@ -11,8 +11,14 @@ import {
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export const translationSchema = z.object({
-  title: z.string().trim().max(200),
-  excerpt: z.string().trim().max(300),
+  title: z
+    .string()
+    .trim()
+    .max(200, "title-too-long" satisfies ErrorCode),
+  excerpt: z
+    .string()
+    .trim()
+    .max(300, "excerpt-too-long" satisfies ErrorCode),
   content: z.string().max(200_000),
 });
 
@@ -76,13 +82,15 @@ function isEmptyTranslation(translation: Translation | undefined): boolean {
 
 const FIELD_ERRORS: ReadonlyArray<ErrorCode> = [
   "title-required",
+  "title-too-long",
+  "excerpt-too-long",
   "slug-invalid",
 ];
 
 function toFormError(issue: z.core.$ZodIssue | undefined): PostFormError {
   const error =
     FIELD_ERRORS.find((code) => code === issue?.message) ?? "invalid";
-  const [key, locale] = issue?.path ?? [];
+  const [key, locale, part] = issue?.path ?? [];
   if (key === "slug") {
     return { error, field: "slug" };
   }
@@ -90,7 +98,7 @@ function toFormError(issue: z.core.$ZodIssue | undefined): PostFormError {
     return { error: "category-invalid", field: "category" };
   }
   if (key === "translations" && isLocale(locale)) {
-    return { error, field: "title", locale };
+    return { error, field: part === "title" ? "title" : "form", locale };
   }
   return { error, field: "form" };
 }

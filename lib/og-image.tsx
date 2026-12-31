@@ -1,20 +1,23 @@
 import { waitUntil } from "cloudflare:workers";
 import { ImageResponse } from "next/og";
 import logoDataUrl from "@/components/logo.png?inline";
-import { loadGoogleFont } from "./google-font";
+import { fontFamilies, loadGoogleFont } from "./google-font";
+import type { Locale } from "./i18n/config";
 import { SITE_NAME, SITE_URL } from "./site";
 
 export const ogSize = { width: 1200, height: 630 };
 
 const SITE_HOST = new URL(SITE_URL).host;
 
-const FONT_FAMILIES = ["JetBrains Mono", "Noto Sans TC"];
-
-export async function renderOgImage(title: string): Promise<ImageResponse> {
+export async function renderOgImage(
+  title: string,
+  locale: Locale,
+): Promise<ImageResponse> {
+  const families = fontFamilies(locale);
   const text = `${SITE_NAME}${SITE_HOST}${title}`;
   const fonts = (
     await Promise.all(
-      FONT_FAMILIES.map(async (name) => ({
+      families.map(async (name) => ({
         name,
         data: await loadGoogleFont(name, text),
       })),
@@ -35,7 +38,7 @@ export async function renderOgImage(title: string): Promise<ImageResponse> {
         padding: 80,
         background: "#080b08",
         color: "#6fdb55",
-        fontFamily: FONT_FAMILIES.map((name) => `"${name}"`).join(", "),
+        fontFamily: families.map((name) => `"${name}"`).join(", "),
       }}
     >
       <div
@@ -65,7 +68,7 @@ export async function renderOgImage(title: string): Promise<ImageResponse> {
       ...ogSize,
       headers: {
         "cache-control":
-          fonts.length === FONT_FAMILIES.length
+          fonts.length === families.length
             ? "public, max-age=86400"
             : "no-store",
       },
@@ -85,7 +88,7 @@ export async function cachedOgImage(
   render: () => Promise<Response>,
 ): Promise<Response> {
   const cacheKey = new Request(
-    `${SITE_URL}/__og/v2/${encodeURIComponent(key)}`,
+    `${SITE_URL}/__og/v3/${encodeURIComponent(key)}`,
   );
   const hit = await caches.default.match(cacheKey);
   if (hit) {

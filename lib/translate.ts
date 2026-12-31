@@ -33,7 +33,12 @@ const LANGUAGE_NAMES: Record<Locale, string> = {
 const completionSchema = z.union([
   z.object({
     choices: z
-      .array(z.object({ message: z.object({ content: z.string() }) }))
+      .array(
+        z.object({
+          message: z.object({ content: z.string() }),
+          finish_reason: z.string().nullish(),
+        }),
+      )
       .min(1),
   }),
   z.object({ response: z.string() }),
@@ -144,6 +149,9 @@ function systemPrompt(from: Locale, to: Locale, kind: "markdown" | "text") {
 
 export function parseCompletion(output: unknown): string {
   const parsed = completionSchema.parse(output);
+  if ("choices" in parsed && parsed.choices[0]?.finish_reason === "length") {
+    throw new Error("Truncated translation output");
+  }
   const text =
     "response" in parsed
       ? parsed.response

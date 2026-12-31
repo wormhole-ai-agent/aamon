@@ -23,6 +23,6 @@ export default async function Image({
   }
   return cachedOgImage(
     `post/${locale}/${slug}/${post.updatedAt.getTime()}`,
-    () => renderOgImage(post.title),
+    () => renderOgImage(post.title, post.contentLocale),
   );
 }
