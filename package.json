@@ -61,7 +61,7 @@
     "dev": "vite dev",
     "build": "vite build",
     "lint": "cf workers types && oxlint . && npm run lint:repo",
-    "lint:repo": "node lint/repo-rules.mjs",
+    "lint:repo": "node --test lint/*.test.mjs && node lint/repo-rules.mjs",
     "format": "prettier --check .",
     "typecheck": "cf workers types && tsc --noEmit",
     "test": "vitest run",

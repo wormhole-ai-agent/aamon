@@ -426,6 +426,23 @@ export async function updatePost(
   }
 }
 
+export async function publishDraftPost(
+  db: Db,
+  id: number,
+): Promise<{ slug: string } | null> {
+  const now = new Date();
+  const [published] = await db
+    .update(posts)
+    .set({
+      status: "published",
+      publishedAt: sql`coalesce(${posts.publishedAt}, ${now.getTime()})`,
+      updatedAt: now,
+    })
+    .where(and(eq(posts.id, id), eq(posts.status, "draft")))
+    .returning({ slug: posts.slug });
+  return published ?? null;
+}
+
 export async function deletePost(db: Db, id: number): Promise<void> {
   await db.delete(posts).where(eq(posts.id, id));
 }

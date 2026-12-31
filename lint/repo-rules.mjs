@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 import postcss from "postcss";
 
@@ -31,7 +31,7 @@ const list = (...patterns) =>
     { encoding: "utf8" },
   )
     .split("\0")
-    .filter(Boolean);
+    .filter((file) => file && existsSync(file));
 
 function report(file, line, message) {
   process.stderr.write(`${file}:${line} ${message}\n`);
